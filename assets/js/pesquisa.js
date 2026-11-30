@@ -23,9 +23,10 @@ Pesquisa.vazio = () => ({
   estrategia: { objetivo: '', palavras: '', classificacao: '', bases: Pesquisa.BASES.slice(), periodo: '', dataBusca: '', observacoes: '' },
   patentes: [], referencias: [],
 });
-Pesquisa.novaPatente = () => ({ id: Nucleo.uid('pt'), numero: '', titulo: '', titular: '', pais: '', ano: '', situacao: 'verificar', relevancia: 'média', fto: 'verificar', observacao: '', link: '', base: '' });
+Pesquisa.novaPatente = () => ({ id: Nucleo.uid('pt'), numero: '', titulo: '', titular: '', pais: '', ano: '', situacao: 'verificar', relevancia: 'média', fto: 'verificar', observacao: '', link: '', base: '',
+  resumo: '', principios: '' }); // resumo do documento e princípios de solução (um por linha): vão para o banco de soluções do projeto conceitual
 Pesquisa.novaReferencia = (id) => ({ id: id || 'ref' + Math.random().toString(16).slice(2, 6), tipo: 'livro', autores: '', titulo: '', subtitulo: '', ano: '', veiculo: '', edicao: '', editora: '', local: '',
-  volume: '', numero: '', paginas: '', doi: '', url: '', acesso: '' });
+  volume: '', numero: '', paginas: '', doi: '', url: '', acesso: '', resumo: '', principios: '' });
 window.pesquisaNormalizar = function (x) {
   x = Object.assign(Pesquisa.vazio(), x && typeof x === 'object' ? x : {});
   x.estrategia = Object.assign(Pesquisa.vazio().estrategia, x.estrategia || {});
@@ -142,7 +143,7 @@ Pesquisa.lerBibtex = function (txt) {
     Object.assign(r, { tipo: tipo || 'outro', autores: texAutores(campos.author || campos.editor || (campos.organization ? `{${campos.organization}}` : '') || (campos.institution ? `{${campos.institution}}` : '')),
       titulo: tex(campos.title), ano: tex(campos.year || (campos.date || '').slice(0, 4)), veiculo: tex(campos.journal || campos.booktitle || campos.school || campos.journaltitle || ''),
       editora: tex(campos.publisher || campos.school || campos.institution || ''), local: tex(campos.address || campos.location || ''), volume: tex(campos.volume), numero: tex(campos.number || campos.issue),
-      paginas: tex(campos.pages).replace(/--/g, '-'), edicao: tex(campos.edition), doi: tex(campos.doi), url: tex(campos.url), acesso: tex(campos.urldate) });
+      paginas: tex(campos.pages).replace(/--/g, '-'), edicao: tex(campos.edition), doi: tex(campos.doi), url: tex(campos.url), acesso: tex(campos.urldate), resumo: tex(campos.abstract) });
     if (r.titulo) out.push(r);
   }
   return out;
@@ -163,6 +164,7 @@ Pesquisa.lerRis = function (txt) {
     else if (['T2', 'JO', 'JF', 'BT', 'JA'].includes(k)) r.veiculo = r.veiculo || v;
     else if (['PY', 'Y1', 'DA'].includes(k)) r.ano = r.ano || (v.match(/\d{4}/) || [''])[0];
     else if (k === 'VL') r.volume = v; else if (k === 'IS') r.numero = v; else if (k === 'SP') ini = v; else if (k === 'EP') fim = v;
+    else if (k === 'AB' || k === 'N2') r.resumo = r.resumo ? r.resumo + ' ' + v : v;
     else if (k === 'PB') r.editora = v; else if (k === 'CY') r.local = v; else if (k === 'DO') r.doi = v; else if (k === 'UR') r.url = r.url || v; else if (k === 'ET') r.edicao = v; else if (k === 'ID') r.id = Pesquisa.codigoLimpo(v);
   });
   return out;
@@ -176,7 +178,7 @@ Pesquisa.lerCsvPatentes = function (txt) {
   const cab = ls[0].map((c) => fLinha(c).toLowerCase());
   const col = (re) => cab.findIndex((c) => re.test(c));
   const iN = col(/^(id|publication number|n[uú]mero|numero|patent number|publication|n[uú]mero de publica)/), iT = col(/title|t[ií]tulo/), iTit = col(/assignee|applicant|titular|depositante|requerente/);
-  const iPri = col(/priority|prioridade/), iPub = col(/publication date|data de publica|^publication$/), iCon = col(/grant|concess/), iL = col(/link|url/);
+  const iAb = col(/abstract|resumo/), iPri = col(/priority|prioridade/), iPub = col(/publication date|data de publica|^publication$/), iCon = col(/grant|concess/), iL = col(/link|url/);
   const ano = (s) => (String(s || '').match(/(19|20)\d{2}/) || [''])[0];
   const atual = new Date().getFullYear();
   return ls.slice(1).filter((l) => l.some((c) => pzTxt(c))).map((l) => {
@@ -185,7 +187,7 @@ Pesquisa.lerCsvPatentes = function (txt) {
     if (anoPri && +anoPri + 20 < atual) situacao = 'expirada';
     else if (anoCon) situacao = 'concedida';
     return Object.assign(Pesquisa.novaPatente(), { numero, titulo: fLinha(l[iT]), titular: fLinha(l[iTit] || '').split(/\s*[,;]\s*/).slice(0, 3).join('; '), pais: (numero.match(/^[A-Z]{2}/) || [''])[0],
-      ano: anoPri, situacao, link: pzTxt(l[iL]), observacao: 'situação estimada pelas datas; confirmar a vigência na base oficial' });
+      ano: anoPri, situacao, link: pzTxt(l[iL]), resumo: iAb >= 0 ? fLinha(l[iAb]) : '', observacao: 'situação estimada pelas datas; confirmar a vigência na base oficial' });
   }).filter((p) => p.numero || p.titulo);
 };
 
@@ -233,7 +235,8 @@ Pesquisa.lerBuscaPatentes = function (txt) {
       sit === 'verificar' || !pzTxt(d.situacao) || /n[aã]o verificad/i.test(d.situacao) ? 'confirmar a vigência na base oficial' : ''].filter(Boolean).join(' · ');
     patentes.push(Object.assign(Pesquisa.novaPatente(), {
       numero: pzTxt(d.numero).replace(/\s+/g, ' '), titulo: pzTxt(d.titulo), titular: pzTxt(d.depositante), pais: pzTxt(d.pais) || (pzTxt(d.numero).match(/^[A-Z]{2}/) || [''])[0], ano, situacao: sit,
-      relevancia: rel >= 4 || cat === 'X' ? 'alta' : rel <= 2 ? 'baixa' : 'média', fto: sit === 'expirada' ? 'livre' : 'verificar', observacao: obs, link: /^https?:/.test(pzTxt(d.link)) ? pzTxt(d.link) : '', base: Pesquisa.nomeBase(d.base),
+      relevancia: rel >= 4 || cat === 'X' ? 'alta' : rel <= 2 ? 'baixa' : 'média', fto: sit === 'expirada' ? 'livre' : 'verificar', observacao: obs,
+      resumo: pzTxt(d.resumo || d.abstract), principios: (Array.isArray(d.principios) ? d.principios.map((x) => pzTxt(typeof x === 'object' && x ? x.nome || x.principio : x)) : pzTxt(d.principios).split(/\n|;/)).filter(Boolean).join('\n'), link: /^https?:/.test(pzTxt(d.link)) ? pzTxt(d.link) : '', base: Pesquisa.nomeBase(d.base),
     }));
   }
   const registro = (Array.isArray(o.registro) ? o.registro : []).filter((r) => r && pzTxt(r.consulta)).map((r) => ({ base: Pesquisa.nomeBase(r.base), consulta: pzTxt(r.consulta), n: r.resultados, triados: r.triados, acessada: r.acessada !== false }));
@@ -273,7 +276,7 @@ Pesquisa.aplicarBuscaPatentes = function (pq, b) {
     const ja = k ? pq.patentes.find((y) => { const ky = Pesquisa.numeroChave(y.numero); return ky && (ky === k || ky.startsWith(k) || k.startsWith(ky)); }) : null;
     if (!ja) { pq.patentes.push(x); out.patentes++; continue; }
     let mudou = false;
-    for (const c of ['titulo', 'titular', 'pais', 'ano', 'link', 'base', 'observacao']) if (!pzTxt(ja[c]) && pzTxt(x[c])) { ja[c] = x[c]; mudou = true; }
+    for (const c of ['titulo', 'titular', 'pais', 'ano', 'link', 'base', 'observacao', 'resumo', 'principios']) if (!pzTxt(ja[c]) && pzTxt(x[c])) { ja[c] = x[c]; mudou = true; }
     if (ja.situacao === 'verificar' && x.situacao !== 'verificar') { ja.situacao = x.situacao; mudou = true; }
     if (mudou) out.completadas++;
   }
@@ -339,7 +342,9 @@ App.abas.pesquisa = {
   ${App.tabela('pesquisa.patentes', [{ campo: 'numero', rotulo: 'Número', largura: '130px' }, { campo: 'titulo', rotulo: 'Título', tipo: 'textarea' }, { campo: 'titular', rotulo: 'Titular', largura: '13%' },
     { campo: 'ano', rotulo: 'Ano', largura: '60px' }, { campo: 'situacao', rotulo: 'Situação', tipo: 'select', opcoes: Pesquisa.SITUACOES, largura: '150px', render: true },
     { campo: 'relevancia', rotulo: 'Relevância', tipo: 'select', opcoes: Pesquisa.RELEVANCIA, largura: '95px', render: true }, { campo: 'fto', rotulo: 'Liberdade de operação', tipo: 'select', opcoes: Pesquisa.FTO, largura: '140px', render: true },
+    { campo: 'resumo', rotulo: 'Resumo', tipo: 'textarea' }, { campo: 'principios', rotulo: 'Princípios de solução (um por linha)', tipo: 'textarea' },
     { campo: 'observacao', rotulo: 'Observação', tipo: 'textarea' }], { novo: 'patente', botao: 'Adicionar patente', vazio: 'Nenhuma patente: importe o CSV de uma base ou adicione à mão.' })}
+  ${Pesquisa.htmlCompletarIA(App.p.pesquisa)}
   ${s.total ? `<div class="info-box"><b>Síntese:</b> ${s.total} documento(s) — ${s.expiradas.length} em domínio público, ${s.concedidas.length} concedida(s), ${s.pedidos.length} pedido(s) em análise, ${s.arquivadas.length} arquivado(s), ${s.verificar.length} a verificar.
     ${s.riscos.length ? `<br><b class="gap-neg">Atenção à liberdade de operação:</b> ${s.riscos.map((x) => esc(x.numero || x.titulo)).join('; ')}.` : ''}</div>` : ''}
 </div>
@@ -358,7 +363,8 @@ App.abas.pesquisa = {
           ${c(b + '.ano', 'Ano', { render: true })}${c(b + '.veiculo', r.tipo === 'artigo' ? 'Periódico' : ['capitulo', 'evento'].includes(r.tipo) ? 'Livro / evento (In:)' : r.tipo === 'tese' ? 'Tipo (Tese, Dissertação…) e curso' : 'Série / veículo', { render: true })}
           ${c(b + '.edicao', 'Edição', { render: true })}${c(b + '.editora', r.tipo === 'tese' ? 'Instituição' : 'Editora', { render: true })}${c(b + '.local', 'Local', { render: true })}
           ${c(b + '.volume', 'Volume', { render: true })}${c(b + '.numero', 'Número', { render: true })}${c(b + '.paginas', 'Páginas', { render: true })}
-          ${c(b + '.doi', 'DOI', { render: true })}${c(b + '.url', 'URL', { render: true })}${c(b + '.acesso', 'Acesso em', { tipo: 'date', render: true })}</div>` : ''}</div>`;
+          ${c(b + '.doi', 'DOI', { render: true })}${c(b + '.url', 'URL', { render: true })}${c(b + '.acesso', 'Acesso em', { tipo: 'date', render: true })}
+          ${c(b + '.resumo', 'Resumo', { tipo: 'textarea', classe: 'largo', linhas: 4 })}${c(b + '.principios', 'Princípios de solução descritos no trabalho (um por linha)', { tipo: 'textarea', classe: 'largo', linhas: 3 })}</div>` : ''}</div>`;
     });
     h += `</div>
 <div class="cartao"><h3 style="margin-top:0">Nos relatórios</h3><p class="muted" style="margin-top:0">A busca de anterioridade entra numa macroentrega pelo bloco <b>📚 Pesquisa</b> (estratégia, tabela e síntese). As referências citadas com {{ref:código}} em qualquer texto entram automaticamente na seção “Referências” do relatório.</p></div>`;
@@ -439,4 +445,116 @@ Pdf.referenciasCitadas = function (p, num) {
   const ids = num && num.citadas ? [...num.citadas] : [];
   const refs = (p.pesquisa ? p.pesquisa.referencias : []).filter((r) => ids.includes(r.id)).sort((a, b) => Pesquisa.abntTexto(a).localeCompare(Pesquisa.abntTexto(b), 'pt-BR'));
   return refs.map((r) => ({ text: Pesquisa.abntPartes(r).map((x) => (x.b ? { text: x.t, bold: true } : x.t)), style: 'corpo', alignment: 'left', margin: [0, 0, 0, 7] }));
+};
+
+// ================================================================== resumos e princípios de solução com IA (todoQA 109)
+/*
+ * As patentes importadas das bases costumam vir só com o título. O resumo e os princípios de solução de cada documento é
+ * que alimentam o banco de soluções do projeto conceitual. Este pedido lista os documentos sem resumo ou sem princípios
+ * (patentes de relevância média/alta e as referências) e as funções do projeto; a IA abre cada um e devolve um JSON
+ * "gestao-pesquisa-resumos", que completa a tabela (só preenche o vazio; princípios se somam).
+ */
+Pesquisa.FORMATO_RESUMOS = 'gestao-pesquisa-resumos';
+Pesquisa.faltaResumo = (pq) => ({
+  patentes: pq.patentes.filter((x) => x.relevancia !== 'baixa' && (x.numero || x.titulo) && (!pzTxt(x.resumo) || !pzTxt(x.principios))),
+  referencias: pq.referencias.filter((x) => x.titulo && !['norma', 'site'].includes(x.tipo) && (!pzTxt(x.resumo) || !pzTxt(x.principios))),
+});
+/** Funções do projeto (do projeto conceitual, se houver; senão as escritas no Gestão), para a IA dizer o que cada documento resolve. */
+Pesquisa.funcoesProjeto = function (p) {
+  const pc = p.produto && p.produto.pcDados, est = pc && (pc.estruturas || []).find((e) => e.id === pc.estruturaEscolhida) || (pc && (pc.estruturas || [])[0]);
+  if (est) {
+    const pais = new Set(est.nos.map((n) => n.pai).filter(Boolean));
+    const f = est.nos.filter((n) => n.tipo === 'funcao' && n.pai && !pais.has(n.id)).map((n) => n.nome).filter(Boolean);
+    if (f.length) return f;
+  }
+  const c = p.produto && p.produto.etapas && p.produto.etapas.conceitual;
+  return c ? (c.funcoes || []).flatMap((fn) => ((fn.subfuncoes || []).length ? fn.subfuncoes.map((s) => s.nome) : [fn.nome])).filter(Boolean) : [];
+};
+Pesquisa.promptCompletar = function (p, todos) {
+  const pq = p.pesquisa, falta = Pesquisa.faltaResumo(pq);
+  const pats = todos ? pq.patentes.filter((x) => x.relevancia !== 'baixa' && (x.numero || x.titulo)) : falta.patentes;
+  const refs = todos ? pq.referencias.filter((x) => x.titulo && !['norma', 'site'].includes(x.tipo)) : falta.referencias;
+  const funcs = Pesquisa.funcoesProjeto(p);
+  return `# Resumos e princípios de solução das patentes e artigos do projeto
+Projeto: **${p.projeto.nome || 'sem nome'}**
+
+Para **cada documento** abaixo: abra o link (ou busque pelo número/título no Google Patents, Espacenet, INPI ou no Google Acadêmico), leia o resumo, as reivindicações e as figuras e devolva:
+- **resumo**: o resumo do documento em português (até 5 frases, fiel ao original; traduza se estiver em outra língua);
+- **principios**: os princípios de solução que o documento usa — o efeito físico, o mecanismo ou o arranjo que resolve cada função, em poucas palavras (ex.: "Vibração longitudinal por eixo excêntrico", "Fluidização por ar insuflado sob o deck perfurado"), não o nome do produto;
+- **funcoes**: quais funções do projeto (lista abaixo) cada documento ajuda a resolver.
+
+Não invente: se não conseguir abrir um documento, devolva-o com resumo vazio e diga em "observacao". Responda em português do Brasil.
+
+## Funções do projeto
+${funcs.length ? funcs.map((f) => `- ${f}`).join('\n') : '- (ainda não cadastradas: descreva os princípios pelo que o documento resolve)'}
+
+## Patentes (${pats.length})
+${pats.map((x) => `- ${[x.numero, x.titulo].filter(Boolean).join(' — ')}${x.link ? ` (${x.link})` : ''}${pzTxt(x.resumo) ? ' [já tem resumo]' : ''}`).join('\n') || '- (nenhuma)'}
+
+## Artigos e outros trabalhos (${refs.length})
+${refs.map((x) => `- ${Pesquisa.abntTexto(x)}`).join('\n') || '- (nenhum)'}
+
+## Formato da resposta (obrigatório)
+Termine com **um único bloco JSON**:
+\`\`\`json
+{
+  "formato": "${Pesquisa.FORMATO_RESUMOS}",
+  "versao": 1,
+  "documentos": [
+    { "tipo": "patente", "numero": "BR102023004903", "titulo": "título como na lista", "resumo": "…", "principios": ["…", "…"], "funcoes": ["…"], "observacao": "" }
+  ]
+}
+\`\`\`
+Para artigos, use "tipo": "artigo" e deixe "numero" vazio (o título identifica).`;
+};
+Pesquisa.aplicarCompletar = function (pq, txt) {
+  const t = String(txt || ''), bloco = t.match(/```(?:json)?\s*([\s\S]*?)```/i), fonte = bloco ? bloco[1] : t;
+  const ini = fonte.indexOf('{'), fim = fonte.lastIndexOf('}');
+  let o = null;
+  try { o = ini >= 0 && fim > ini ? JSON.parse(fonte.slice(ini, fim + 1)) : null; } catch (e) { o = null; }
+  if (!o || !Array.isArray(o.documentos)) throw new Error(`não achei o JSON "${Pesquisa.FORMATO_RESUMOS}" com a lista "documentos".`);
+  const out = { resumos: 0, principios: 0, naoAchados: [] };
+  const titulo = (x) => pzTxt(x).toLowerCase().replace(/[^a-z0-9à-ú]+/g, ' ').trim();
+  const junta = (alvo, d) => {
+    if (!pzTxt(alvo.resumo) && pzTxt(d.resumo)) { alvo.resumo = pzTxt(d.resumo); out.resumos++; }
+    const novos = (Array.isArray(d.principios) ? d.principios : pzTxt(d.principios).split(/\n|;/)).map((x) => pzTxt(typeof x === 'object' && x ? x.nome || x.principio : x)).filter(Boolean);
+    const ja = pzTxt(alvo.principios).split('\n').map(pzTxt).filter(Boolean), chave = new Set(ja.map((x) => x.toLowerCase()));
+    const add = novos.filter((x) => !chave.has(x.toLowerCase()));
+    if (add.length) { alvo.principios = [...ja, ...add].join('\n'); out.principios += add.length; }
+    const fs = (Array.isArray(d.funcoes) ? d.funcoes : []).map(pzTxt).filter(Boolean);
+    if (fs.length && !pzTxt(alvo.observacao || '').includes('Funções:') && 'observacao' in alvo) alvo.observacao = [pzTxt(alvo.observacao), 'Funções: ' + fs.join('; ')].filter(Boolean).join(' · ');
+  };
+  for (const d of o.documentos) {
+    if (!d || typeof d !== 'object') continue;
+    const k = Pesquisa.numeroChave(d.numero);
+    let alvo = k ? pq.patentes.find((y) => { const ky = Pesquisa.numeroChave(y.numero); return ky && (ky === k || ky.startsWith(k) || k.startsWith(ky)); }) : null;
+    if (!alvo && pzTxt(d.titulo)) alvo = pq.patentes.find((y) => titulo(y.titulo) === titulo(d.titulo)) || pq.referencias.find((y) => titulo(y.titulo) === titulo(d.titulo));
+    if (!alvo) { out.naoAchados.push(pzTxt(d.numero) || pzTxt(d.titulo)); continue; }
+    junta(alvo, d);
+  }
+  return out;
+};
+Pesquisa.htmlCompletarIA = function (pq) {
+  const f = Pesquisa.faltaResumo(pq), n = f.patentes.length + f.referencias.length;
+  return `<div class="info-box"><b>🤖 Resumos e princípios de solução com IA.</b> Os princípios desta aba alimentam sozinhos os princípios de solução do projeto conceitual (banco de soluções).
+    ${n ? `${f.patentes.length} patente(s) e ${f.referencias.length} referência(s) estão sem resumo ou sem princípios.` : 'Todos os documentos têm resumo e princípios.'}
+    <div class="barra"><button class="btn primario" data-acao="pq-ia-copiar" ${n ? '' : 'data-todos="1"'}>📋 Copiar pedido${n ? ' (só os que faltam)' : ' (todos)'}</button>
+    ${n ? '<button class="btn" data-acao="pq-ia-copiar" data-todos="1">Copiar pedido com todos</button>' : ''}
+    <button class="btn" data-acao="pq-ia-colar">⇩ Colar a resposta da IA</button></div></div>`;
+};
+App.acoes['pq-ia-copiar'] = async (el) => {
+  const t = Pesquisa.promptCompletar(App.p, !!(el && el.dataset.todos));
+  try { await navigator.clipboard.writeText(t); App.toast('Pedido copiado. Cole numa IA com pesquisa na web; depois use “Colar a resposta da IA”.', 'ok', 8000); }
+  catch (e) { App.modal(`<h2>Pedido para a IA</h2><p>Copie o texto abaixo:</p><textarea rows="18" style="width:100%;font-family:monospace" readonly>${esc(t)}</textarea>`); }
+};
+App.acoes['pq-ia-colar'] = () => {
+  App.modal(`<h2>Resposta da IA: resumos e princípios</h2><p>Cole a resposta inteira (ou só o bloco JSON).</p>
+    <textarea id="txtPqIa" rows="14" style="width:100%;font-family:monospace"></textarea><div class="barra"><button class="btn primario" data-acao="pq-ia-ok">Importar</button></div>`);
+};
+App.acoes['pq-ia-ok'] = () => {
+  try {
+    const r = Pesquisa.aplicarCompletar(App.p.pesquisa, $('#txtPqIa').value);
+    App.fecharModal(); App.marcarSujo(true); App.render();
+    App.toast(`IA: ${r.resumos} resumo(s) e ${r.principios} princípio(s) de solução acrescentados.${r.naoAchados.length ? ` Não encontrados na tabela: ${esc(r.naoAchados.slice(0, 5).join('; '))}${r.naoAchados.length > 5 ? '…' : ''}.` : ''} Os princípios vão para o projeto conceitual.`, 'ok', 10000);
+  } catch (e) { App.toast('Resposta da IA: ' + esc(e.message), 'erro', 9000); }
 };

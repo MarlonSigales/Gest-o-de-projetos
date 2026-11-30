@@ -530,3 +530,10 @@ Atualizado em 16/11/2026. Os números são fixos (servem de referência); a orde
 108. [feito] As patentes (relevância média ou alta) e as referências da aba Pesquisa vão direto para o estado da técnica do
    projeto conceitual, sem precisar abrir a seção do QFD: são o banco de soluções de onde o conceitual tira princípios de
    solução sozinho (ProjetoConceitual, todoQA 69).
+
+109. [feito] Patentes e referências guardam o resumo e os princípios de solução (um por linha), não só o título: colunas novas
+   na tabela de patentes e campos novos na referência. O resumo vem do CSV (coluna "abstract"/"resumo", ex.: Espacenet), do
+   BibTeX (abstract), do RIS (AB/N2) e da busca do Apoio à Escrita de Patentes (resumo/princípios, se vierem). Botões
+   "Copiar pedido" e "Colar a resposta da IA": a IA abre cada documento sem resumo ou sem princípios e devolve o JSON
+   "gestao-pesquisa-resumos", que completa a tabela (só preenche o vazio; os princípios se somam). Resumo e princípios vão
+   para o banco de soluções do projeto conceitual e ficam atualizados quando mudam aqui.

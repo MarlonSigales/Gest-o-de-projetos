@@ -695,7 +695,7 @@
     let n = 0;
     (pq.patentes || []).filter((x) => x.numero && x.relevancia !== 'baixa').forEach((x) => {
       const k = idRef(x.numero); if (!k || feitos.has(k) || noQfd.has(k)) return;
-      db.addReferencia({ tipo: 'patente', identificacao: x.numero, titulo: x.titulo || x.numero, link: x.link || '', resumo: [x.titular && 'Titular: ' + x.titular, x.fto && x.fto !== 'verificar' && 'Liberdade de operação: ' + x.fto, x.observacao].filter(Boolean).join('; ') });
+      db.addReferencia({ tipo: 'patente', identificacao: x.numero, titulo: x.titulo || x.numero, link: x.link || '', resumo: [x.resumo, x.titular && 'Titular: ' + x.titular, x.fto && x.fto !== 'verificar' && 'Liberdade de operação: ' + x.fto, x.observacao].filter(Boolean).join('; ') });
       feitos.add(k); n++;
     });
     const tipoQfd = { norma: 'norma', patente: 'patente', site: 'site', artigo: 'artigo', livro: 'artigo', capitulo: 'artigo', evento: 'artigo', tese: 'artigo' };
@@ -715,21 +715,31 @@
     const pq = App.p && App.p.pesquisa, w = pcJanela(); if (!pq || !w) return;
     const pc = glob(w, 'PC'), r = pc && pcRaiz(pc); if (!r || !Array.isArray(r.referencias)) return;
     const k = (x) => norm(String(x || '')).replace(/[^a-z0-9]/g, '');
-    const tem = new Set(r.referencias.map((x) => k(x.identificacao || x.titulo)));
+    const porChave = new Map();
+    r.referencias.forEach((x) => { const c = k(x.identificacao || x.titulo); if (!porChave.has(c)) porChave.set(c, []); porChave.get(c).push(x); });
     const tipoPc = { livro: 'artigo', capitulo: 'artigo', evento: 'artigo', tese: 'artigo', artigo: 'artigo', norma: 'norma', site: 'site', patente: 'patente' };
-    const novos = [];
-    (pq.patentes || []).filter((x) => (x.numero || x.titulo) && x.relevancia !== 'baixa').forEach((x) => {
-      if (tem.has(k(x.numero || x.titulo))) return; tem.add(k(x.numero || x.titulo));
-      novos.push({ id: w.uid('rf'), tipo: 'patente', identificacao: x.numero || '', titulo: x.titulo || x.numero, resumo: [x.titular && 'Titular: ' + x.titular, x.observacao].filter(Boolean).join('; '), link: x.link || '', origem: 'gestao' });
+    const docs = [];
+    (pq.patentes || []).filter((x) => (x.numero || x.titulo) && x.relevancia !== 'baixa').forEach((x) => docs.push({ chave: k(x.numero || x.titulo),
+      d: { tipo: 'patente', identificacao: x.numero || '', titulo: x.titulo || x.numero, resumo: pzTxtS(x.resumo), principios: pzTxtS(x.principios), link: x.link || '', detalhes: [x.titular && 'Titular: ' + x.titular, x.observacao].filter(Boolean).join('; ') } }));
+    (pq.referencias || []).filter((x) => x.titulo).forEach((x) => docs.push({ chave: k(x.titulo),
+      d: { tipo: tipoPc[x.tipo] || 'artigo', identificacao: x.id || '', titulo: x.titulo, resumo: pzTxtS(x.resumo), principios: pzTxtS(x.principios), link: x.url || x.doi || '', detalhes: [x.autores, x.ano, x.veiculo].filter(Boolean).join(' · ') } }));
+    let mudou = 0;
+    docs.forEach(({ chave, d }) => {
+      const ja = (porChave.get(chave) || []).filter((x) => x.origem === 'gestao'); // as cópias vindas do QFD não são mexidas (o QFD as reescreve)
+      if (!ja.length) { // documento novo no banco de soluções (o conceitual junta as cópias repetidas)
+        const novo = { id: w.uid('rf'), tipo: d.tipo, identificacao: d.identificacao, titulo: d.titulo, resumo: d.resumo || d.detalhes, principios: d.principios, link: d.link, origem: 'gestao' };
+        r.referencias.push(novo); porChave.set(chave, [...(porChave.get(chave) || []), novo]); mudou++; return;
+      }
+      // já está lá (vindo do QFD ou daqui): o resumo e os princípios escritos na aba Pesquisa valem
+      ja.forEach((x) => {
+        const rs = d.resumo || d.detalhes; if (x.resumo !== rs) { x.resumo = rs; mudou++; }
+        if ((x.principios || '') !== d.principios) { x.principios = d.principios; mudou++; }
+      });
     });
-    (pq.referencias || []).filter((x) => x.titulo).forEach((x) => {
-      if (tem.has(k(x.titulo))) return; tem.add(k(x.titulo));
-      novos.push({ id: w.uid('rf'), tipo: tipoPc[x.tipo] || 'artigo', identificacao: x.id || '', titulo: x.titulo, resumo: [x.autores, x.ano, x.veiculo].filter(Boolean).join(' · '), link: x.url || x.doi || '', origem: 'gestao' });
-    });
-    if (!novos.length) return;
-    r.referencias.push(...novos);
+    if (!mudou) return;
     try { pc.salvar('pesquisa'); if (w.renderPagina && /principios|matriz/.test(w.location.hash)) w.renderPagina(true); } catch (e) { console.warn('Pesquisa → conceitual', e); }
   }
+  const pzTxtS = (x) => String(x ?? '').trim();
   function pesquisaDoQfd(dados) {
     const pq = App.p.pesquisa; if (!pq || !window.Pesquisa) return;
     const tem = new Set((pq.patentes || []).map((x) => idRef(x.numero)));
