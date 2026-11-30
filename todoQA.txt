@@ -503,3 +503,26 @@ Atualizado em 16/11/2026. Os números são fixos (servem de referência); a orde
 104. [feito] Plano de trabalho: o "Coordenador Adjunto" do plano é quem coordena o projeto de fato e vira o coordenador no
    Gestão (nome e e-mail); o "Coordenador" do plano (o formal da Unidade EMBRAPII) entra nos interessados. A prévia mostra
    os dois assim. Sem adjunto no plano, o coordenador do plano é usado.
+
+105. [feito] Salvar e abrir o projeto no MEGA (nuvem): na tela "Criar ou carregar projeto" e em ⚙ Configurações há a caixa
+   "☁ MEGA" com e-mail, senha e código de verificação em duas etapas (só se a conta usar) e o link "Criar conta no MEGA"
+   (mega.nz/register). Conectado, a tela de abrir lista os ZIPs da pasta "Gestão de Projetos" da conta; abrir baixa o ZIP e
+   guarda o projeto no navegador (se já houver o mesmo projeto, pergunta se substitui ou abre como cópia). Nas configurações:
+   "Enviar o ZIP completo ao MEGA a cada salvamento" (opção deste navegador) e "Salvar no MEGA agora"; a versão anterior vai
+   para a Lixeira do MEGA. A senha não é gravada; a sessão fica só até fechar a aba, ou no navegador se marcar "manter
+   conectado"; "Sair" apaga a sessão. Falha no MEGA não desfaz o salvamento local (aviso). Biblioteca megajs (MIT) em lib/.
+
+106. [feito] Dados que sumiam ao abrir/salvar: (a) a normalização das fases do projeto de produto reconstruía cada fase só com
+   os campos listados e apagava os demais a cada abertura e salvamento (ex.: a data em que o conceitual foi importado);
+   agora campos não listados das fases e do produto são mantidos. (b) Projetos cuja estrutura de funções e princípios foram
+   escritos no próprio Gestão (antes das seções) abriam o projeto conceitual só a partir do QFD, com estrutura automática,
+   e a sincronização substituía as funções e os princípios do Gestão. Agora, na primeira abertura, funções, subfunções,
+   princípios (um por linha), princípio escolhido e função global vão para o projeto conceitual com os mesmos ids; um
+   conceitual automático que estava no navegador fica guardado à parte. Antes da primeira substituição, as funções do Gestão
+   ficam copiadas em produto.etapas.conceitual.funcoesAntesDoConceitual. Conferido com o projeto da mesa densimétrica
+   (5 funções, 18 subfunções, 39 princípios).
+
+107. [feito] Tudo numa página só: os botões que abriam o QFD ou o projeto conceitual em outra aba ("Ir ao QFD", "Abrir"
+   aplicativo da fase) agora levam à seção correspondente dentro do Gestão; links e janelas que as próprias seções abririam
+   para o QFD ou o projeto conceitual (ex.: "seguir para o projeto conceitual" no fechamento do QFD) também viram navegação
+   para a seção. Sites externos (bases de patentes, MEGA, iMATEC, Apoio à Escrita de Patentes) continuam abrindo à parte.

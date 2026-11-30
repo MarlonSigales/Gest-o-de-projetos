@@ -801,6 +801,8 @@ Nucleo.importarConceitual = function (p, d) {
   if (!Nucleo.ehConceitual(d)) throw new Error('O arquivo não é a exportação do Sistema de Projeto Conceitual.');
   const c = p.produto.etapas.conceitual, k = d.conceitual;
   const t = (x) => String(x ?? '').trim();
+  // primeira vez que o conceitual substitui as funções escritas no Gestão: guarda uma cópia (dá para recuperar)
+  if (!c.conceitualImportadoEm && (c.funcoes || []).length && !c.funcoesAntesDoConceitual) c.funcoesAntesDoConceitual = JSON.parse(JSON.stringify(c.funcoes));
   const norm = (x) => t(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const antigas = new Map(c.funcoes.map((f) => [norm(f.nome), f]));
   const mapa = {}; // id do conceitual → id aqui

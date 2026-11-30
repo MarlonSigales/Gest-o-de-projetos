@@ -115,7 +115,7 @@ App.baixarBlob = function (blob, nome) {
 App.carregarCfg = function () {
   let c = {};
   try { c = JSON.parse(localStorage.getItem('gp-config') || '{}'); } catch (e) { c = {}; }
-  App.cfg = { usuario: c.usuario || '', email: c.email || '', semDicas: !!c.semDicas };
+  App.cfg = { usuario: c.usuario || '', email: c.email || '', semDicas: !!c.semDicas, megaAoSalvar: !!c.megaAoSalvar, megaEmail: c.megaEmail || '' };
 };
 App.gravarCfg = function () { try { localStorage.setItem('gp-config', JSON.stringify(App.cfg)); } catch (e) { /* navegação privada */ } };
 /** Primeira abertura: nome (para o log) e e-mail são obrigatórios. */
@@ -389,10 +389,12 @@ App.telaProjetos = async function () {
     </div>
   </div>
   ${window.Plano && Plano.cartaoInicio ? Plano.cartaoInicio() : ''}
+  ${window.Nuvem ? '<div class="cartao" style="margin:14px 0 0"><h3 style="margin-top:0">☁ MEGA (nuvem)</h3><div id="megaCaixa"></div></div>' : ''}
   <div class="cartao" style="margin:14px 0 0"><h3 style="margin-top:0">Importar ou experimentar</h3>
     <div class="barra"><button class="btn" data-acao="ir-importar">Importar ZIP ou JSON + imagens…</button>
     <button class="btn" data-acao="carregar-exemplo">Abrir o exemplo (roda de bicicleta)</button></div>
   </div>`, true);
+  if (window.Nuvem) App.megaPreencher('carregar');
 };
 
 App.acoes['abrir-pasta'] = () => App.abrirPasta();
@@ -460,6 +462,7 @@ App.salvar = async function () {
     App.p.log.push({ dataHora: Nucleo.agoraIso(), acao: 'E-mail: ' + r.mensagem, usuario: App.cfg.usuario || '' });
     texto = JSON.stringify(App.p, null, 2);
     await App.arm.atualizarSemHistorico(App.p, texto);
+    if (App.megaAoSalvar) await App.megaAoSalvar();
     if (App.aba === 'relatorios') App.render();
   } catch (e) {
     console.error(e);
@@ -563,7 +566,9 @@ App.telaConfig = function () {
     <label class="campo">EmailJS – Public Key<input id="cfgChave" value="${esc(e.emailjsChave)}" placeholder="chave pública"></label>
     <label class="campo">Limite de anexo do plano (KB)<input id="cfgLimite" type="number" min="1" value="${esc(e.limiteAnexoKb || 45)}"></label>
   </div>
-  <div class="barra"><button class="btn primario" data-acao="cfg-salvar">Aplicar</button><span class="muted">As configurações do projeto só ficam no JSON depois de Salvar.</span></div>`);
+  <div class="barra"><button class="btn primario" data-acao="cfg-salvar">Aplicar</button><span class="muted">As configurações do projeto só ficam no JSON depois de Salvar.</span></div>
+  ${window.Nuvem ? '<h3>☁ MEGA (nuvem)</h3><div id="megaCaixa" class="cartao" style="margin:0"></div>' : ''}`);
+  if (window.Nuvem) App.megaPreencher('salvar');
 };
 App.acoes['cfg-salvar'] = () => {
   App.cfg.usuario = $('#cfgUsuario').value.trim() || App.cfg.usuario;

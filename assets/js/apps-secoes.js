@@ -231,6 +231,15 @@
     setTimeout(() => { const l = document.getElementById(S.alvo ? S.alvo.id : ''); if (l) window.scrollTo({ top: l.getBoundingClientRect().top + window.scrollY - 66 }); }, 60);
   }
   App.irParaSecao = irParaSecao;
+  // botões do Gestão que abriam o QFD ou o projeto conceitual em outra aba: agora vão para a seção (todoQA 107)
+  App.acoes['qfd-abrir'] = () => { App.qfdAguardando = false; App.fecharModal(); irParaSecao('qfd', QFD_PAGS[0][0]); };
+  const appAbrirOrig = App.acoes['nedip-app-abrir'];
+  App.acoes['nedip-app-abrir'] = (el, ev) => {
+    const et = App.etapaSel, e = App.p.produto.etapas[et] || {};
+    const d = et === 'informacional' ? ['qfd', QFD_PAGS[0][0]] : et === 'conceitual' ? ['pc', 'inicio'] : et === 'preliminar' ? ['pc', PC_PRE[0][0]] : destinoSistema((e.app || {}).url || '');
+    if (d) { App.appAguardando = null; App.fecharModal(); irParaSecao(d[0], d[1]); return; }
+    if (appAbrirOrig) appAbrirOrig(el, ev);
+  };
   /** Recarrega as seções do projeto conceitual (os papéis da parte elétrica mudaram). */
   App.secoesRecarregarPc = function () {
     Object.values(S.frames).filter((f) => f.app === 'pc').forEach((f) => { f.carregado = false; f.el.src = urlDe('pc', f.pag === '__st' ? f.real : f.pag); });
@@ -314,15 +323,69 @@
         else { if (modo === 'pc') guardar(); gravarLS('pc_projeto', txt); }
       }
       S.pcImagens = !!anexoPc(); S.pcPronto = true;
-    } else if (doProjeto(atualD) && dono === id) { App.p.produto.pcDados = atualD; S.pcPendenteSync = true; S.pcPronto = true; }
+    } else if (doProjeto(atualD) && dono === id && !temConceitualDoGestao()) { App.p.produto.pcDados = atualD; S.pcPendenteSync = true; S.pcPronto = true; }
     else {
+      if (temConceitualDoGestao() && atual && doProjeto(atualD)) reservar('pc', atual); // o automático do navegador fica guardado à parte
       if (modo === 'pc') guardar();
       tirarLS('pc_projeto');
-      S.pcInit = anexoPc() ? 'zip' : App.p.qfdDados ? 'qfd' : '';
+      S.pcInit = anexoPc() ? 'zip' : (App.p.qfdDados || temConceitualDoGestao()) ? 'qfd' : '';
       if (!S.pcInit) S.pcPronto = true;
     }
     gravarLS('gp_dono_pc', id);
     S.chave.pc = semMeta(lerLS('pc_projeto'));
+  }
+  /**
+   * Projetos anteriores às seções: a estrutura de funções e os princípios foram escritos no próprio Gestão
+   * (produto.etapas.conceitual.funcoes) e não há pcDados. Esses dados viram o projeto conceitual (todoQA 106);
+   * sem isso, o conceitual nascia só do QFD e, ao sincronizar, substituía as funções e os princípios do Gestão.
+   */
+  function temConceitualDoGestao() {
+    const c = App.p.produto && App.p.produto.etapas && App.p.produto.etapas.conceitual;
+    return !!(c && !App.p.produto.pcDados && !c.conceitualImportadoEm && (c.funcoes || []).some((fn) => (fn.nome || '').trim() || (fn.subfuncoes || []).length));
+  }
+  /** Monta no projeto conceitual (janela w, raiz r) a estrutura, os princípios e as escolhas escritos no Gestão. */
+  function gestaoParaPc(w, r) {
+    const c = App.p.produto.etapas.conceitual;
+    const linhas = (x) => String(x || '').split('\n').map((l) => l.replace(/^[-•*]\s*/, '').trim()).filter(Boolean);
+    if (!r.funcaoGlobal.nome && (c.funcaoGlobal.nome || '').trim()) r.funcaoGlobal.nome = c.funcaoGlobal.nome.trim();
+    // fluxos da caixa-preta: "Energia: a, b" (formato do conceitual); linha sem tipo vai como material
+    const TIPO = { energia: 'energia', material: 'material', sinal: 'sinal' };
+    ['entradas', 'saidas'].forEach((lado) => {
+      if (Object.values(r.funcaoGlobal[lado]).some((v) => v.length)) return;
+      linhas(c.funcaoGlobal[lado]).forEach((l) => {
+        const m = l.match(/^(energia|material|sinal)\s*:\s*(.*)$/i);
+        const t = m ? TIPO[m[1].toLowerCase()] : 'material';
+        (m ? m[2].split(',') : [l]).map((x) => x.trim()).filter(Boolean).forEach((x) => r.funcaoGlobal[lado][t].push(x));
+      });
+    });
+    const est = w.montarEstruturaInicial(r, []);
+    est.nome = 'Estrutura do Gestão';
+    const g = w.noGlobal(est);
+    const novoNo = (id, nome, pai, k) => ({ id, tipo: 'funcao', nome: String(nome || '').trim() || 'Função', pai, x: 60 + (k % 4) * 210, y: 60 + Math.floor(k / 4) * 130, w: 170, h: 70, descricao: '' });
+    const escolhas = {};
+    let nPr = 0;
+    c.funcoes.forEach((fn, i) => {
+      const fid = fn.id || w.uid('fn');
+      est.nos.push(novoNo(fid, fn.nome, g.id, i));
+      const folhas = (fn.subfuncoes || []).length ? fn.subfuncoes : [Object.assign({}, fn, { id: fid, _mesma: true })];
+      folhas.forEach((sf, k) => {
+        const sid = sf._mesma ? fid : (sf.id || w.uid('sf'));
+        if (!sf._mesma) est.nos.push(novoNo(sid, sf.nome, fid, k));
+        const prs = linhas(sf.principios).map((nome) => ({ id: w.uid('pr'), nome, descricao: '', imagem: null, metodo: '', sugerido: false, origem: 'manual', maturidade: '',
+          concorrentes: [], fonte: 'Escrito no Gestão de Projetos', imagemUrl: '', vantagens: '', desvantagens: '' }));
+        const esc = String(sf.escolhido || '').trim();
+        if (esc && !prs.some((x) => x.nome === esc)) prs.push({ id: w.uid('pr'), nome: esc, descricao: '', imagem: null, metodo: '', sugerido: false, origem: 'manual', maturidade: '', concorrentes: [], fonte: 'Escrito no Gestão de Projetos', imagemUrl: '', vantagens: '', desvantagens: '' });
+        if (prs.length) { r.principios[sid] = prs; nPr += prs.length; }
+        if (esc) escolhas[sid] = prs.find((x) => x.nome === esc).id;
+      });
+    });
+    r.estruturas.push(est); r.estruturaEscolhida = est.id;
+    try { w.organizarNivel(est, g.id); c.funcoes.forEach((fn) => { if ((fn.subfuncoes || []).length) w.organizarNivel(est, fn.id); }); } catch (e) { /* posições da grade ficam */ }
+    if (Object.keys(escolhas).length) {
+      const sel = c.concepcoes.find((x) => x.selecionada);
+      r.variantes.push({ id: w.uid('vr'), nome: (sel && sel.nome) || 'Concepção do Gestão', cor: '#409580', escolhas, descricao: (sel && sel.descricao) || 'Princípios escolhidos no Gestão de Projetos.' });
+    }
+    return { funcoes: c.funcoes.length, subfuncoes: c.funcoes.reduce((t, fn) => t + (fn.subfuncoes || []).length, 0), principios: nPr };
   }
   const podeCriar = (app) => !S.bloqueado && (app === 'qfd' ? S.prep.qfd === projId() : S.prep.pc === projId() && (S.pcPronto || (S.pcInit && !S.pcInitFrame)));
 
@@ -387,6 +450,11 @@
     if (f.app === 'pc') w.avisar = (m, t) => toast(m, t);
     else { w.showAlert = (m, t) => toast(m, t); if (typeof w.showToast === 'function') w.showToast = (m, t) => toast(m, t); }
     doc.addEventListener('click', (ev) => interceptar(ev, f, w), true);
+    // window.open de dentro da seção: os sistemas do Gestão abrem na seção; outros sites, normalmente
+    try {
+      const abrirOrig = w.open.bind(w);
+      w.open = (url, ...resto) => { const d = url ? destinoSistema(new URL(url, w.location.href).href) : null; if (d) { irParaSecao(d[0], d[1]); return null; } return abrirOrig(url, ...resto); };
+    } catch (e) { /* janela fechando */ }
     if (f.app === 'pc') w.addEventListener('hashchange', () => {
       const h = w.location.hash.replace(/^#\/?/, '').split('?')[0];
       if (h && h !== f.real) { w.location.hash = '#/' + f.real; if (!f.oculto) irParaSecao('pc', (f.pag.startsWith('e-') ? 'e-' : '') + h); }
@@ -415,9 +483,30 @@
     } catch (e) { console.error('seção', k, e); App.toast(`Seção ${esc(f.pag)}: ${esc(e.message)}`, 'erro', 9000); }
   }
 
+  /**
+   * Endereço de um dos sistemas do Gestão (QFD ou projeto conceitual) → [app, página] da seção correspondente; null para
+   * qualquer outro site. Vale para o endereço publicado (github.io) e para as pastas vizinhas (cópia local).
+   */
+  function destinoSistema(url) {
+    let u; try { u = new URL(url, location.href); } catch (e) { return null; }
+    const cam = norm(decodeURIComponent(u.pathname));
+    const sist = [CONFIG.urlQfd, CONFIG.urlConceitual].map((x) => { try { return new URL(x); } catch (e) { return null; } });
+    const mesmoSite = u.origin === location.origin || sist.some((x) => x && x.origin === u.origin);
+    if (!mesmoSite) return null;
+    if (/\/projetoconceitual(\/|$)/.test(cam)) return ['pc', (u.hash.replace(/^#\/?/, '').split('?')[0]) || 'inicio'];
+    const m = cam.match(/\/qfd\/(?:pages\/([a-z0-9-]+)\.html)?/);
+    if (m) return ['qfd', m[1] || QFD_PAGS[0][0]];
+    return null;
+  }
+  App.destinoSistema = destinoSistema;
   function interceptar(ev, f, w) {
     const a = ev.target.closest && ev.target.closest('a[href]');
-    if (!a || a.target === '_blank') return;
+    if (!a) return;
+    if (a.target === '_blank') { // link que abriria outra aba: se for de um dos sistemas, vai para a seção aqui mesmo
+      const d = destinoSistema(a.href);
+      if (d) { ev.preventDefault(); ev.stopPropagation(); irParaSecao(d[0], d[1]); }
+      return;
+    }
     const href = a.getAttribute('href') || '';
     if (f.app === 'pc') {
       if (href.startsWith('#/')) { const p = (f.pag.startsWith('e-') ? 'e-' : '') + href.slice(2).split('?')[0]; if (p !== f.pag) { ev.preventDefault(); ev.stopPropagation(); irParaSecao('pc', p); } }
@@ -733,9 +822,15 @@
         const { dados } = await w.lerZipOuJson(arq);
         pc.substituir(w.normalizarProjeto(dados));
       } else if (S.pcInit === 'qfd') {
+        const migrar = temConceitualDoGestao();
         pc.substituir(w.criarProjetoVazio());
         pcRaiz(pc).projeto.nome = App.p.projeto.nome;
-        w.importarQFD(pcRaiz(pc), w.JSON.parse(JSON.stringify(App.p.qfdDados)), 'QFD do projeto');
+        if (App.p.qfdDados) w.importarQFD(pcRaiz(pc), w.JSON.parse(JSON.stringify(App.p.qfdDados)), 'QFD do projeto');
+        if (migrar) {
+          const m = gestaoParaPc(w, pcRaiz(pc));
+          App.p.log.push({ dataHora: Nucleo.agoraIso(), acao: `Funções e princípios escritos no Gestão levados ao projeto conceitual: ${m.funcoes} função(ões), ${m.subfuncoes} subfunção(ões), ${m.principios} princípio(s)`, usuario: App.cfg.usuario || '' });
+          App.toast(`Sua estrutura de funções e os princípios escritos no Gestão foram levados ao projeto conceitual (${m.funcoes} funções, ${m.subfuncoes} subfunções, ${m.principios} princípios).`, 'ok', 9000);
+        }
         if (typeof w.preencherTudo === 'function') w.preencherTudo(pcRaiz(pc));
         pc.salvar('qfd');
       }

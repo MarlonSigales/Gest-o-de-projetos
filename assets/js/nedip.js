@@ -221,11 +221,15 @@ window.nedipNormalizar = function (prod) {
       validacao: () => ({ especUso: nedipTxt(e.especUso), campo: nedipTxt(e.campo), satisfacao: nedipTxt(e.satisfacao), melhorias: nedipTxt(e.melhorias), encerramento: nedipTxt(e.encerramento),
         questionarios: nedipLista(e.questionarios).map((q) => Object.assign({ publico: '', meio: '', respondentes: null, data: '', observacao: '' }, q)) }),
     };
-    out.etapas[et.id] = Object.assign(base, X[et.id]());
+    // campos que outros módulos gravam na fase e que não estão listados aqui (ex.: conceitualImportadoEm) não podem
+    // sumir a cada abertura/salvamento: começa do que veio e sobrescreve só os campos normalizados (todoQA 106)
+    const extras = Object.fromEntries(Object.entries(e).filter(([k]) => !(k in base)));
+    out.etapas[et.id] = Object.assign(extras, base, X[et.id]());
     if (et.id === 'informacional' && Array.isArray(e.consolidacaoNoQfd)) out.etapas.informacional.consolidacaoNoQfd = e.consolidacaoNoQfd.map(String); // o que da consolidação já foi para o QFD
   });
   if (Array.isArray(prod.aceiteEletrica)) out.aceiteEletrica = prod.aceiteEletrica; // aceites da parte elétrica (seções do conceitual)
   if (prod.pcDados && typeof prod.pcDados === 'object' && !Array.isArray(prod.pcDados)) out.pcDados = prod.pcDados; // projeto conceitual/preliminar completo (seções)
+  Object.keys(prod).forEach((k) => { if (!(k in out) && !['fases', 'etapas', 'tipo', 'aceiteEletrica', 'pcDados'].includes(k)) out[k] = prod[k]; }); // outros campos do produto não somem ao salvar
   return out;
 };
 
