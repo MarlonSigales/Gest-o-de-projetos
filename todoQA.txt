@@ -526,3 +526,7 @@ Atualizado em 16/11/2026. Os números são fixos (servem de referência); a orde
    aplicativo da fase) agora levam à seção correspondente dentro do Gestão; links e janelas que as próprias seções abririam
    para o QFD ou o projeto conceitual (ex.: "seguir para o projeto conceitual" no fechamento do QFD) também viram navegação
    para a seção. Sites externos (bases de patentes, MEGA, iMATEC, Apoio à Escrita de Patentes) continuam abrindo à parte.
+
+108. [feito] As patentes (relevância média ou alta) e as referências da aba Pesquisa vão direto para o estado da técnica do
+   projeto conceitual, sem precisar abrir a seção do QFD: são o banco de soluções de onde o conceitual tira princípios de
+   solução sozinho (ProjetoConceitual, todoQA 69).

@@ -707,6 +707,29 @@
     pq.noQfd = [...feitos];
     if (n) { App.marcarSujo(true); App.toast(`${n} item(ns) da aba Pesquisa entrou(aram) no estado da técnica do QFD (A.2).`, 'ok', 6000); }
   }
+  /**
+   * Patentes e referências da aba Pesquisa → estado da técnica do projeto conceitual, direto (sem esperar a seção do QFD
+   * abrir): é o banco de soluções de onde saem princípios de solução (todoQA 108).
+   */
+  function pesquisaParaPc() {
+    const pq = App.p && App.p.pesquisa, w = pcJanela(); if (!pq || !w) return;
+    const pc = glob(w, 'PC'), r = pc && pcRaiz(pc); if (!r || !Array.isArray(r.referencias)) return;
+    const k = (x) => norm(String(x || '')).replace(/[^a-z0-9]/g, '');
+    const tem = new Set(r.referencias.map((x) => k(x.identificacao || x.titulo)));
+    const tipoPc = { livro: 'artigo', capitulo: 'artigo', evento: 'artigo', tese: 'artigo', artigo: 'artigo', norma: 'norma', site: 'site', patente: 'patente' };
+    const novos = [];
+    (pq.patentes || []).filter((x) => (x.numero || x.titulo) && x.relevancia !== 'baixa').forEach((x) => {
+      if (tem.has(k(x.numero || x.titulo))) return; tem.add(k(x.numero || x.titulo));
+      novos.push({ id: w.uid('rf'), tipo: 'patente', identificacao: x.numero || '', titulo: x.titulo || x.numero, resumo: [x.titular && 'Titular: ' + x.titular, x.observacao].filter(Boolean).join('; '), link: x.link || '', origem: 'gestao' });
+    });
+    (pq.referencias || []).filter((x) => x.titulo).forEach((x) => {
+      if (tem.has(k(x.titulo))) return; tem.add(k(x.titulo));
+      novos.push({ id: w.uid('rf'), tipo: tipoPc[x.tipo] || 'artigo', identificacao: x.id || '', titulo: x.titulo, resumo: [x.autores, x.ano, x.veiculo].filter(Boolean).join(' · '), link: x.url || x.doi || '', origem: 'gestao' });
+    });
+    if (!novos.length) return;
+    r.referencias.push(...novos);
+    try { pc.salvar('pesquisa'); if (w.renderPagina && /principios|matriz/.test(w.location.hash)) w.renderPagina(true); } catch (e) { console.warn('Pesquisa → conceitual', e); }
+  }
   function pesquisaDoQfd(dados) {
     const pq = App.p.pesquisa; if (!pq || !window.Pesquisa) return;
     const tem = new Set((pq.patentes || []).map((x) => idRef(x.numero)));
@@ -813,6 +836,7 @@
   }
   async function aoCarregarPc(f, w) {
     const pc = glob(w, 'PC');
+    setTimeout(() => { try { pesquisaParaPc(); } catch (e) { /* segue */ } }, 1500);
     if (S.pcInitFrame === `pc:${f.pag}` && !S.pcPronto) {
       await esperar(() => glob(w, 'PC') && glob(w, 'PC').p && w.lerZipOuJson);
       if (S.pcInit === 'zip') {
@@ -928,6 +952,7 @@
       // a consolidação dos questionários mudou: os novos requisitos de cliente vão para o QFD
       const fq = Object.values(S.frames).find((f) => f.app === 'qfd' && f.carregado);
       if (fq) { empurrarConsolidacao(fq.el.contentWindow); empurrarPesquisa(fq.el.contentWindow); }
+      pesquisaParaPc();
       aplicarSoLeitura();
     } catch (e) { console.error('seções', e); }
   };
