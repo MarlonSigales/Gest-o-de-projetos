@@ -537,3 +537,6 @@ Atualizado em 16/11/2026. Os números são fixos (servem de referência); a orde
    "Copiar pedido" e "Colar a resposta da IA": a IA abre cada documento sem resumo ou sem princípios e devolve o JSON
    "gestao-pesquisa-resumos", que completa a tabela (só preenche o vazio; os princípios se somam). Resumo e princípios vão
    para o banco de soluções do projeto conceitual e ficam atualizados quando mudam aqui.
+
+[resolvido — 27/12/2026] Curadoria de dez/2026: ícones SVG (Lucide) no lugar dos emojis em toda a tela, trocados na hora por assets/js/icones.js; campos editáveis não são tocados; link de volta à Central de Aplicativos (da organização) no menu lateral; os vigias das seções do QFD e do Conceitual param quando a seção fecha ou o projeto troca (antes sobravam e se acumulavam).
+   QA: tests/secoes-e2e.js ok; 14 abas sem emoji e sem erro; intervalos estáveis em 3 após 4 trocas de projeto (antes 4, 6, 8, 10).

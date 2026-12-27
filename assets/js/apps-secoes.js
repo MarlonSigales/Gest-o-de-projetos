@@ -408,7 +408,7 @@
     S.criando = true; setTimeout(() => { S.criando = false; }, 200);
   }
   function destruirTudo() {
-    Object.values(S.frames).forEach((f) => f.el.remove());
+    Object.values(S.frames).forEach((f) => { clearInterval(f.vigia); f.el.remove(); }); // sem isto o vigia da seção fechada continuava rodando
     S.frames = {}; S.prep = { qfd: '', pc: '' }; S.pcInit = ''; S.pcInitFrame = ''; S.pcPronto = false;
   }
 

@@ -8,7 +8,7 @@
     <link rel="apple-touch-icon" href="assets/templates/icone-instagri-180.png">
 <title>Gestão de Projetos</title>
 <meta name="description" content="Gestão de projetos com macroentregas, TRL e relatórios — roda inteiramente no navegador.">
-<link rel="stylesheet" href="assets/css/app.css?v=20261117a">
+<link rel="stylesheet" href="assets/css/app.css?v=20261227a">
 </head>
 <body>
 <header class="topo">
@@ -40,6 +40,7 @@
     <button class="btn" id="btnSalvar">💾 Salvar</button>
     <button class="btn" id="btnConfig">⚙ Configurações</button>
   </div>
+<a class="link-central" href="https://ufpel-smart-agriculture.github.io/central-de-app/" title="Voltar à Central de Aplicativos" style="display:flex;align-items:center;gap:.45rem;padding:.7rem 1.1rem;color:#e6f2ef;font-size:.85rem;text-decoration:none;border-top:1px solid rgba(255,255,255,.18)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Central de Aplicativos</span></a>
 </aside>
 <main id="conteudo" class="conteudo"><div class="boas-vindas">Carregando…</div></main>
 </div>
@@ -52,49 +53,50 @@
 <noscript><p style="padding:20px">Este sistema precisa de JavaScript habilitado.</p></noscript>
 
 <!-- bibliotecas locais (funcionam sem internet): pdfmake (PDF) e JSZip (ZIP) -->
-<script src="lib/pdfmake.min.js?v=20261028e"></script>
-<script src="lib/vfs_fonts.js?v=20261028e"></script>
-<script src="lib/jszip.min.js?v=20261028e"></script>
-<script src="lib/megajs.min.js?v=20261130a"></script>
+<script src="assets/js/icones.js?v=20261227a"></script>
+<script src="lib/pdfmake.min.js?v=20261227a"></script>
+<script src="lib/vfs_fonts.js?v=20261227a"></script>
+<script src="lib/jszip.min.js?v=20261227a"></script>
+<script src="lib/megajs.min.js?v=20261227a"></script>
 <!-- sistema -->
-<script src="assets/js/config.js?v=20261028e"></script>
-<script src="assets/js/dfx.js?v=20261028e"></script>
-<script src="assets/js/trl_criterios.js?v=20261028e"></script>
-<script src="assets/js/nedip.js?v=20261130b"></script>
-<script src="assets/js/templates.js?v=20261028e"></script>
-<script src="assets/js/exemplo.js?v=20261116b"></script>
-<script src="assets/js/nucleo.js?v=20261130b"></script>
-<script src="assets/js/armazenamento.js?v=20261028e"></script>
-<script src="assets/js/email.js?v=20261028e"></script>
-<script src="assets/js/pdf.js?v=20261029i"></script>
-<script src="assets/js/app.js?v=20261130a"></script>
-<script src="assets/js/abas.js?v=20261117a"></script>
-<script src="assets/js/abnt.js?v=20261028e"></script>
-<script src="assets/js/macros.js?v=20261028e"></script>
-<script src="assets/js/gantt.js?v=20261028e"></script>
-<script src="assets/js/riscos.js?v=20261028e"></script>
-<script src="assets/js/trl.js?v=20261028e"></script>
-<script src="assets/js/produto.js?v=20261130a"></script>
-<script src="assets/js/economia.js?v=20261028e"></script>
-<script src="assets/js/formulario.js?v=20261029a"></script>
-<script src="assets/js/qfd.js?v=20261116b"></script>
-<script src="assets/js/blocos.js?v=20261029c"></script>
-<script src="assets/js/nedip_relatorio.js?v=20261103b"></script>
-<script src="assets/js/intermediarios.js?v=20261028e"></script>
-<script src="assets/js/pesquisa.js?v=20261130a"></script>
-<script src="assets/js/ideias.js?v=20261116b"></script>
-<script src="assets/js/ideias-export.js?v=20261117a"></script>
-<script src="assets/js/plano.js?v=20261117c"></script>
-<script src="assets/js/guia_exemplo.js?v=20261116b"></script>
-<script src="assets/js/relatorios.js?v=20261029r"></script>
-<script src="assets/js/mega.js?v=20261130a"></script>
-<script src="assets/js/simplificada.js?v=20261028e"></script>
-<script src="assets/js/dicas.js?v=20261029c"></script>
-<script src="assets/js/navegacao.js?v=20261028e"></script>
-<script src="assets/js/questionario-ia.js?v=20261029a"></script>
-<script src="assets/js/apps-secoes.js?v=20261130e"></script>
-<script src="assets/js/eletrica.js?v=20261103b"></script>
-<script src="assets/js/passos.js?v=20261029h"></script>
+<script src="assets/js/config.js?v=20261227a"></script>
+<script src="assets/js/dfx.js?v=20261227a"></script>
+<script src="assets/js/trl_criterios.js?v=20261227a"></script>
+<script src="assets/js/nedip.js?v=20261227a"></script>
+<script src="assets/js/templates.js?v=20261227a"></script>
+<script src="assets/js/exemplo.js?v=20261227a"></script>
+<script src="assets/js/nucleo.js?v=20261227a"></script>
+<script src="assets/js/armazenamento.js?v=20261227a"></script>
+<script src="assets/js/email.js?v=20261227a"></script>
+<script src="assets/js/pdf.js?v=20261227a"></script>
+<script src="assets/js/app.js?v=20261227a"></script>
+<script src="assets/js/abas.js?v=20261227a"></script>
+<script src="assets/js/abnt.js?v=20261227a"></script>
+<script src="assets/js/macros.js?v=20261227a"></script>
+<script src="assets/js/gantt.js?v=20261227a"></script>
+<script src="assets/js/riscos.js?v=20261227a"></script>
+<script src="assets/js/trl.js?v=20261227a"></script>
+<script src="assets/js/produto.js?v=20261227a"></script>
+<script src="assets/js/economia.js?v=20261227a"></script>
+<script src="assets/js/formulario.js?v=20261227a"></script>
+<script src="assets/js/qfd.js?v=20261227a"></script>
+<script src="assets/js/blocos.js?v=20261227a"></script>
+<script src="assets/js/nedip_relatorio.js?v=20261227a"></script>
+<script src="assets/js/intermediarios.js?v=20261227a"></script>
+<script src="assets/js/pesquisa.js?v=20261227a"></script>
+<script src="assets/js/ideias.js?v=20261227a"></script>
+<script src="assets/js/ideias-export.js?v=20261227a"></script>
+<script src="assets/js/plano.js?v=20261227a"></script>
+<script src="assets/js/guia_exemplo.js?v=20261227a"></script>
+<script src="assets/js/relatorios.js?v=20261227a"></script>
+<script src="assets/js/mega.js?v=20261227a"></script>
+<script src="assets/js/simplificada.js?v=20261227a"></script>
+<script src="assets/js/dicas.js?v=20261227a"></script>
+<script src="assets/js/navegacao.js?v=20261227a"></script>
+<script src="assets/js/questionario-ia.js?v=20261227a"></script>
+<script src="assets/js/apps-secoes.js?v=20261227a"></script>
+<script src="assets/js/eletrica.js?v=20261227a"></script>
+<script src="assets/js/passos.js?v=20261227a"></script>
 <script>App.iniciar();</script>
 </body>
 </html>
