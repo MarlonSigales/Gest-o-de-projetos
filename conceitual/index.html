@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- © 2026 Sistema de Projeto Conceitual — Inova Agro UFPel EMBRAPII. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE). -->
+<html lang="pt-BR" spellcheck="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Conceitual</title>
+    <meta name="description" content="Ferramenta para o projeto conceitual: escopo, função global, estrutura de funções, princípios de solução, matriz morfológica, seleção e concepção (Pahl et al.; Reis; Spagnolo).">
+    <link rel="icon" type="image/png" href="img/icone-instagri.png">
+    <link rel="apple-touch-icon" href="img/icone-instagri-180.png">
+    <link rel="stylesheet" href="css/style.css?v=20261227a">
+</head>
+<body>
+    <header class="topbar">
+        <button type="button" class="sidebar-toggle" aria-label="Abrir o menu de etapas" aria-expanded="false"></button>
+        <a href="#/inicio" class="topbar-marca" title="Início">
+            <img src="img/logo-instagri.png" alt="" height="36">
+            <span>Projeto Conceitual</span>
+        </a>
+        <span class="topbar-projeto" title="Nome do projeto (editar no Início)"><span id="topbar-projeto-nome">Sem projeto</span></span>
+        <span class="topbar-selo" id="topbar-selo" title="Os dados ficam guardados neste navegador; baixe o ZIP para levar a outro computador">guardado no navegador</span>
+        <button type="button" class="btn btn-primary topbar-zip" data-acao="baixar-zip" title="Baixar o projeto completo (dados, fotos, diagramas e relatório)">Baixar ZIP</button>
+    </header>
+
+    <div class="app-corpo">
+        <aside class="sidebar" id="sidebar">
+            <nav id="sidebar-nav" aria-label="Etapas do projeto conceitual"></nav>
+            <div class="sidebar-arquivo">
+                <span class="sidebar-arquivo-rotulo">Arquivo do projeto</span>
+                <span class="sidebar-arquivo-estado" id="sidebar-estado"></span>
+                <button type="button" class="sidebar-arquivo-btn" data-acao="baixar-zip">⬇ Baixar ZIP completo</button>
+                <details class="sidebar-arquivo-mais">
+                    <summary>Mais opções</summary>
+                    <div>
+                        <button type="button" class="sidebar-arquivo-link" data-acao="ir-nuvem">☁ Nuvem da equipe</button>
+                        <button type="button" class="sidebar-arquivo-link so-nuvem" data-acao="baixar-zip" data-copia="1">⬇ Baixar uma cópia em ZIP</button>
+                        <button type="button" class="sidebar-arquivo-link" data-acao="abrir">📂 Abrir projeto (.zip)</button>
+                        <button type="button" class="sidebar-arquivo-link" data-acao="importar-qfd">⇪ Importar do QFD (.json)</button>
+                        <button type="button" class="sidebar-arquivo-link" data-acao="exemplo">🚲 Carregar exemplo</button>
+                        <button type="button" class="sidebar-arquivo-link" data-acao="novo">✚ Novo projeto</button>
+                        <button type="button" class="sidebar-arquivo-link" data-acao="tour">❓ Como usar (tour)</button>
+                    </div>
+                </details>
+            </div>
+        <a class="link-central" href="https://ufpel-smart-agriculture.github.io/central-de-app/" title="Voltar à Central de Aplicativos" style="display:flex;align-items:center;gap:.45rem;padding:.7rem 1.1rem;color:inherit;font-size:.85rem;text-decoration:none;border-top:1px solid rgba(255,255,255,.18)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Central de Aplicativos</span></a>
+</aside>
+        <div class="sidebar-fundo" data-acao="fechar-menu"></div>
+
+        <div class="app-conteudo">
+            <main class="main-content" id="app" tabindex="-1"></main>
+            <nav class="etapa-nav" id="etapa-nav" aria-label="Navegação entre etapas"></nav>
+
+            <footer class="footer">
+                <div class="container">
+                    <div class="footer-logos">
+                        <img src="img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro - UFPel" height="64">
+                        <img src="img/logo-nimeq.png" alt="NIMEq" height="64">
+                        <img src="img/logo-instagri.png" alt="Laboratório de Instrumentação Agrícola - UFPel" height="64">
+                    </div>
+                    <p>&copy; 2026 Sistema de Projeto Conceitual - Desenvolvido para Engenheiros de Produto</p>
+                    <p class="footer-credits">
+                        <strong>Desenvolvedor:</strong> Marlon Soares Sigales<br>
+                        <strong>Equipe de projeto:</strong> Roger Toscan Spagnolo, Ângelo Vieira dos Reis, Ádamo de Sousa Araújo, Gizele Ingrid Gadotti, Eduardo Walker, Giusepe Stefanello, Fabrício Ardais<br>
+                        <strong>Equipe Inova Agro - UFPel - EMBRAPII</strong>
+                    </p>
+                    <p class="footer-credits">
+                        © 2026 Marlon Sigales. Todos os direitos reservados: copiar, reproduzir ou alterar o código exige autorização do autor.
+                    </p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div class="aviso-flutuante" id="aviso" role="status" aria-live="polite"></div>
+    <input type="file" id="arq-abrir" accept=".zip,.json,application/zip,application/json" hidden>
+    <input type="file" id="arq-qfd" accept=".json,application/json" hidden>
+    <input type="file" id="arq-imagem" accept="image/*" hidden>
+    <input type="file" id="arq-varios" accept=".zip,.json,application/zip,application/json" multiple hidden>
+    <input type="file" id="arq-camera" accept="image/*" capture="environment" hidden>
+    <datalist id="dl-verbos"></datalist>
+
+    <script src="js/icones.js?v=20261227a"></script>
+<script src="../lib/jszip.min.js"></script>
+    <script src="js/dados.js?v=20261227a"></script>
+    <script src="js/catalogo.js?v=20261227a"></script>
+    <script src="js/diagrama.js?v=20261227a"></script>
+    <script src="js/relatorio.js?v=20261227a"></script>
+    <script src="js/exemplo.js?v=20261227a"></script>
+    <script src="js/app.js?v=20261227a"></script>
+    <script src="js/etapas.js?v=20261227a"></script>
+    <script src="js/esboco.js?v=20261227a"></script>
+    <script src="js/biblioteca.js?v=20261227a"></script>
+    <script src="js/tour.js?v=20261227a"></script>
+    <script src="js/avaliacao.js?v=20261227a"></script>
+    <script src="js/fmea.js?v=20261227a"></script>
+    <script src="js/nuvem.js?v=20261227a"></script>
+    <script src="js/armazenamento.js?v=20261227a"></script>
+    <script src="js/assistente.js?v=20261227a"></script>
+    <script src="js/ia.js?v=20261227a"></script>
+    <script src="js/banco-solucoes.js?v=20261227a"></script>
+    <script src="js/analises.js?v=20261227a"></script>
+    <script src="js/componentes.js?v=20261227a"></script>
+    <script src="js/preliminar.js?v=20261227a"></script>
+    <script src="js/fechamento.js?v=20261227a"></script>
+    <script src="js/historico.js?v=20261227a"></script>
+    <script src="js/rodadas.js?v=20261227a"></script>
+    <script src="js/licoes.js?v=20261227a"></script>
+    <script src="js/ferramentas-prelim.js?v=20261227a"></script>
+    <script src="js/ia-preliminar.js?v=20261227a"></script>
+    <script src="js/fmea-prelim.js?v=20261227a"></script>
+    <script src="js/simplificado.js?v=20261227a"></script>
+    <script src="js/desenvolvimento.js?v=20261227a"></script>
+    <script src="js/misto.js?v=20261227a"></script>
+    <script src="js/aceite.js?v=20261227a"></script>
+</body>
+</html>

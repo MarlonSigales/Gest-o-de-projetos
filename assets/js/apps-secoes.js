@@ -9,7 +9,9 @@
  * Um só projeto: os dados do QFD e do projeto conceitual/preliminar ficam no JSON do Gestão (qfdDados e produto.pcDados).
  * Ao abrir a fase, o Gestão entrega esses dados aos sistemas; cada mudança feita numa seção volta sozinha ao Gestão
  * (critérios de qualidade, requisitos de cliente, funções, concepções, FMEA, lições) e às outras seções. Não há importar.
- * Os três sistemas ficam em marlonsigales.github.io (mesma origem), por isso dividem o armazenamento do navegador.
+ *
+ * Os dois sistemas ficam neste repositório (pastas qfd/ e conceitual/). O projeto conceitual e o preliminar rodam na própria
+ * página (conceitual-secao.js); as páginas do QFD ainda são embutidas.
  */
 (function () {
   'use strict';
@@ -47,7 +49,7 @@
   const gravarLS = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
   const tirarLS = (k) => { try { localStorage.removeItem(k); } catch (e) { /* ok */ } };
   const projId = () => (App.p && App.p.id) || '';
-  const glob = (w, nome) => { try { return w && w.eval(`typeof ${nome} !== 'undefined' ? ${nome} : undefined`); } catch (e) { return undefined; } };
+  const glob = (w, nome) => { if (w && w.PC) return w[nome]; try { return w && w.eval(`typeof ${nome} !== 'undefined' ? ${nome} : undefined`); } catch (e) { return undefined; } };
   const clone = (x) => JSON.parse(JSON.stringify(x));
   /** O projeto conceitual inteiro (numa seção da parte elétrica do misto, PC.p é só a parte). */
   const pcRaiz = (pc) => (pc && (pc.raiz || pc.p)) || null;
@@ -57,20 +59,11 @@
   const ativa = () => !!(App.p && !Nucleo.simplificado(App.p) && App.abaVisivel('produto'));
 
   // ---------------------------------------------------------------- endereços
-  /**
-   * Endereço dos sistemas: o das configurações (marlonsigales.github.io/QFD/ e /ProjetoConceitual/ — no GitHub Pages
-   * o caminho diferencia maiúsculas e é o nome do repositório). Só quando ele não é do mesmo site (cópia local, testes)
-   * usa as pastas vizinhas.
-   */
-  function base(app) {
-    const cfg = app === 'qfd' ? CONFIG.urlQfd : CONFIG.urlConceitual, local = app === 'qfd' ? '../qfd/' : '../projetoconceitual/';
-    try { const u = new URL(cfg, location.href); if (u.origin === location.origin) return new URL('./', u).href; } catch (e) { /* abaixo */ }
-    return new URL(local, location.href).href;
-  }
+  /** Pastas dos sistemas, ao lado desta página. */
+  const base = (app) => new URL(app === 'qfd' ? 'qfd/' : 'conceitual/', document.baseURI).href;
   /** Papéis de quem está usando, para a parte elétrica (só a equipe da área elétrica edita; coordenador e gestor aceitam). */
-  const papeisParam = () => { const r = App.papeisEletrica ? App.papeisEletrica() : { papeis: ['livre'], usuario: '' }; return `&papeis=${encodeURIComponent(r.papeis.join(','))}&usuario=${encodeURIComponent(r.usuario)}`; };
-  const urlDe = (app, pag) => (app === 'qfd' ? `${base('qfd')}pages/${pag}.html?gp=1`
-    : `${base('pc')}index.html?gp=1${papeisParam()}${pag.startsWith('e-') ? '&parte=eletrica' : ''}#/${pag.replace(/^e-/, '')}`);
+  const papeisDe = () => (App.papeisEletrica ? App.papeisEletrica() : { papeis: ['livre'], usuario: '' });
+  const urlQfd = (pag) => `${base('qfd')}pages/${pag}.html?gp=1`;
   const faseDe = (app, pag) => (app === 'qfd' ? 'informacional' : PC_PRE.some(([p]) => p === pag.replace(/^e-/, '')) && pag !== 'e-inicio' ? 'preliminar' : 'conceitual');
 
   // ---------------------------------------------------------------- seções na página
@@ -177,6 +170,11 @@
     const alvo = termo.toLowerCase();
     for (const { k, i } of ordem) {
       const f = S.frames[k]; if (!f || !f.carregado) continue;
+      if (f.secao) {
+        f.secao.atualizar();
+        const topo = ConceitualSecao.procurar(f.secao, termo); if (topo === null) continue;
+        S.busca = { termo, i }; window.scrollTo({ top: topo + window.scrollY - 140 }); return;
+      }
       let doc; try { doc = f.el.contentWindow.document; } catch (e) { continue; }
       if (!String(doc.body.innerText || '').toLowerCase().includes(alvo)) continue;
       S.busca = { termo, i };
@@ -242,7 +240,8 @@
   };
   /** Recarrega as seções do projeto conceitual (os papéis da parte elétrica mudaram). */
   App.secoesRecarregarPc = function () {
-    Object.values(S.frames).filter((f) => f.app === 'pc').forEach((f) => { f.carregado = false; f.el.src = urlDe('pc', f.pag === '__st' ? f.real : f.pag); });
+    if (S.pcInitFrame && !S.pcPronto) return; // ainda montando o projeto
+    Object.entries(S.frames).filter(([, f]) => f.app === 'pc').forEach(([k, f]) => { f.secao.destruir(); delete S.frames[k]; });
   };
 
   // ---------------------------------------------------------------- preparar os dados do projeto para os sistemas
@@ -398,17 +397,71 @@
   const REAL_ST = { qfd: 'ideias', pc: 'inicio' };
   function criar(k) {
     const [app, pag] = k.split(':'), real = pag === '__st' ? REAL_ST[app] : pag.replace(/^e-/, '');
+    if (app === 'pc') { criarPc(k, pag, real); return; }
     const el = document.createElement('iframe');
-    el.className = 'app-frame'; el.setAttribute('aria-label', (app === 'qfd' ? 'QFD: ' : 'Projeto conceitual: ') + pag); el.src = urlDe(app, pag === '__st' ? real : pag);
+    el.className = 'app-frame'; el.setAttribute('aria-label', 'QFD: ' + pag); el.src = urlQfd(real);
     el.setAttribute('scrolling', 'no');
     camada().appendChild(el);
     S.frames[k] = { el, app, pag, real, altura: 0, carregado: false, modal: false, oculto: pag === '__st' };
-    if (app === 'pc' && S.pcInit && !S.pcInitFrame) S.pcInitFrame = k;
     el.addEventListener('load', () => aoCarregar(k));
     S.criando = true; setTimeout(() => { S.criando = false; }, 200);
   }
+  /** Seção do projeto conceitual ou preliminar: na própria página (o código entra na primeira vez e fica). */
+  function criarPc(k, pag, real) {
+    if (!window.Conceitual) {
+      if (!S.baixandoPc) {
+        S.baixandoPc = true;
+        Libs.usar('conceitual').then(() => { S.baixandoPc = false; }, (e) => { App.toast('Projeto conceitual: ' + esc(e.message), 'erro', 9000); setTimeout(() => { S.baixandoPc = false; }, 5000); });
+      }
+      return; // o laço cria a seção assim que o código chegar
+    }
+    const pr = papeisDe(), f = S.frames[k] = { el: null, app: 'pc', pag, real, altura: 0, carregado: false, modal: false, oculto: pag === '__st' };
+    if (S.pcInit && !S.pcInitFrame) S.pcInitFrame = k;
+    const elet = pag.startsWith('e-');
+    f.secao = ConceitualSecao.criar({
+      pagina: real, parte: elet ? 'eletrica' : '', papeis: pr.papeis, usuario: pr.usuario,
+      aoNavegar: (h) => { if (!f.oculto) irParaSecao('pc', (elet ? 'e-' : '') + h); },
+      aoSalvar: (chave) => { if (chave === 'pc_projeto') agendarPc(); },
+      aoClicar: (ev, lugar) => interceptarPc(ev, f, lugar),
+      aoMedir: (a) => { if (Math.abs(a - f.altura) > 1) { f.altura = a; anotarAltura(f, a); } },
+      aoModal: (on) => { f.modal = on; const n = Object.values(S.frames).some((x) => x.app === 'pc' && x.modal); camada().style.zIndex = n ? '60' : ''; travarRolagem(n); },
+    });
+    f.el = f.secao.el; f.el.className = 'app-frame app-dentro'; f.el.setAttribute('role', 'region'); f.el.setAttribute('aria-label', 'Projeto conceitual: ' + pag);
+    f.el.style.display = 'none'; camada().appendChild(f.el);
+    const w = f.secao.w, toast = (m, t) => App.toast(String(m), /erro|danger|error/.test(t || '') ? 'erro' : /aviso|warn/.test(t || '') ? 'aviso' : 'ok');
+    w.avisar = toast;
+    w.open = (url, ...resto) => { const d = url ? destinoSistema(new URL(url, w.location.href).href) : null; if (d) { irParaSecao(d[0], d[1]); return null; } return window.open(url, ...resto); };
+    setTimeout(async () => { // depois de o sistema desenhar a página da seção
+      if (S.frames[k] !== f) return;
+      f.carregado = true;
+      const l = document.querySelector(`.app-lugar[data-chave="${k}"] .app-carregando`); if (l) l.remove();
+      try { await aoCarregarPc(f, w); atualizarStatus('pc'); }
+      catch (e) { console.error('seção', k, e); App.toast(`Seção ${esc(pag)}: ${esc(e.message)}`, 'erro', 9000); }
+    }, 0);
+  }
+  function agendarPc() { clearTimeout(S.timers.pc); S.timers.pc = setTimeout(() => syncPc(false), 1200); }
+  /** Com uma janela do sistema aberta, a página de trás não rola. */
+  function travarRolagem(on) {
+    const h = document.documentElement, barra = window.innerWidth - h.clientWidth;
+    if (on && !S.travada) { S.travada = true; h.style.overflow = 'hidden'; if (barra) h.style.paddingRight = barra + 'px'; }
+    else if (!on && S.travada) { S.travada = false; h.style.overflow = ''; h.style.paddingRight = ''; }
+  }
+  function anotarAltura(f, a) {
+    if (f.oculto || !App.p) return;
+    const c = App.p.config || (App.p.config = {}), k = `${f.app}:${f.pag}`; (c.secoesAlturas || (c.secoesAlturas = {}))[k] = a;
+    clearTimeout(f.agAltura); f.agAltura = setTimeout(() => guardarAlturaVista(k, a), 500);
+  }
+  /** Links de uma seção do conceitual: outra etapa vai para a seção dela; o endereço do Gestão nunca muda. */
+  function interceptarPc(ev, f, lugar) {
+    const a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('#')) { ev.preventDefault(); if (href.startsWith('#/')) { ev.stopPropagation(); lugar.hash = href; } return; }
+    if (a.hasAttribute('download') || /^(blob|data|mailto):/i.test(href)) return;
+    const d = destinoSistema(new URL(href, lugar.href).href);
+    if (d) { ev.preventDefault(); ev.stopPropagation(); irParaSecao(d[0], d[1]); }
+  }
   function destruirTudo() {
-    Object.values(S.frames).forEach((f) => { clearInterval(f.vigia); f.el.remove(); }); // sem isto o vigia da seção fechada continuava rodando
+    Object.values(S.frames).forEach((f) => { if (f.secao) { f.secao.destruir(); return; } clearInterval(f.vigia); f.el.remove(); }); // sem isto o vigia da seção fechada continuava rodando
     S.frames = {}; S.prep = { qfd: '', pc: '' }; S.pcInit = ''; S.pcInitFrame = ''; S.pcPronto = false;
   }
 
@@ -421,16 +474,6 @@
       html.gp-emb .main-content .container { max-width: none !important; padding: 0 2px !important; }
       html.gp-emb body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif !important; }
       html.gp-emb.gp-modal, html.gp-emb.gp-modal body { overflow: auto; }`,
-    pc: `html.gp-emb .topbar, html.gp-emb .sidebar, html.gp-emb .sidebar-toggle, html.gp-emb #etapa-nav, html.gp-emb .footer, html.gp-emb #aviso,
-      html.gp-emb .card.comecar, html.gp-emb .cartao-nuvem, html.gp-emb .qfd-navegador, html.gp-emb [data-acao="baixar-zip"], html.gp-emb [data-acao="arm-salvar-completo"],
-      html.gp-emb [data-acao="gestao-baixar"], html.gp-emb .cartao-prelim, html.gp-emb .titulo-num, html.gp-emb #etapa-conclusao, html.gp-emb .page-titulo h1 { display: none !important; }
-      html.gp-emb, html.gp-emb body { background: transparent !important; overflow: hidden; }
-      html.gp-emb .app-corpo { display: block !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
-      html.gp-emb .app-conteudo { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
-      html.gp-emb .main-content { min-height: 0 !important; padding: 4px 2px 8px !important; margin: 0 !important; max-width: none !important; }
-      html.gp-emb .etapa-cab, html.gp-emb .pagina-cab { margin-top: 0 !important; }
-      html.gp-emb body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif !important; }
-      html.gp-emb.gp-modal, html.gp-emb.gp-modal body { overflow: auto; }`,
   };
 
   async function aoCarregar(k) {
@@ -441,30 +484,23 @@
     const caminho = norm(w.location.pathname);
     if (f.app === 'qfd' && !caminho.endsWith(`/pages/${f.real}.html`)) {
       const m = caminho.match(/\/pages\/([a-z0-9-]+)\.html$/);
-      f.el.src = urlDe('qfd', f.real); if (m && m[1] !== f.real && !f.oculto) irParaSecao('qfd', m[1]); return;
+      f.el.src = urlQfd(f.real); if (m && m[1] !== f.real && !f.oculto) irParaSecao('qfd', m[1]); return;
     }
-    if (f.app === 'pc' && !/projetoconceitual|index\.html$|\/$/.test(caminho)) { f.el.src = urlDe('pc', f.pag === '__st' ? f.real : f.pag); return; }
     doc.documentElement.classList.add('gp-emb');
     const st = doc.createElement('style'); st.textContent = CSS[f.app]; doc.head.appendChild(st);
     const toast = (m, t) => App.toast(String(m), /erro|danger|error/.test(t || '') ? 'erro' : /aviso|warn/.test(t || '') ? 'aviso' : 'ok');
-    if (f.app === 'pc') w.avisar = (m, t) => toast(m, t);
-    else { w.showAlert = (m, t) => toast(m, t); if (typeof w.showToast === 'function') w.showToast = (m, t) => toast(m, t); }
+    { w.showAlert = (m, t) => toast(m, t); if (typeof w.showToast === 'function') w.showToast = (m, t) => toast(m, t); }
     doc.addEventListener('click', (ev) => interceptar(ev, f, w), true);
     // window.open de dentro da seção: os sistemas do Gestão abrem na seção; outros sites, normalmente
     try {
       const abrirOrig = w.open.bind(w);
       w.open = (url, ...resto) => { const d = url ? destinoSistema(new URL(url, w.location.href).href) : null; if (d) { irParaSecao(d[0], d[1]); return null; } return abrirOrig(url, ...resto); };
     } catch (e) { /* janela fechando */ }
-    if (f.app === 'pc') w.addEventListener('hashchange', () => {
-      const h = w.location.hash.replace(/^#\/?/, '').split('?')[0];
-      if (h && h !== f.real) { w.location.hash = '#/' + f.real; if (!f.oculto) irParaSecao('pc', (f.pag.startsWith('e-') ? 'e-' : '') + h); }
-    });
     const medir = () => {
       try {
         if (f.el.style.display === 'none' || !doc.body || !doc.body.clientWidth) return; // seção fora da tela atual: mantém a altura
         const m = doc.querySelector('.main-content') || doc.body;
-        const extra = f.app === 'pc' ? 0 : 0;
-        const a = Math.max(160, Math.ceil(m.getBoundingClientRect().bottom + (f.modal ? w.scrollY : 0) + 12 + extra));
+        const a = Math.max(160, Math.ceil(m.getBoundingClientRect().bottom + (f.modal ? w.scrollY : 0) + 12));
         if (!f.modal && Math.abs(a - f.altura) > 2) { f.altura = a; if (!f.oculto) { const c = App.p.config || (App.p.config = {}); (c.secoesAlturas || (c.secoesAlturas = {}))[`${f.app}:${f.pag}`] = a; guardarAlturaVista(`${f.app}:${f.pag}`, a); } }
       } catch (e) { /* página trocando */ }
     };
@@ -477,8 +513,7 @@
     f.carregado = true;
     const lugar = document.querySelector(`.app-lugar[data-chave="${k}"] .app-carregando`); if (lugar) lugar.remove();
     try {
-      if (f.app === 'qfd') await aoCarregarQfd(f, w);
-      else await aoCarregarPc(f, w);
+      await aoCarregarQfd(f, w);
       atualizarStatus(f.app);
     } catch (e) { console.error('seção', k, e); App.toast(`Seção ${esc(f.pag)}: ${esc(e.message)}`, 'erro', 9000); }
   }
@@ -491,9 +526,9 @@
     let u; try { u = new URL(url, location.href); } catch (e) { return null; }
     const cam = norm(decodeURIComponent(u.pathname));
     const sist = [CONFIG.urlQfd, CONFIG.urlConceitual].map((x) => { try { return new URL(x); } catch (e) { return null; } });
-    const mesmoSite = u.origin === location.origin || sist.some((x) => x && x.origin === u.origin);
+    const mesmoSite = u.origin === location.origin || sist.some((x) => x && x.origin === u.origin); // inclui os endereços antigos (/QFD/ e /ProjetoConceitual/)
     if (!mesmoSite) return null;
-    if (/\/projetoconceitual(\/|$)/.test(cam)) return ['pc', (u.hash.replace(/^#\/?/, '').split('?')[0]) || 'inicio'];
+    if (/\/(projeto)?conceitual(\/|$)/.test(cam)) return ['pc', (u.hash.replace(/^#\/?/, '').split('?')[0]) || 'inicio'];
     const m = cam.match(/\/qfd\/(?:pages\/([a-z0-9-]+)\.html)?/);
     if (m) return ['qfd', m[1] || QFD_PAGS[0][0]];
     return null;
@@ -508,16 +543,11 @@
       return;
     }
     const href = a.getAttribute('href') || '';
-    if (f.app === 'pc') {
-      if (href.startsWith('#/')) { const p = (f.pag.startsWith('e-') ? 'e-' : '') + href.slice(2).split('?')[0]; if (p !== f.pag) { ev.preventDefault(); ev.stopPropagation(); irParaSecao('pc', p); } }
-      else if (/qfd/i.test(href) && !/^https?:/i.test(href.replace(location.origin, ''))) { ev.preventDefault(); irParaSecao('qfd', QFD_PAGS[0][0]); }
-      return;
-    }
     if (href === '#' || href.startsWith('#') || /^javascript:/i.test(href)) return;
     let u; try { u = new URL(a.href); } catch (e) { return; }
     if (u.origin !== location.origin) return;
     const p = norm(u.pathname);
-    if (/projetoconceitual/.test(p)) { ev.preventDefault(); ev.stopPropagation(); irParaSecao('pc', (u.hash.replace(/^#\/?/, '').split('?')[0]) || 'inicio'); return; }
+    if (/\/(projeto)?conceitual(\/|$)/.test(p)) { ev.preventDefault(); ev.stopPropagation(); irParaSecao('pc', (u.hash.replace(/^#\/?/, '').split('?')[0]) || 'inicio'); return; }
     const m = p.match(/\/pages\/([a-z0-9-]+)\.html$/);
     if (m) { ev.preventDefault(); ev.stopPropagation(); irParaSecao('qfd', m[1]); return; }
     if (/\/index\.html$|\/qfd\/?$/.test(p)) { ev.preventDefault(); ev.stopPropagation(); irParaSecao('qfd', QFD_PAGS[0][0]); }
@@ -575,14 +605,15 @@
     for (const k in S.frames) {
       const f = S.frames[k], l = lugares[k], st = f.el.style;
       if (!l || f.oculto) { if (st.display !== 'none') st.display = 'none'; continue; }
-      if (f.altura && !f.modal && Math.abs(parseFloat(l.style.height) - f.altura) > 1) {
+      if (f.secao && f.secao.velho) { const q = l.getBoundingClientRect(); if (q.top < window.innerHeight * 1.5 && q.bottom > -window.innerHeight * 0.5) { f.secao.atualizar(); if (!f.secao.velho) break; } } // uma por quadro
+      if (f.altura && (!f.modal || f.secao) && Math.abs(parseFloat(l.style.height) - f.altura) > 1) {
         const antes = parseFloat(l.style.height) || 0, topoL = l.getBoundingClientRect().bottom; // seção inteira acima da tela
         l.style.height = f.altura + 'px';
         if (!S.alvo && topoL < topoAltura() && antes) window.scrollBy(0, f.altura - antes); // compensa a rolagem
       }
       const r = l.getBoundingClientRect();
-      if (f.modal) { const topo = topoAltura(); st.position = 'fixed'; st.top = topo + 'px'; st.left = r.left + 'px'; st.width = r.width + 'px'; st.height = (window.innerHeight - topo) + 'px'; }
-      else { st.position = 'absolute'; st.top = (r.top + sy) + 'px'; st.left = (r.left + sx) + 'px'; st.width = r.width + 'px'; st.height = r.height + 'px'; }
+      if (f.modal && !f.secao) { const topo = topoAltura(); st.position = 'fixed'; st.top = topo + 'px'; st.left = r.left + 'px'; st.width = r.width + 'px'; st.height = (window.innerHeight - topo) + 'px'; }
+      else { st.position = 'absolute'; st.top = (r.top + sy) + 'px'; st.left = (r.left + sx) + 'px'; st.width = r.width + 'px'; if (!f.secao) st.height = r.height + 'px'; }
       if (st.display === 'none') st.display = '';
     }
   }
@@ -595,13 +626,13 @@
     if (Math.abs(t) > 4) window.scrollTo({ top: window.scrollY + t });
   }
   /**
-   * Peso (todoQA 68): cada seção carrega o sistema inteiro. Acima do limite (8; 3 no celular), descarrega a seção mais
+   * Peso (todoQA 68): cada seção do QFD carrega o sistema inteiro (as do conceitual, na própria página, não precisam sair). Acima do limite (8; 3 no celular), descarrega a seção mais
    * longe da tela (guarda a altura) — primeiro as de outras fases; ela volta a carregar quando se chega perto.
    */
   function descarregarLonge(lugares) {
     const agora = Date.now(); if (agora - (S.ultDescarga || 0) < 800) return;
     const limite = window.innerWidth < 860 ? 3 : 8, vh = window.innerHeight;
-    const vivos = Object.entries(S.frames).filter(([, f]) => !f.oculto);
+    const vivos = Object.entries(S.frames).filter(([, f]) => !f.oculto && !f.secao);
     if (vivos.length <= limite) return;
     const cand = vivos.filter(([k, f]) => !f.modal && f.el !== document.activeElement && k !== S.pcInitFrame && (f.carregado || !lugares[k]))
       .map(([k, f]) => { const l = lugares[k]; if (!l) return { k, d: Infinity }; const r = l.getBoundingClientRect(); return { k, d: r.bottom < 0 ? -r.bottom : r.top > vh ? r.top - vh : 0 }; })
@@ -716,14 +747,19 @@
     const pc = glob(w, 'PC'), r = pc && pcRaiz(pc); if (!r || !Array.isArray(r.referencias)) return;
     const k = (x) => norm(String(x || '')).replace(/[^a-z0-9]/g, '');
     const porChave = new Map();
-    r.referencias.forEach((x) => { const c = k(x.identificacao || x.titulo); if (!porChave.has(c)) porChave.set(c, []); porChave.get(c).push(x); });
+    let mudou = 0;
+    // patente: pelo número; as outras: pelo título (a identificação delas é um código interno). Cópias iguais que versões
+    // anteriores acrescentavam a cada redesenho saem aqui.
+    const chaveDe = (x) => (x.tipo === 'patente' ? k(x.identificacao || x.titulo) : k(x.titulo || x.identificacao)), vistas = new Set();
+    const unicas = r.referencias.filter((x) => { if (x.origem !== 'gestao') return true; const c = x.tipo + '|' + chaveDe(x); if (vistas.has(c)) { mudou++; return false; } vistas.add(c); return true; });
+    if (mudou) r.referencias = unicas;
+    r.referencias.forEach((x) => { const c = chaveDe(x); if (!porChave.has(c)) porChave.set(c, []); porChave.get(c).push(x); });
     const tipoPc = { livro: 'artigo', capitulo: 'artigo', evento: 'artigo', tese: 'artigo', artigo: 'artigo', norma: 'norma', site: 'site', patente: 'patente' };
     const docs = [];
     (pq.patentes || []).filter((x) => (x.numero || x.titulo) && x.relevancia !== 'baixa').forEach((x) => docs.push({ chave: k(x.numero || x.titulo),
       d: { tipo: 'patente', identificacao: x.numero || '', titulo: x.titulo || x.numero, resumo: pzTxtS(x.resumo), principios: pzTxtS(x.principios), link: x.link || '', detalhes: [x.titular && 'Titular: ' + x.titular, x.observacao].filter(Boolean).join('; ') } }));
     (pq.referencias || []).filter((x) => x.titulo).forEach((x) => docs.push({ chave: k(x.titulo),
       d: { tipo: tipoPc[x.tipo] || 'artigo', identificacao: x.id || '', titulo: x.titulo, resumo: pzTxtS(x.resumo), principios: pzTxtS(x.principios), link: x.url || x.doi || '', detalhes: [x.autores, x.ano, x.veiculo].filter(Boolean).join(' · ') } }));
-    let mudou = 0;
     docs.forEach(({ chave, d }) => {
       const ja = (porChave.get(chave) || []).filter((x) => x.origem === 'gestao'); // as cópias vindas do QFD não são mexidas (o QFD as reescreve)
       if (!ja.length) { // documento novo no banco de soluções (o conceitual junta as cópias repetidas)
@@ -842,7 +878,7 @@
   const pcFrames = () => Object.values(S.frames).filter((f) => f.app === 'pc' && f.carregado);
   function pcJanela() {
     const fs = pcFrames(), at = fs.find((f) => f.el === document.activeElement) || fs[0];
-    try { const w = at && at.el.contentWindow; return w && glob(w, 'PC') && glob(w, 'PC').p ? w : null; } catch (e) { return null; }
+    try { const w = at && at.secao.emDia(); return w && w.PC && w.PC.p ? w : null; } catch (e) { return null; }
   }
   async function aoCarregarPc(f, w) {
     const pc = glob(w, 'PC');
@@ -947,7 +983,7 @@
       return;
     }
     if (ev.key === 'qfd_data') { clearTimeout(S.timers.qfd); S.timers.qfd = setTimeout(syncQfd, 700); }
-    if (ev.key === 'pc_projeto') { clearTimeout(S.timers.pc); S.timers.pc = setTimeout(() => syncPc(false), 1200); }
+    if (ev.key === 'pc_projeto') { Object.values(S.frames).forEach((f) => { if (f.secao) f.secao.mudou('pc_projeto'); }); agendarPc(); }
   });
 
   // ---------------------------------------------------------------- ao desenhar: prepara os dados quando a fase mostra seções

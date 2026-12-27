@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR" spellcheck="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/icone-instagri.png">
+    <link rel="apple-touch-icon" href="img/icone-instagri-180.png">
+    <title>Sistema QFD - Quality Function Deployment</title>
+    <!-- Preload para o CSS carregar imediatamente (evita carregar só após clique no file://) -->
+    <link rel="preload" href="css/style.css?v=20261227a" as="style">
+    <link rel="stylesheet" href="css/style.css?v=20261227a">
+    <link rel="stylesheet" href="lib/fontawesome/css/all.min.css">
+</head>
+<body class="page-dashboard">
+
+    <header class="topbar">
+        <button type="button" class="sidebar-toggle" aria-label="Abrir o menu" aria-controls="sidebar" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <a href="index.html" class="topbar-marca" title="Dashboard">
+            <img src="img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro" height="34">
+            <span>Sistema QFD</span>
+        </a>
+        <span class="topbar-projeto" title="Nome do projeto (editar no Dashboard)"><i class="fas fa-folder-open"></i> <span id="topbar-projeto-nome">Projeto</span></span>
+        <span class="topbar-selo" title="Os dados ficam salvos neste navegador; exporte o backup para levar a outro computador"><i class="fas fa-globe"></i> guardado no navegador</span>
+        <div class="topbar-acoes">
+            <div class="nav-dropdown topbar-backup">
+                <a href="#" class="dropdown-toggle"><i class="fas fa-database"></i> <span class="topbar-rotulo">Backup &amp; Export</span> <i class="fas fa-chevron-down topbar-seta"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#" onclick="exportProjectData()"><i class="fas fa-download"></i> Exportar Backup (JSON)</a>
+                    <a href="#" onclick="exportarEEnviarEmail()"><i class="fas fa-envelope"></i> Exportar e enviar por e-mail</a>
+                    <a href="#" onclick="document.getElementById('import-file').click()"><i class="fas fa-upload"></i> Importar Backup (JSON)</a>
+                    <hr>
+                    <a href="#" onclick="document.getElementById('import-csv-cliente').click()"><i class="fas fa-file-csv"></i> Importar Req. Cliente (CSV)</a>
+                    <a href="#" onclick="document.getElementById('import-csv-projeto').click()"><i class="fas fa-file-csv"></i> Importar Req. Projeto (CSV)</a>
+                    <hr>
+                    <a href="#" onclick="exportPageData('cliente')"><i class="fas fa-file-export"></i> Exportar Req. Cliente</a>
+                    <a href="#" onclick="exportPageData('projeto')"><i class="fas fa-file-export"></i> Exportar Req. Projeto</a>
+                    <a href="#" onclick="exportPageData('matriz')"><i class="fas fa-file-export"></i> Exportar Matriz QFD</a>
+                </div>
+            </div>
+        </div>
+        <input type="file" id="import-file" style="display: none;" onchange="importProjectData(event)" accept=".json">
+        <input type="file" id="import-csv-cliente" style="display: none;" onchange="importCSV(event, 'cliente')" accept=".csv">
+        <input type="file" id="import-csv-projeto" style="display: none;" onchange="importCSV(event, 'projeto')" accept=".csv">
+    </header>
+    <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <nav aria-label="Etapas do QFD">
+            <a href="index.html" class="sidebar-link ativo" aria-current="page" title="Dashboard"><i class="fas fa-home"></i><span>Dashboard</span></a>
+            <div class="sidebar-grupo">Etapas do QFD</div>
+            <a href="pages/requisitos-cliente.html" class="sidebar-link" title="Requisitos de Cliente"><span class="sidebar-num">1</span><span>Requisitos de Cliente</span></a>
+            <a href="pages/comparacao-cliente.html" class="sidebar-link" title="Comparação (Mudge)"><span class="sidebar-num">2</span><span>Comparação (Mudge)</span></a>
+            <a href="pages/requisitos-projeto.html" class="sidebar-link" title="Requisitos de Projeto"><span class="sidebar-num">3</span><span>Requisitos de Projeto</span></a>
+            <a href="pages/correlacao-projeto.html" class="sidebar-link" title="Correlação (telhado)"><span class="sidebar-num">4</span><span>Correlação (telhado)</span></a>
+            <a href="pages/matriz-qfd.html" class="sidebar-link" title="Matriz QFD"><span class="sidebar-num">5</span><span>Matriz QFD</span></a>
+            <a href="pages/especificacoes.html" class="sidebar-link" title="Especificações"><span class="sidebar-num">6</span><span>Especificações</span></a>
+            <a href="pages/avaliacao-competitiva.html" class="sidebar-link" title="Avaliação Competitiva"><span class="sidebar-num">7</span><span>Avaliação Competitiva</span></a>
+            <a href="pages/atendimento-requisitos.html" class="sidebar-link" title="Atendimento"><span class="sidebar-num">8</span><span>Atendimento</span></a>
+            <a href="pages/fechamento.html" class="sidebar-link" title="Fechamento (abstração e função global)"><span class="sidebar-num">9</span><span>Fechamento</span></a>
+            <a href="pages/relatorio.html" class="sidebar-link" title="Relatório"><span class="sidebar-num">10</span><span>Relatório</span></a>
+            <div class="sidebar-grupo">Apoio</div>
+            <a href="pages/ideias.html" class="sidebar-link" title="Caderno de Ideias"><i class="fas fa-lightbulb"></i><span>Caderno de Ideias</span></a>
+            <a href="pages/referencias.html" class="sidebar-link" title="Estado da técnica e referências"><i class="fas fa-book"></i><span>Referências</span></a>
+            <a href="pages/tutorial.html" class="sidebar-link" title="Tutorial: projeto de exemplo (roda de bicicleta)"><i class="fas fa-graduation-cap"></i><span>Tutorial</span></a>
+        </nav>
+    <a class="link-central" href="https://ufpel-smart-agriculture.github.io/central-de-app/" title="Voltar à Central de Aplicativos" style="display:flex;align-items:center;gap:.45rem;padding:.7rem 1.1rem;color:#e6f2ef;font-size:.85rem;text-decoration:none;border-top:1px solid rgba(255,255,255,.18)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Central de Aplicativos</span></a>
+</aside>
+        <div class="app-conteudo">
+            <div class="page-titulo">
+                <h1><i class="fas fa-home"></i> Dashboard do projeto</h1>
+                <p>Quality Function Deployment - Ferramenta para Engenheiros de Produto</p>
+            </div>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="dashboard">
+
+                <div class="proximo-passo" id="proximo-passo"></div>
+
+                <div class="projeto-card">
+                    <h3><i class="fas fa-folder-open"></i> Projeto</h3>
+                    <div class="projeto-campos projeto-campos-nome">
+                        <div class="form-group">
+                            <label for="projeto-nome">Nome do projeto</label>
+                            <input type="text" id="projeto-nome" class="form-control" maxlength="100" placeholder="Ex.: Semeadora compacta">
+                            <small class="form-text">Usado no assunto do e-mail ("qfd - nome"), no nome do backup e no título do relatório.</small>
+                        </div>
+                    </div>
+                    <details class="projeto-mais" id="projeto-mais">
+                        <summary>Mais dados do projeto (opcional) — e-mails, cliente, instituição e equipe <span id="projeto-mais-n"></span></summary>
+                        <div class="projeto-campos">
+                        <div class="form-group">
+                            <label for="projeto-emails">E-mails dos envolvidos</label>
+                            <textarea id="projeto-emails" class="form-control" rows="2" placeholder="pessoa@exemplo.com, outra@exemplo.com"></textarea>
+                            <small class="form-text" id="projeto-emails-aviso">Separe por vírgula ou linha. Recebem o backup ao exportar.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="projeto-cliente">Cliente</label>
+                            <input type="text" id="projeto-cliente" class="form-control" maxlength="120" placeholder="Empresa ou pessoa para quem o produto é desenvolvido">
+                        </div>
+                        <div class="form-group">
+                            <label for="projeto-instituicao">Instituição</label>
+                            <input type="text" id="projeto-instituicao" class="form-control" maxlength="160" placeholder="Ex.: UFPel - Inova Agro - EMBRAPII">
+                        </div>
+                        <div class="form-group projeto-equipe">
+                            <label for="projeto-equipe">Equipe</label>
+                            <textarea id="projeto-equipe" class="form-control" rows="3" placeholder="Uma pessoa por linha, ex.: Roger Spagnolo — coordenador"></textarea>
+                            <small class="form-text">Aparecem na capa do relatório.</small>
+                        </div>
+                        </div>
+                    <div class="projeto-acoes">
+                        <button type="button" class="btn btn-primary" onclick="exportarEEnviarEmail()"><i class="fas fa-envelope"></i> Exportar e enviar por e-mail</button>
+                        <button type="button" class="btn btn-secondary" id="btn-compartilhar" style="display: none;" onclick="compartilharBackup()"><i class="fas fa-share-alt"></i> Compartilhar com o arquivo anexado</button>
+                    </div>
+                    <p class="projeto-dica">O e-mail abre já com os envolvidos e o assunto; anexe o arquivo .json que é baixado na mesma hora (links de e-mail não conseguem anexar sozinhos).</p>
+                    </details>
+                </div>
+
+                <div class="progress-section">
+                    <h3>Progresso do Projeto</h3>
+                    <div class="progress-cards">
+                        <div class="progress-card clickable" id="progress-cliente" onclick="window.location.href='pages/requisitos-cliente.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Requisitos de Cliente</h4>
+                                <p class="status" id="status-cliente">Não iniciado</p>
+                                <span class="count" id="count-cliente">0 requisitos</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-comparacao" onclick="window.location.href='pages/comparacao-cliente.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Comparação Cliente</h4>
+                                <p class="status" id="status-comparacao">Não iniciado</p>
+                                <span class="count" id="count-comparacao">0% completo</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-projeto" onclick="window.location.href='pages/requisitos-projeto.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Requisitos de Projeto</h4>
+                                <p class="status" id="status-projeto">Não iniciado</p>
+                                <span class="count" id="count-projeto">0 requisitos</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-correlacao" onclick="window.location.href='pages/correlacao-projeto.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-network-wired"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Correlação Projeto</h4>
+                                <p class="status" id="status-correlacao">Não iniciado</p>
+                                <span class="count" id="count-correlacao">0% completo</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-qfd" onclick="window.location.href='pages/matriz-qfd.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-table"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Matriz QFD</h4>
+                                <p class="status" id="status-qfd">Não iniciado</p>
+                                <span class="count" id="count-qfd">0% completo</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-especificacoes" onclick="window.location.href='pages/especificacoes.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Especificações</h4>
+                                <p class="status" id="status-especificacoes">Não iniciado</p>
+                                <span class="count" id="count-especificacoes">0% completo</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-competitiva" onclick="window.location.href='pages/avaliacao-competitiva.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Avaliação Competitiva</h4>
+                                <p class="status" id="status-competitiva">Não iniciado</p>
+                                <span class="count" id="count-competitiva">0% completo</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-atendimento" onclick="window.location.href='pages/atendimento-requisitos.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-check-double"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Atendimento aos Requisitos</h4>
+                                <p class="status" id="status-atendimento">Não iniciado</p>
+                                <span class="count" id="count-atendimento">0% atendido</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-ideias" onclick="window.location.href='pages/ideias.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Caderno de Ideias</h4>
+                                <p class="status" id="status-ideias">Nenhum registro</p>
+                                <span class="count" id="count-ideias">0 ideias · 0 falhas</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-tutorial" onclick="window.location.href='pages/tutorial.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Tutorial</h4>
+                                <p class="status">Projeto de exemplo</p>
+                                <span class="count">Roda de bicicleta</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-referencias" onclick="window.location.href='pages/referencias.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Estado da técnica</h4>
+                                <p class="status" id="status-referencias">Nenhum registro</p>
+                                <span class="count" id="count-referencias">0 referências</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-fechamento" onclick="window.location.href='pages/fechamento.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-flag-checkered"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Fechamento</h4>
+                                <p class="status" id="status-fechamento">Não iniciado</p>
+                                <span class="count" id="count-fechamento">0/5 passos</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-card clickable" id="progress-relatorio" onclick="window.location.href='pages/relatorio.html'">
+                            <div class="card-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Relatório PDF</h4>
+                                <p class="status" id="status-relatorio">Não disponível</p>
+                                <span class="count" id="count-relatorio">Aguardando dados</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <details class="info-section sobre-qfd">
+                    <summary><h3>Sobre o QFD</h3></summary>
+                    <p>O Quality Function Deployment (QFD) é uma metodologia de desenvolvimento de produtos que traduz as necessidades dos clientes em características técnicas específicas. Este sistema guia você através de todas as etapas necessárias para criar uma matriz QFD completa.</p>
+                    
+                    <div class="steps-overview">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Requisitos de Cliente</h4>
+                                <p>Defina o que o cliente deseja do produto</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Comparação Par a Par</h4>
+                                <p>Hierarquize a importância dos requisitos</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Requisitos de Projeto</h4>
+                                <p>Defina as características técnicas</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Correlação</h4>
+                                <p>Analise as relações entre requisitos técnicos</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Matriz QFD</h4>
+                                <p>Relacione requisitos de cliente com projeto</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>Especificações</h4>
+                                <p>Defina unidades, valores e aspectos indesejáveis</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">7</div>
+                            <div class="step-content">
+                                <h4>Avaliação Competitiva</h4>
+                                <p>Compare com os concorrentes na visão dos clientes</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">8</div>
+                            <div class="step-content">
+                                <h4>Atendimento</h4>
+                                <p>Verifique quanto o projeto atende a cada requisito do cliente</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">9</div>
+                            <div class="step-content">
+                                <h4>Relatório</h4>
+                                <p>Gere o documento final em PDF</p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logos">
+                <img src="img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro - UFPel" height="64">
+                <img src="img/logo-nimeq.png" alt="NIMEq" height="64">
+                <img src="img/logo-instagri.png" alt="Laboratório de Instrumentação Agrícola - UFPel" height="64">
+            </div>
+            <p>&copy; 2026 Sistema QFD - Desenvolvido para Engenheiros de Produto</p>
+            <p class="footer-credits">
+                <strong>Desenvolvedor:</strong> Marlon Soares Sigales<br>
+                <strong>Equipe de projeto:</strong> Roger Toscan Spagnolo, Ângelo Vieira dos Reis, Ádamo de Sousa Araújo, Gizele Ingrid Gadotti, Eduardo Walker, Giusepe Stefanello, Fabrício Ardais<br>
+                <strong>Equipe Inova Agro - UFPel - EMBRAPII</strong>
+            </p>
+            <p class="footer-credits">
+                © 2026 Marlon Sigales. Todos os direitos reservados: copiar, reproduzir ou alterar o código exige autorização do autor.
+            </p>
+        </div>
+    </footer>
+        </div>
+    </div>
+
+    <script src="js/icones.js?v=20261227a"></script>
+<script src="js/database.js?v=20261227a"></script>
+    <script src="js/utils.js?v=20261227a"></script>
+    <script src="js/dashboard.js?v=20261227a"></script>
+</body>
+</html>
+

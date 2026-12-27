@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR" spellcheck="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../img/icone-instagri.png">
+    <link rel="apple-touch-icon" href="../img/icone-instagri-180.png">
+    <title>Especificações - Sistema QFD</title>
+    <link rel="preload" href="../css/style.css?v=20261227a" as="style">
+    <link rel="stylesheet" href="../css/style.css?v=20261227a">
+    <link href="../lib/fontawesome/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="topbar">
+        <button type="button" class="sidebar-toggle" aria-label="Abrir o menu" aria-controls="sidebar" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <a href="../index.html" class="topbar-marca" title="Dashboard">
+            <img src="../img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro" height="34">
+            <span>Sistema QFD</span>
+        </a>
+        <span class="topbar-projeto" title="Nome do projeto (editar no Dashboard)"><i class="fas fa-folder-open"></i> <span id="topbar-projeto-nome">Projeto</span></span>
+        <span class="topbar-selo" title="Os dados ficam salvos neste navegador; exporte o backup para levar a outro computador"><i class="fas fa-globe"></i> guardado no navegador</span>
+        <div class="topbar-acoes">
+            <div class="nav-page-actions">
+                <a href="matriz-qfd.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Matriz QFD
+                </a>
+                <a href="avaliacao-competitiva.html" class="btn btn-primary">
+                    Av. Competitiva <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="nav-dropdown topbar-backup">
+                <a href="#" class="dropdown-toggle"><i class="fas fa-database"></i> <span class="topbar-rotulo">Backup &amp; Export</span> <i class="fas fa-chevron-down topbar-seta"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#" onclick="exportProjectData()"><i class="fas fa-download"></i> Exportar Backup (JSON)</a>
+                    <a href="#" onclick="exportarEEnviarEmail()"><i class="fas fa-envelope"></i> Exportar e enviar por e-mail</a>
+                    <a href="#" onclick="document.getElementById('import-file').click()"><i class="fas fa-upload"></i> Importar Backup (JSON)</a>
+                    <hr>
+                    <a href="#" onclick="exportEspecificacoesJson()"><i class="fas fa-file-export"></i> Exportar Especificações (JSON)</a>
+                    <a href="#" onclick="document.getElementById('import-especificacoes-json').click()"><i class="fas fa-file-import"></i> Importar Especificações (JSON)</a>
+                </div>
+            </div>
+        </div>
+        <input type="file" id="import-file" style="display: none;" onchange="importProjectData(event)" accept=".json">
+        <input type="file" id="import-especificacoes-json" style="display: none;" onchange="importEspecificacoesJson(event)" accept=".json">
+    </header>
+    <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <nav aria-label="Etapas do QFD">
+            <a href="../index.html" class="sidebar-link" title="Dashboard"><i class="fas fa-home"></i><span>Dashboard</span></a>
+            <div class="sidebar-grupo">Etapas do QFD</div>
+            <a href="requisitos-cliente.html" class="sidebar-link" title="Requisitos de Cliente"><span class="sidebar-num">1</span><span>Requisitos de Cliente</span></a>
+            <a href="comparacao-cliente.html" class="sidebar-link" title="Comparação (Mudge)"><span class="sidebar-num">2</span><span>Comparação (Mudge)</span></a>
+            <a href="requisitos-projeto.html" class="sidebar-link" title="Requisitos de Projeto"><span class="sidebar-num">3</span><span>Requisitos de Projeto</span></a>
+            <a href="correlacao-projeto.html" class="sidebar-link" title="Correlação (telhado)"><span class="sidebar-num">4</span><span>Correlação (telhado)</span></a>
+            <a href="matriz-qfd.html" class="sidebar-link" title="Matriz QFD"><span class="sidebar-num">5</span><span>Matriz QFD</span></a>
+            <a href="especificacoes.html" class="sidebar-link ativo" aria-current="page" title="Especificações"><span class="sidebar-num">6</span><span>Especificações</span></a>
+            <a href="avaliacao-competitiva.html" class="sidebar-link" title="Avaliação Competitiva"><span class="sidebar-num">7</span><span>Avaliação Competitiva</span></a>
+            <a href="atendimento-requisitos.html" class="sidebar-link" title="Atendimento"><span class="sidebar-num">8</span><span>Atendimento</span></a>
+            <a href="fechamento.html" class="sidebar-link" title="Fechamento (abstração e função global)"><span class="sidebar-num">9</span><span>Fechamento</span></a>
+            <a href="relatorio.html" class="sidebar-link" title="Relatório"><span class="sidebar-num">10</span><span>Relatório</span></a>
+            <div class="sidebar-grupo">Apoio</div>
+            <a href="ideias.html" class="sidebar-link" title="Caderno de Ideias"><i class="fas fa-lightbulb"></i><span>Caderno de Ideias</span></a>
+            <a href="referencias.html" class="sidebar-link" title="Estado da técnica e referências"><i class="fas fa-book"></i><span>Referências</span></a>
+            <a href="tutorial.html" class="sidebar-link" title="Tutorial: projeto de exemplo (roda de bicicleta)"><i class="fas fa-graduation-cap"></i><span>Tutorial</span></a>
+        </nav>
+    <a class="link-central" href="https://ufpel-smart-agriculture.github.io/central-de-app/" title="Voltar à Central de Aplicativos" style="display:flex;align-items:center;gap:.45rem;padding:.7rem 1.1rem;color:#e6f2ef;font-size:.85rem;text-decoration:none;border-top:1px solid rgba(255,255,255,.18)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Central de Aplicativos</span></a>
+</aside>
+        <div class="app-conteudo">
+            <div class="page-titulo">
+                <h1><i class="fas fa-clipboard-list"></i> Especificações de Projeto</h1>
+                <p>Quadro de especificações técnicas hierarquizadas pelo QFD</p>
+            </div>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h2>Quadro de Especificações dos Requisitos de Projeto</h2>
+                <p>Requisitos ordenados pela hierarquia do QFD. Preencha a unidade e a meta: mínimo (≥), máximo (≤), nominal (= com tolerância ±) ou intervalo. O tipo vem sugerido pelo sentido de melhoria (↑ ≥, ↓ ≤, * =). O texto explicativo (opcional) aparece como balão flutuante no relatório. Os aspectos indesejáveis são pré-preenchidos com correlações fortemente negativas (<strong>--</strong>) do telhado.</p>
+            </div>
+
+            <div class="card status-card">
+                <div class="status-info">
+                    <div class="status-item">
+                        <div class="status-icon"><i class="fas fa-list-ol"></i></div>
+                        <div class="status-content">
+                            <h4 id="total-requisitos">0 Requisitos</h4>
+                            <p>Ordenados pelo QFD</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon"><i class="fas fa-check-double"></i></div>
+                        <div class="status-content">
+                            <h4 id="especificacoes-preenchidas">0 / 0</h4>
+                            <p>Linhas com unidade e valor</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon"><i class="fas fa-percentage"></i></div>
+                        <div class="status-content">
+                            <h4 id="progresso-percentual">0%</h4>
+                            <p>Completude</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="insufficient-data" class="card alert-card" style="display: none;">
+                <div class="alert-content">
+                    <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="alert-text">
+                        <h3>Sem requisitos de projeto</h3>
+                        <p>Cadastre requisitos de projeto e complete a matriz QFD antes de definir especificações.</p>
+                        <div class="alert-actions">
+                            <a href="requisitos-projeto.html" class="btn btn-primary">Requisitos de Projeto</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="especificacoes-section" class="card" style="display: none;">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-table"></i> Especificações
+                        <button type="button" class="btn btn-sm btn-secondary" onclick="refreshAspectosFromRoof()" style="margin-left: 1rem;">
+                            <i class="fas fa-sync"></i> Atualizar aspectos do telhado
+                        </button>
+                    </h3>
+                </div>
+
+                <div class="tercios-legend comparacao-tercios-legend" style="margin: 0 1rem 1rem;">
+                    <span class="tercio-item tercio-superior">Terço superior (maior importância QFD)</span>
+                    <span class="tercio-item tercio-medio">Terço médio</span>
+                    <span class="tercio-item tercio-inferior">Terço inferior</span>
+                </div>
+
+                <div class="especificacoes-table-wrapper">
+                    <table class="report-table especificacoes-table">
+                        <thead>
+                            <tr>
+                                <th>Requisito de Projeto (hierarquia QFD)</th>
+                                <th title="Dificuldade técnica (1 = muito fácil, 5 = muito difícil), cadastrada em Requisitos de Projeto">Dif.</th>
+                                <th>Unidade de mensuração</th>
+                                <th>Valor meta</th>
+                                <th title="Como verificar se a meta foi atingida">Forma de avaliação</th>
+                                <th title="Aparece como balão flutuante no relatório">Texto explicativo <i class="fas fa-comment-dots"></i></th>
+                                <th>Aspectos indesejáveis</th>
+                            </tr>
+                        </thead>
+                        <tbody id="especificacoes-tbody"></tbody>
+                    </table>
+                </div>
+
+                <div class="form-group justificativa-hierarquia">
+                    <label for="justificativa-hierarquia"><i class="fas fa-list-ol"></i> Justificativa da hierarquização</label>
+                    <textarea id="justificativa-hierarquia" class="form-control" rows="3" maxlength="3000"
+                        placeholder="Por que esta lista (ordem do QFD) foi adotada para o projeto; ex.: os requisitos do terço superior concentram as necessidades de maior peso..."></textarea>
+                    <small class="form-text">Aparece no relatório, abaixo dos quadros dos terços (Requisitos de Projeto).</small>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logos">
+                <img src="../img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro - UFPel" height="64">
+                <img src="../img/logo-nimeq.png" alt="NIMEq" height="64">
+                <img src="../img/logo-instagri.png" alt="Laboratório de Instrumentação Agrícola - UFPel" height="64">
+            </div>
+            <p>&copy; 2026 Sistema QFD - Desenvolvido para Engenheiros de Produto</p>
+            <p class="footer-credits">
+                <strong>Desenvolvedor:</strong> Marlon Soares Sigales<br>
+                <strong>Equipe de projeto:</strong> Roger Toscan Spagnolo, Ângelo Vieira dos Reis, Ádamo de Sousa Araújo, Gizele Ingrid Gadotti, Eduardo Walker, Giusepe Stefanello, Fabrício Ardais<br>
+                <strong>Equipe Inova Agro - UFPel - EMBRAPII</strong>
+            </p>
+            <p class="footer-credits">
+                © 2026 Marlon Sigales. Todos os direitos reservados: copiar, reproduzir ou alterar o código exige autorização do autor.
+            </p>
+        </div>
+    </footer>
+        </div>
+    </div>
+
+    <script src="../js/icones.js?v=20261227a"></script>
+<script src="../js/database.js?v=20261227a"></script>
+    <script src="../js/utils.js?v=20261227a"></script>
+    <script src="../js/especificacoes.js"></script>
+</body>
+</html>

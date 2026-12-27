@@ -1,12 +1,11 @@
 /* Copyright (c) 2026 Marlon Sigales. Todos os direitos reservados. Copiar, reproduzir ou alterar este código exige autorização do autor (ver LICENSE). */
 /**
  * Teste de ponta a ponta das seções (QFD, conceitual e preliminar dentro do Gestão) — todoQA 76.
- * Precisa das três pastas lado a lado (gest-o-de-projetos, qfd, projetoconceitual) e do Playwright:
- *   cd <pasta que tem as três> && node gest-o-de-projetos/tests/secoes-e2e.js
+ * Só precisa do Playwright: node tests/secoes-e2e.js (na pasta do repositório).
  */
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const RAIZ = path.resolve(__dirname, '..', '..'), PORTA = 8799;
+const RAIZ = path.join(__dirname, '..'), PORTA = 8799;
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.zip': 'application/zip' };
 const servidor = http.createServer((req, res) => {
   const p = path.join(RAIZ, decodeURIComponent(req.url.split('?')[0]));
@@ -22,7 +21,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }), pg = await ctx.newPage();
   const erros = []; pg.on('pageerror', (e) => erros.push(e.message)); pg.on('dialog', (d) => d.accept());
   const entrar = async (p) => {
-    await p.goto(`http://localhost:${PORTA}/gest-o-de-projetos/index.html`); await espera(2000);
+    await p.goto(`http://localhost:${PORTA}/index.html`); await espera(2000);
     if (await p.$('#modal:not(.oculto) input')) { const i = await p.$$('#modalCorpo input'); await i[0].fill('Teste'); await i[1].fill('teste@exemplo.com'); await p.click('#modalCorpo button'); await espera(800); }
     await p.evaluate(async () => { await App.acoes['carregar-exemplo'](); }); await espera(1500); await p.evaluate(() => App.fecharModal());
   };
@@ -38,8 +37,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(await pg.evaluate(() => App.p.qualidade.some((x) => /\[e2e\]/.test(x.requisito))), 'QFD → Qualidade sem importar');
     await pg.evaluate(() => { App.etapaSel = 'conceitual'; App.render(); }); await espera(300);
     await pg.evaluate(() => App.irParaSecao('pc', 'concepcao')); await espera(8000);
-    const fp = pg.frames().find((x) => /projetoconceitual/.test(x.url()) && /concepcao/.test(x.url()));
-    await fp.evaluate(() => { const v = PC.p.variantes.find((x) => x.id === PC.p.concepcao.varianteId); v.nome += ' [e2e]'; PC.salvar('e2e'); }); await espera(3000);
+    await pg.evaluate(() => { const { PC } = App.secoes.frames['pc:concepcao'].el.contentWindow; const v = PC.p.variantes.find((x) => x.id === PC.p.concepcao.varianteId); v.nome += ' [e2e]'; PC.salvar('e2e'); }); await espera(3000);
     ok(await pg.evaluate(() => App.p.produto.etapas.conceitual.concepcoes.some((x) => /\[e2e\]/.test(x.nome))), 'conceitual → Gestão sem importar');
     ok(await pg.evaluate(() => $$('.cartao.so-leitura').length >= 3), 'quadros do Gestão alimentados pelas seções só para leitura');
     await pg.evaluate(async () => { await App.salvar(); }); await espera(2500); await pg.evaluate(() => App.fecharModal());
@@ -51,6 +49,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
     for (const fase of ['detalhado', 'producao', 'lancamento', 'validacao']) {
       ok(await pg.evaluate((fs) => { App.aba = 'produto'; App.etapaSel = fs; App.render(); return $$('#conteudo .cartao.passo').length >= 6 && !/Entrada da fase/.test($('#conteudo').innerText); }, fase), `passos em ${fase}, sem "Entrada da fase"`);
     }
+    ok(await pg.evaluate(() => !$$('iframe.app-frame').some((x) => /conceitual/.test(x.src))), 'conceitual na própria página (nada embutido)');
     ok(!erros.length, 'sem erros de página' + (erros.length ? ': ' + erros.join(' | ') : ''));
   } catch (e) { ok(false, 'execução: ' + e.message); }
   await b.close(); servidor.close();

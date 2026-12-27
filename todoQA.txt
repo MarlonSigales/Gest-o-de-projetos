@@ -543,3 +543,10 @@ Atualizado em 16/11/2026. Os números são fixos (servem de referência); a orde
 
 [resolvido — 27/12/2026] Fluidez da abertura (dez/2026): bibliotecas de PDF, MEGA e o exemplo (assets/js/libs.js) saíram da abertura; entram no primeiro uso ou alguns segundos depois de a tela abrir (com economia de dados ligada, só no uso).
    QA: Download da abertura (gzip) de 2,5 MB para 0,4 MB. As figuras do modelo entram uma vez só no PDF: o da macroentrega do exemplo caiu de 1,85 MB para 0,78 MB. Relatórios (andamento, macroentrega, fase) comparados página a página com a versão anterior: iguais; e2e das seções ok.
+
+[em teste — 27/12/2026] Um repositório só (etapas 1 e 2): o QFD (pasta qfd/) e o Projeto Conceitual (pasta conceitual/) passaram a morar aqui. As seções do conceitual e do preliminar rodam na própria página (assets/js/conceitual-secao.js + conceitual/conceitual.js), sem página embutida e sem limite de seções abertas; as do QFD continuam embutidas (etapa 3).
+   Ao mudar qualquer coisa em conceitual/js, conceitual/css ou conceitual/index.html: node conceitual/montar.js (a conferência é node conceitual/montar.js --conferir).
+   QA: 17 seções (32 no projeto misto) com o mesmo texto e a mesma altura da versão anterior, no computador e no celular; projetos sem pcDados e com ZIP anexo migram igual; tests/secoes-e2e.js ok; testes do conceitual 55 ok e do QFD 101 ok.
+
+[em teste — 27/12/2026] Referências da aba Pesquisa repetidas no projeto conceitual: a cada redesenho entravam de novo (comparava o título com o código interno). Agora entram uma vez, e as cópias já gravadas saem sozinhas ao abrir a fase.
+   QA: no exemplo, 34 → 74 em segundos antes; agora fica em 18.
