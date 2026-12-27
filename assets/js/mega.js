@@ -70,6 +70,7 @@ window.Nuvem = (() => {
 
     /** Entra com e-mail e senha (e código 2FA, se houver). A senha não é guardada. */
     async conectar({ email, senha, codigo, lembrar }) {
+      await Libs.usar('mega').catch(() => {});
       if (!this.disponivel()) throw new Error('biblioteca do MEGA não carregada (lib/megajs.min.js).');
       email = String(email || '').trim(); senha = String(senha || '');
       if (!email || !senha) throw new Error('informe e-mail e senha da conta MEGA.');
@@ -89,7 +90,9 @@ window.Nuvem = (() => {
     async retomar() {
       if (storage) return true;
       const s = lerSessao();
-      if (!s || !this.disponivel()) return false;
+      if (!s) return false;
+      await Libs.usar('mega').catch(() => {});
+      if (!this.disponivel()) return false;
       try {
         const st = window.mega.Storage.fromJSON(s.sessao);
         st.options.keepalive = false;
@@ -155,6 +158,7 @@ App.megaPreencher = async function (contexto) {
   if (!caixa) return;
   caixa.dataset.contexto = contexto;
   const criar = `<a href="${Nuvem.URL_CRIAR}" target="_blank" rel="noopener">Criar conta no MEGA (grátis)</a>`;
+  if (!Nuvem.disponivel()) { caixa.innerHTML = '<p class="muted">Preparando o acesso ao MEGA…</p>'; await Libs.usar('mega').catch(() => {}); if (caixa !== $('#megaCaixa')) return; }
   if (!Nuvem.disponivel()) { caixa.innerHTML = `<p class="gap-neg">A biblioteca do MEGA não carregou (lib/megajs.min.js).</p><p>${criar}</p>`; return; }
   if (!Nuvem.conectado) { caixa.innerHTML = '<p class="muted">Verificando a sessão do MEGA…</p>'; await Nuvem.retomar(); }
   if (caixa !== $('#megaCaixa')) return; // a caixa foi fechada enquanto esperava

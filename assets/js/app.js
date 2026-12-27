@@ -408,6 +408,7 @@ App.acoes['novo-navegador'] = () => App.novoNavegador();
 App.acoes['ir-importar'] = () => App.telaImportar();
 App.acoes['carregar-exemplo'] = async () => {
   if (!App.confirmarDescartar()) return;
+  try { await Libs.usar('exemplo'); } catch (e) { App.toast('Exemplo: ' + esc(e.message), 'erro'); return; }
   const ex = Nucleo.clonar(window.EXEMPLO.projeto);
   ex.id = uid('prj');
   const arm = new ArmazemNavegador(ex.id, ex.projeto.nome);

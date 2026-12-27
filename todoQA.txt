@@ -540,3 +540,6 @@ Atualizado em 16/11/2026. Os números são fixos (servem de referência); a orde
 
 [resolvido — 27/12/2026] Curadoria de dez/2026: ícones SVG (Lucide) no lugar dos emojis em toda a tela, trocados na hora por assets/js/icones.js; campos editáveis não são tocados; link de volta à Central de Aplicativos (da organização) no menu lateral; os vigias das seções do QFD e do Conceitual param quando a seção fecha ou o projeto troca (antes sobravam e se acumulavam).
    QA: tests/secoes-e2e.js ok; 14 abas sem emoji e sem erro; intervalos estáveis em 3 após 4 trocas de projeto (antes 4, 6, 8, 10).
+
+[resolvido — 27/12/2026] Fluidez da abertura (dez/2026): bibliotecas de PDF, MEGA e o exemplo (assets/js/libs.js) saíram da abertura; entram no primeiro uso ou alguns segundos depois de a tela abrir (com economia de dados ligada, só no uso).
+   QA: Download da abertura (gzip) de 2,5 MB para 0,4 MB. As figuras do modelo entram uma vez só no PDF: o da macroentrega do exemplo caiu de 1,85 MB para 0,78 MB. Relatórios (andamento, macroentrega, fase) comparados página a página com a versão anterior: iguais; e2e das seções ok.

@@ -133,7 +133,8 @@ const pessoas = (l) => (l || []).map((r) => `${r.nome || ''}${r.email ? ' <' + r
 Pdf.fontes = () => ({ Roboto: { normal: 'Roboto-Regular.ttf', bold: 'Roboto-Medium.ttf', italics: 'Roboto-Italic.ttf', bolditalics: 'Roboto-MediumItalic.ttf' } });
 
 // ------------------------------------------------------------------ elementos do template
-const T = () => window.TEMPLATES;
+/** Figuras do modelo pelo nome: as imagens (assets/js/templates.js) só entram em Pdf.gerar, no dicionário do pdfmake. */
+const T = () => new Proxy({}, { get: (_, nome) => 'modelo_' + String(nome) });
 
 function textoVigencia(p) {
   const v = Nucleo.vigencia(p);
@@ -881,11 +882,12 @@ Pdf.roteiroQuestionario = function (p) {
 
 /** Gera o PDF e devolve um Blob. */
 Pdf.gerar = function (doc) {
-  return new Promise((ok, falha) => {
+  return Libs.usar('pdf').then(() => new Promise((ok, falha) => {
     try {
+      doc.images = Object.assign({}, doc.images, Object.fromEntries(Object.entries(window.TEMPLATES).map(([n, v]) => ['modelo_' + n, v])));
       if (Array.isArray(doc.content)) Pdf.ajustarQuebras(doc.content);
       const gerador = pdfMake.createPdf(doc, null, Pdf.fontes());
       gerador.getBlob((b) => ok(b));
     } catch (e) { falha(e); }
-  });
+  }));
 };
