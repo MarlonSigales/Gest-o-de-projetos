@@ -135,7 +135,7 @@
     const fs = Object.values((App.secoes && App.secoes.frames) || {}).filter((f) => f.app === 'pc' && f.carregado);
     for (const f of fs) {
       try {
-        const w = f.el.contentWindow, pc = w && w.eval("typeof PC !== 'undefined' ? PC : undefined"); // const PC não fica em window
+        const w = f.secao.emDia(), pc = w.PC;
         if (pc && typeof w.diagramasDoProjeto === 'function') return { w, pc };
       } catch (e) { /* outra origem */ }
     }

@@ -11,6 +11,7 @@ const Libs = (function () {
     pdf: ['lib/pdfmake.min.js', 'lib/vfs_fonts.js', 'assets/js/templates.js'],
     exemplo: ['assets/js/exemplo.js'],
     mega: ['lib/megajs.min.js'],
+    conceitual: ['conceitual/conceitual.js'],
   };
   const prontas = {};
   const script = (src) => new Promise((ok, falha) => {
@@ -28,7 +29,7 @@ const Libs = (function () {
   }
   window.addEventListener('load', () => {
     if (navigator.connection && navigator.connection.saveData) return;
-    setTimeout(async () => { for (const n of ['pdf', 'mega', 'exemplo']) { try { await usar(n); } catch (e) { return; } } }, 4000);
+    setTimeout(async () => { for (const n of ['conceitual', 'pdf', 'mega', 'exemplo']) { try { await usar(n); } catch (e) { return; } } }, 4000);
   });
   return { usar };
 })();

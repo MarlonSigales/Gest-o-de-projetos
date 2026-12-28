@@ -1,0 +1,812 @@
+QFD - QA
+Site: https://marlonsigales.github.io/QFD/index.html
+Atualizado em 14/10/2026 — dados na versão 10 — 96 testes automáticos
+
+Legenda: [fazer] pendente · [aguardando] depende de outra pessoa ou material ·
+         [futuro] fica para depois · [RESOLVIDO] feito e testado ·
+         [rejeitado] não será feito ("por hora" = pode voltar)
+
+==========================================================================================
+RESUMO
+
+  Por fazer ............ 0
+  Aguardando ........... 2   (confirmações com o Roger)
+  Futuro ............... 1   (P14)
+  Resolvidos ........... 46  (agrupados por área)
+  Rejeitados ........... 17
+
+==========================================================================================
+1. POR FAZER
+
+Nada pendente.
+
+==========================================================================================
+2. AGUARDANDO
+
+[aguardando Roger] Hierarquização "com telhado" (campo 8 da Fig. 10): telhado com
+            pesos ++ = +5, + = +1, - = -1, -- = -5 e uma segunda lista de
+            importância, comparada por terços (Quadros 5 a 7), com a posição com
+            telhado ao lado da posição sem telhado nos quadros do relatório.
+            Falta a fórmula exata (Reis, 2003) que reproduz os valores da Fig. 36.
+
+[aguardando Roger] Confirmar a fórmula das classes de 1 a 10 do valor do requisito
+            de cliente. Adotada: classe = arredondar(10 × peso / maior peso),
+            mínimo 1.
+
+[futuro] P14 - Módulo de planejamento do produto. (prompt na seção 7)
+
+==========================================================================================
+3. RESOLVIDOS
+
+--- Integração ----------------------------------------------------------------------------
+
+[RESOLVIDO] Botão "➜ Seguir para o projeto conceitual" no bloco "Arquivo do projeto":
+            abre o Sistema de Projeto Conceitual, que lê este QFD direto do
+            navegador (mesmo endereço github.io, chave qfd_data) em "Usar este
+            QFD", sem baixar arquivo. O Gestão de Projetos também lê o QFD daqui.
+
+[RESOLVIDO] Fim do QFD (Fechamento): cartão "Próxima fase — Projeto conceitual"
+            com o botão "Abrir o projeto conceitual com este QFD", que abre o
+            sistema em outra aba (#/inicio?qfd=navegador) e importa o QFD sozinho,
+            já com as etapas pré-preenchidas. O botão da barra lateral usa o mesmo
+            endereço. Em outro computador: backup + "Importar do QFD".
+
+--- Requisitos ---------------------------------------------------------------------------
+
+[RESOLVIDO] Texto explicativo em cada requisito e especificação, com balão
+            flutuante nas demais páginas (comparação, correlação, matriz, relatório).
+
+[RESOLVIDO] Requisito formador de função / de boa prática de projeto (intenção),
+            para cliente e projeto, com justificativa obrigatória. O requisito
+            marcado sai da comparação, do telhado, da matriz, das especificações,
+            da avaliação competitiva e do atendimento, e vai para a seção
+            "Requisitos fora do QFD" do relatório. Comparações e relações ficam
+            guardadas e voltam ao desmarcar.
+
+[RESOLVIDO] Aviso de redação no requisito de cliente ("ser/ter/estar +
+            substantivo"): quando começa por outro verbo no infinitivo
+            ("eliminar plantas"), aviso abaixo da descrição e botão "Marcar como
+            formador de função". Só aviso, não bloqueia.
+
+[RESOLVIDO] Verificação da lista de requisitos de projeto: cartão em Requisitos de
+            Projeto com 6 critérios (validade, completude, operacionalidade, não
+            redundância, concisão, praticabilidade), "Confirmar verificação" e
+            opção "Exigir a verificação antes da Matriz QFD" (só bloqueia se
+            marcada; lista alterada pede nova confirmação). Requisitos excluídos
+            com motivo ficam em "Requisitos descartados". Seção no relatório.
+
+[RESOLVIDO] Lista de Requisitos de Projeto sem estilo: as regras de CSS da lista
+            valiam só para Requisitos de Cliente; agora valem para as duas.
+
+--- Comparação, telhado e Matriz QFD -----------------------------------------------------
+
+[RESOLVIDO] Roteiro de preenchimento do Roger no balão e na janela de cada célula:
+            na matriz, "Pode este RP influenciar este RC? Este RC afeta este RP?
+            → fraca, moderada ou forte"; no telhado, as 4 perguntas do Apêndice B
+            para a combinação de setas dos dois requisitos.
+
+[RESOLVIDO] Diagrama de Mudge não recarrega mais a página a cada comparação;
+            "Remover" recalcula a importância.
+
+[RESOLVIDO] "← Anterior" e Shift+Enter no Mudge, no telhado e na Matriz QFD.
+
+[RESOLVIDO] Linhas abaixo da Matriz QFD: Soma (Σ relação × importância),
+            Percentual (%), Ranking (empates na mesma posição) e Dificuldade
+            técnica; também no relatório.
+
+[RESOLVIDO] Texto explicativo da especificação no balão da Matriz QFD.
+
+[RESOLVIDO] Dificuldade técnica (P16): linha na Matriz, coluna nas
+            Especificações e "Requisitos críticos" (terço superior com
+            dificuldade 4 ou 5) no relatório. Pesos inalterados.
+
+[RESOLVIDO] Valor do requisito de cliente na Matriz: pontuação do Mudge (padrão)
+            ou classes de 1 a 10 (opção na própria Matriz); recalcula na hora e
+            aparece no relatório. Fórmula aguardando confirmação (seção 2).
+
+--- Especificações, concorrentes e atendimento -------------------------------------------
+
+[RESOLVIDO] Aspectos indesejáveis vêm das correlações -- do telhado.
+
+[RESOLVIDO] "Valor meta" (P02): ≥ mínimo, ≤ máximo, = nominal com ±, ou
+            intervalo; tipo sugerido pelo sentido de melhoria. Valores antigos
+            migram sozinhos; texto não numérico fica marcado "Revisar meta".
+
+[RESOLVIDO] Coluna "Forma de avaliação" (teste de campo, bancada, cálculo...).
+
+[RESOLVIDO] Concorrência nas Especificações (P05): melhor valor dos concorrentes
+            abaixo da meta, "Usar como meta" (≥ para ↑, ≤ para ↓) e aviso quando a
+            meta está abaixo do melhor concorrente.
+
+[RESOLVIDO] Justificativa da hierarquização (abaixo do quadro), que sai no
+            relatório.
+
+[RESOLVIDO] Índices na comparação de concorrentes: fórmulas entre requisitos
+            (RP2 / RP1, (RP3 - RP4) * 100), valor por produto, melhor concorrente e
+            situação; também no relatório e no CSV.
+
+--- Apoio ao projeto informacional ------------------------------------------------------
+
+[RESOLVIDO] Tutorial com projeto completo de exemplo (roda de bicicleta urbana):
+            página "Tutorial" (barra lateral -> Apoio e cartão no Dashboard) com
+            o botão "Carregar o exemplo" (oferece backup do projeto atual antes) e
+            o passo a passo das 13 páginas, dizendo o que observar no exemplo em
+            cada uma. O exemplo preenche todas as etapas: 5 RC + 1 formador de
+            função, Mudge, 6 RP, telhado, matriz, metas, 2 concorrentes, índice,
+            referências, ideias, falha, verificação e fechamento.
+
+[RESOLVIDO] Caderno de Ideias (P10): ideias de solução e falhas analisadas;
+            botão 💡 com contador em cada requisito; "Criar requisito neutro" a
+            partir de uma falha; anexo no relatório.
+
+[RESOLVIDO] Referências / estado da técnica (P13): patentes, normas, artigos,
+            produtos e sites, com link, data de consulta, resumo e requisitos
+            ligados; aparecem no cartão do requisito, no Dashboard e no relatório.
+
+[RESOLVIDO] Fechamento (P15), etapa 9: abstração em 5 passos, formulações do
+            problema com a adotada marcada e função global em caixa-preta
+            (energia contínua, material dupla, sinal tracejada). Seção no
+            relatório.
+
+[RESOLVIDO] Botão "Sugerir" em cada passo da abstração: rascunho automático a
+            partir dos requisitos, dos terços, dos sentidos e da função global.
+
+--- Relatório ----------------------------------------------------------------------------
+
+[RESOLVIDO] Capa de página inteira (logos, título, cliente, instituição,
+            responsável, equipe, data, versão) e sumário com seções numeradas.
+            Cliente, Instituição e Equipe ficam no cartão "Projeto" do Dashboard.
+
+[RESOLVIDO] Diagrama de Mudge completo (matriz com valores, S e %).
+
+[RESOLVIDO] Requisitos de projeto em quadros separados por terço (posição, ID,
+            requisito, sentido, imp. rel., dificuldade).
+
+[RESOLVIDO] Quadro de especificações no formato do Quadro 8 (requisito, valor
+            meta, forma de avaliação, aspectos indesejados), em folha deitada.
+
+[RESOLVIDO] PDF montado seção a seção: seção que não cabe começa na página
+            seguinte; margens de 2 cm em todas as páginas e na impressão.
+
+[RESOLVIDO] Dois relatórios: "Equipe de projeto" (completo) e "Apresentação" (sem
+            textos explicativos, inconsistências, diagnóstico e análises).
+
+[RESOLVIDO] Comparação com concorrentes sem corte: quadro "Produtos comparados"
+            (Nosso, C1...Cn) e tabelas com códigos.
+
+[RESOLVIDO] Telhado sem a lista de pares RPx ↔ RPy; só a contagem por tipo.
+
+[RESOLVIDO] Relatório quebrava após a adição das especificações.
+
+[RESOLVIDO] Coluna vazia extra nas tabelas do relatório (estilo antigo de balão).
+
+--- Projeto, backup e e-mail -------------------------------------------------------------
+
+[RESOLVIDO] Nome do projeto e e-mails dos envolvidos (cartão "Projeto" no
+            Dashboard). "Exportar e enviar por e-mail" baixa o JSON e abre o e-mail
+            com os envolvidos e o assunto "qfd - <nome>" (anexar o arquivo à mão);
+            "Compartilhar" anexa o JSON onde o navegador permite.
+
+[RESOLVIDO] Estrutura dos dados com versão e migração automática (hoje versão 10);
+            backups antigos continuam abrindo.
+
+--- Aparência e navegação ----------------------------------------------------------------
+
+[RESOLVIDO] Citações bibliográficas removidas dos textos que o sistema mostra
+            (telas, balões e relatório): "Como avaliar (Spagnolo, 2011)", "(Pahl &
+            Beitz, Seção ...)", "(Roozenburg & Eekels, 1995)", "(Reis, 2003)",
+            "(Fonseca, 2000)". Ficam só nos comentários do código e no QA.
+
+[RESOLVIDO] Identidade visual igual à do Gestão de Projetos: paleta teal
+            (#085357) / verde (#409580) / limão (#a8e156); barra superior com
+            logo, nome do projeto e Backup; barra lateral com as 10 etapas
+            numeradas, Caderno de Ideias e Referências. No celular a barra lateral
+            abre pelo botão ☰.
+
+[RESOLVIDO] Relatório com o design do Gestão de Projetos (27/10/2026), mesma disposição
+            das informações: capa com fundo pontilhado, "RELATÓRIO DE QFD — CASA DA
+            QUALIDADE" grande à esquerda e blocos teal/limão; títulos "1 TÍTULO" com
+            linha limão; subtítulos verdes; tabelas com cabeçalho verde e linhas
+            zebradas; caixas com barra lateral. No PDF, cabeçalho (título + logo +
+            linha limão) e rodapé (instituição, data de emissão e página) em todas as
+            páginas menos a capa. Ao imprimir (Ctrl+P) sai só o relatório, com a capa
+            na 1ª página inteira (antes saía junto a tela de configuração).
+[RESOLVIDO] Nome corrigido no rodapé: Giusepe Stefanello (com um p).
+[RESOLVIDO] Matriz QFD no relatório: "RP1", "RP2"… na horizontal (girados ficavam de
+            cabeça para baixo e apertados) e colunas mais largas; com mais de 10 RP a
+            seção sai em folha deitada e, com mais de 20, as colunas ficam compactas,
+            para a matriz caber inteira no PDF (verificado de 6 a 28 RP).
+
+[RESOLVIDO] Botão "Marcar etapa como concluída" no título de cada etapa (27/10/2026), para
+            as etapas que não precisam ser preenchidas 100% (ex.: telhado só com as
+            correlações que existem). A etapa passa a contar como concluída no menu
+            lateral, no Dashboard ("Concluído (marcado)") e no próximo passo; dá para
+            desmarcar. Fica no projeto (projeto.etapasConcluidas, dados v11 com
+            migração) e vai no backup. Etapa concluída pelo preenchimento mostra só o
+            selo "Etapa concluída". 4 testes novos (100 ok).
+
+[RESOLVIDO] Interface mais simples, no padrão do Gestão de Projetos (27/10/2026):
+            - barra lateral com a situação de cada etapa (✓ concluída, amarelo em
+              andamento) e a próxima a fazer destacada; bloco "Arquivo do projeto"
+              fixo embaixo (Baixar backup, Abrir backup, Enviar por e-mail; CSV em
+              "Mais opções"), no lugar do menu "Backup & Export" do topo;
+            - Dashboard: faixa "Próximo passo" com botão e barra das 6 etapas
+              essenciais; só o nome do projeto à vista (e-mails, cliente, instituição
+              e equipe em "Mais dados"); cartões compactos; "Sobre o QFD" recolhido;
+            - páginas com um título só, dicas recolhidas e "Voltar / Próxima etapa"
+              no fim da página; botões, cartões e campos como no Gestão de Projetos;
+            - nada sai da tela de 320×568 a 1920×1080; botão ☰ não depende mais da
+              biblioteca de ícones (sem internet o menu do celular não abria).
+            Dados, backup e relatório não mudaram (96 testes ok).
+
+[RESOLVIDO] Logos da Inova Agro (EMBRAPII), do NIMEq e do Lab InstAgri no rodapé;
+            rodapé com © 2026, desenvolvedor e equipe; sem menção a IA.
+
+[RESOLVIDO] Botões Voltar/Avançar legíveis, com o nome do destino; menus
+            padronizados; balões unificados.
+
+[RESOLVIDO] Limpeza: CSS duplicado e estilos injetados via JavaScript movidos
+            para o style.css; janela antiga do telhado e qfd_system_updated.zip
+            removidos; link do rodapé para github.com/MarlonSigales/QFD.
+
+==========================================================================================
+4. REJEITADOS
+
+[rejeitado] Uso das matrizes em celular.
+[rejeitado] Diagrama de Mudge com letras (A/B/C) como no Roger (Fig. 35).
+[rejeitado] Escala das relações da matriz configurável (Roger: 1/3/5).
+[rejeitado] P01 - Exigência ou Desejo.
+[rejeitado] P12 - Listas parciais por departamento.
+[rejeitado por hora] Requisitos de cliente por fase do ciclo de vida e tipo de
+            cliente (Quadros 2 e 4).
+[rejeitado por hora] Atributos de Fonseca (2000) nos requisitos de projeto.
+[rejeitado por hora] Registro da coleta de necessidades (entrevistas,
+            questionário, tamanho da amostra).
+[rejeitado por hora] P03 - Origem, responsável e revisões da lista.
+[rejeitado por hora] P04 - Categorias do checklist e painel de cobertura.
+[rejeitado por hora] P06 - Definição do projeto.
+[rejeitado por hora] P07 - Cenários do ciclo de vida.
+[rejeitado por hora] P08 - Tipos de requisito do cliente.
+[rejeitado por hora] P09 - Árvore de requisitos do cliente.
+[rejeitado por hora] P11 - Requisitos de restrição.
+[não recomendado] Trocar o armazenamento por IndexedDB.
+[RESOLVIDO 03/11/2026] Acessibilidade básica: botões só com ícone com nome acessível, células
+            clicáveis pelo teclado, foco visível e "Pular para o conteúdo". Font Awesome, jsPDF e
+            html2canvas agora em lib/ (sem CDN).
+
+==========================================================================================
+5. ROTEIRO DE QA MANUAL (no site publicado)
+
+Dica: antes de começar, exporte um backup (Backup & Export -> Exportar Backup).
+
+Cadastro
+[ ] 1. Dashboard: nome do projeto, 2 e-mails (um inválido -> deve avisar),
+       cliente, instituição e equipe. "Exportar e enviar por e-mail": baixa o
+       JSON e abre o e-mail com os envolvidos e o assunto "qfd - <nome>".
+[ ] 2. Requisitos de cliente: cadastrar 4, um com texto explicativo com aspas;
+       repetido -> recusa. "Eliminar plantas daninhas" -> aviso de redação;
+       "Marcar como formador de função" sem justificativa -> recusa. Ideia pelo 💡.
+[ ] 3. Comparação (Mudge): o requisito marcado não aparece; Enter salva e abre a
+       próxima (sem recarregar); Shift+Enter volta.
+[ ] 4. Requisitos de projeto: cadastrar 4 com texto explicativo; marcar os 6
+       critérios, confirmar a verificação e "Exigir"; excluir um requisito
+       informando o motivo -> aparece em "Requisitos descartados".
+
+Casa da qualidade
+[ ] 5. Correlação: marcar uma correlação --; "← Anterior" e Shift+Enter.
+[ ] 6. Matriz QFD: com a verificação exigida e a lista alterada -> aviso no lugar
+       da matriz. Preencher; conferir Soma / Percentual / Ranking / Dificuldade;
+       trocar "Valor do requisito de cliente" para classes 1 a 10 -> recalcula.
+[ ] 7. Especificações: aspectos vindos do --; metas ≥, ≤, = com ± e intervalo
+       (invertido -> aviso); forma de avaliação; dificuldade 5 no terço superior
+       -> "importante e difícil"; melhor concorrente e "Usar como meta";
+       justificativa da hierarquização.
+
+Depois do QFD
+[ ] 8. Avaliação Competitiva: 2 concorrentes (nome repetido -> recusa), notas,
+       metas, valores técnicos; índice "RP2 / RP1"; forçar uma inconsistência;
+       CSV no Excel (acentos e índices).
+[ ] 9. Atendimento: valores que atinjam e não atinjam cada tipo de meta;
+       conferir ✓/✗ e o diagnóstico.
+[ ] 10. Fechamento: "Sugerir" nos 5 passos; 2 formulações (marcar a adotada);
+       função global com entradas/saídas -> caixa-preta.
+[ ] 11. Caderno de Ideias: ideia com 2 requisitos; falha -> "Criar requisito
+       neutro" -> aparece em Requisitos de Projeto.
+[ ] 12. Referências: norma ligada a 2 requisitos -> aparece nos 2 cartões.
+
+Relatório e dados
+[ ] 13. Relatório: versões "Equipe" e "Apresentação"; capa, sumário, terços em
+       quadros, Mudge completo, verificação, referências, fechamento; GERAR O
+       PDF: capa na 1ª página, especificações em folha deitada, margens de 2 cm.
+[ ] 14. Todas as páginas: barra lateral (etapa atual destacada), Backup,
+       Voltar/Avançar, nome do projeto no topo e logos no rodapé.
+[ ] 15. Exportar backup, limpar os dados e importar -> projeto volta igual.
+[ ] 16. Importar um backup antigo (antes de out/2026) -> nada perdido.
+[ ] 17. Tutorial: "Carregar o exemplo" (com projeto aberto -> oferece backup) e
+       conferir em cada página o que o passo a passo descreve.
+
+Testes automáticos (96): powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+
+==========================================================================================
+6. PRÓXIMOS PASSOS
+
+- Conferir o site publicado com o roteiro da seção 5.
+- Confirmar com o Roger as duas fórmulas da seção 2.
+
+==========================================================================================
+7. PROMPTS PARA DESENVOLVIMENTO - PROJETO INFORMACIONAL (Pahl & Beitz)
+
+Como usar:
+- Copie o bloco inteiro de UM prompt (de "=== Pxx" até "=== fim Pxx") e cole numa
+  conversa nova com o Claude, com a pasta do projeto aberta.
+- Faça um prompt por vez. Depois de cada um: rodar os testes, fazer o QA manual
+  do item e o commit.
+- Feitos e removidos daqui: P02 (metas) e P10 (caderno de ideias).
+  Rejeitados e removidos: P01 e P12.
+- A estrutura dos dados está na versão 10: um prompt que mude a estrutura deve
+  criar a versão 11 (SCHEMA_VERSION e SCHEMA_MIGRATIONS em js/database.js).
+- Referência: Pahl, Beitz, Feldhusen, Grote - Engineering Design, 3ª ed.
+  (Springer, 2007). As seções citadas estão em cada prompt.
+
+Pendente: P14 (futuro). Feitos em 13/10/2026: P05, P16, P13 e P15 (prompts mantidos
+abaixo como registro).
+Rejeitados por hora (guardados caso voltem): P03, P04, P06, P07, P08, P09, P11.
+------------------------------------------------------------------------------------------
+=== P05 - Análise da concorrência (QUASE PRONTO: falta a ligação com as Especificações) [útil]
+
+A página pages/avaliacao-competitiva.html (js/avaliacao-competitiva.js) já faz
+a avaliação competitiva completa (notas dos clientes, valores técnicos, gráfico,
+inconsistências, seção no relatório). Os cálculos estão em
+qfdDB.getAnaliseCompetitiva() (js/database.js); cada item de "tecnicos" traz
+"melhor" = { valor, produtos } do melhor concorrente, pelo sentido de melhoria.
+
+Falta, no sistema QFD desta pasta (HTML/CSS/JS puro, sem build):
+- Na página de Especificações (js/especificacoes.js), mostrar abaixo do campo
+  "Valor meta" o melhor valor dos concorrentes (ex.: "Melhor concorrente:
+  0,9 kg — Marca B"), só quando houver, usando getAnaliseCompetitiva().
+- Botão "Usar como meta" ao lado, que copia esse valor (formatado com vírgula
+  decimal) para o valor da meta e salva.
+- Indicar na linha se a meta atual está abaixo do melhor concorrente (mesma
+  situação "Atrás" da página de avaliação competitiva).
+
+Critérios de aceite:
+- Com 2 concorrentes avaliados, as Especificações mostram o melhor valor
+  correto para requisitos ↑ e ↓, e nada para requisitos nominais (*).
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Não muda a estrutura dos dados (não precisa de migração).
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Acrescentar testes em tests/testes.js (a página de Especificações já está nos
+  testes de páginas) e rodar:
+  powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (P05 concluído).
+=== fim P05
+
+------------------------------------------------------------------------------------------
+=== P16 - Usar a dificuldade técnica (prioridade MÉDIA) [útil]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), os requisitos de
+projeto já têm o campo dificuldadeTecnica (1 a 5), cadastrado em
+js/requisitos-projeto.js, mas ele não aparece na Matriz QFD, nas
+Especificações nem no relatório. Na Casa da Qualidade, a dificuldade técnica
+fica abaixo da importância de cada requisito de projeto e ajuda a decidir
+prioridades e riscos.
+
+O que fazer:
+- Matriz QFD: linha "Dificuldade técnica" abaixo da pontuação/percentual de
+  cada requisito de projeto.
+- Especificações: coluna com a dificuldade e destaque para requisitos de
+  importância alta (terço superior) com dificuldade 4-5 ("atenção: importante
+  e difícil").
+- Relatório: incluir a dificuldade na tabela de requisitos de projeto, na
+  matriz e uma lista "Requisitos críticos" (terço superior + dificuldade >= 4).
+- Não mudar o cálculo dos pesos; é informação complementar.
+
+Critérios de aceite:
+- Um requisito do terço superior com dificuldade 5 aparece como crítico nas
+  Especificações e no relatório.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Não muda a estrutura dos dados (não precisa de migração).
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Acrescentar testes em tests/testes.js e rodar:
+  powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P16).
+=== fim P16
+
+------------------------------------------------------------------------------------------
+=== P13 - Estado da técnica e referências (prioridade BAIXA) [útil]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), crie o registro do
+estado da técnica conforme Pahl & Beitz, Engineering Design, Seção 3.1.4
+("Determinar o estado da técnica": produtos da empresa, tecnologias, conceitos
+e produtos na literatura e em patentes, produtos dos concorrentes, normas,
+diretrizes e regulamentos) e Seção 5.2.3.
+
+O que fazer:
+- Nova página pages/referencias.html (+ js): referências com tipo ("patente",
+  "norma", "regulamento", "artigo/livro", "produto", "site", "outro"), título,
+  identificação (nº da patente/norma), link, data de consulta e resumo.
+- Ligar referências a requisitos (muitos-para-muitos). No requisito, mostrar as
+  referências ligadas; se P03 existir, uma referência do tipo norma/regulamento
+  pode ser escolhida como origem do requisito.
+- Relatório: seção "Estado da técnica e referências", com a lista e os
+  requisitos que cada uma originou.
+- Links mostrados como texto + link (sem buscar nada na internet).
+
+Critérios de aceite:
+- Uma norma ligada a dois requisitos aparece nos dois e no relatório.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Nova página: carregar database.js, utils.js e o script da página, nessa
+  ordem; usar o mesmo menu das outras páginas; incluir no Dashboard.
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar a página aos testes de páginas e novos testes em tests/testes.js;
+  rodar: powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P13).
+=== fim P13
+
+------------------------------------------------------------------------------------------
+=== P15 - Fechamento: abstração e função global (prioridade BAIXA) [útil]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), crie o assistente de
+fechamento do projeto informacional, que prepara a entrada do projeto
+conceitual conforme Pahl & Beitz, Engineering Design:
+- Seção 6.2.3: abstrair a lista de requisitos em 5 passos: (1) eliminar
+  preferências pessoais; (2) omitir requisitos sem relação direta com a função
+  e as restrições essenciais; (3) transformar dados quantitativos em
+  qualitativos e reduzir a declarações essenciais; (4) generalizar; (5)
+  formular o problema de forma neutra em relação à solução (exemplo do livro,
+  Tabela 6.1: medidor de combustível).
+- Seção 6.2.2: ampliar a formulação do problema passo a passo (exemplo de
+  Krick, Figs. 6.2 e 6.3).
+- Seção 6.3.1 e Fig. 2.2: função global como caixa-preta, com entradas e
+  saídas de energia, material e sinais.
+
+O que fazer:
+- Nova página pages/fechamento.html (+ js), última etapa antes do Relatório.
+- Passo a passo: mostra as exigências (P01, se existir) e pede ao usuário,
+  para cada passo, que marque/reescreva; guarda o resultado de cada passo.
+- Formulações progressivamente mais amplas do problema (lista ordenada), com a
+  escolhida marcada.
+- Editor da função global: nome da função (verbo + substantivo) e listas de
+  entradas/saídas por tipo (energia, material, sinal); desenho da caixa-preta
+  em SVG (setas contínuas para energia, duplas para material, tracejadas para
+  sinal, como na Fig. 2.4).
+- Relatório: seção "Formulação do problema e função global".
+
+Critérios de aceite:
+- O relatório mostra a caixa-preta com as entradas e saídas cadastradas e a
+  formulação final do problema.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Nova página: carregar database.js, utils.js e o script da página, nessa
+  ordem; usar o mesmo menu das outras páginas; incluir no Dashboard.
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar a página aos testes de páginas e novos testes em tests/testes.js;
+  rodar: powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P15).
+=== fim P15
+
+------------------------------------------------------------------------------------------
+=== P14 - Módulo de planejamento do produto (prioridade BAIXA) [útil para o futuro]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), crie um módulo
+opcional de planejamento do produto conforme Pahl & Beitz, Engineering Design,
+Seção 3.1 e Fig. 3.2 (analisar a situação -> formular estratégias de busca ->
+encontrar ideias de produto -> selecionar -> definir o produto). Ferramentas
+do livro a implementar, cada uma como uma aba da página:
+- Fase do ciclo de vida do produto atual (Fig. 3.1): planejamento,
+  desenvolvimento, introdução, crescimento/maturidade, saturação, declínio.
+- Matriz produto-mercado (Fig. 3.3): produtos existentes/novos x mercados
+  existentes/novos, com os quadrantes I a IV (IV = maior risco).
+- Matriz de portfólio 3x3 (Fig. 3.5): dois fatores escolhidos pelo usuário
+  (ex.: atratividade do mercado x posição tecnológica), zonas de oportunidade,
+  alerta e perigo.
+- Matriz necessidade-competência (Fig. 3.6): necessidades dos clientes x
+  competências da empresa, marcando os campos de busca preferidos.
+- Seleção de ideias de produto com os critérios da Tabela 3.1 (metas da
+  empresa >= 50%, competências da empresa >= 30%, mercado e outros >= 20%),
+  primeiro com sim/não e depois com notas e pesos.
+- A ideia escolhida pode ser enviada para a "Definição do projeto" (P06), se
+  existir.
+
+Critérios de aceite:
+- Os pesos da Tabela 3.1 são validados (somam 100% e respeitam os mínimos) e a
+  ideia com maior nota aparece em destaque.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Nova página: carregar database.js, utils.js e o script da página, nessa
+  ordem; usar o mesmo menu das outras páginas; incluir no Dashboard.
+- Gráficos em SVG simples, sem biblioteca externa.
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar a página aos testes de páginas e novos testes em tests/testes.js;
+  rodar: powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P14).
+=== fim P14
+
+------------------------------------------------------------------------------------------
+=== P03 - Origem, responsável e revisões da lista (prioridade ALTA) [rejeitar por hora]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), implemente a
+rastreabilidade da lista de requisitos conforme Pahl & Beitz, Engineering
+Design, Fig. 5.2 e Seção 5.3.1: a lista registra usuário, projeto, data de
+emissão, número da versão e "substitui a emissão de"; cada requisito tem
+responsável e data de alteração; e é importante registrar a ORIGEM de cada
+requisito, para voltar a quem o propôs e entender o motivo. A lista é
+"provisória mas vinculante": muda durante o projeto.
+
+O que fazer:
+- Requisitos de cliente e de projeto ganham: origem ("cliente", "norma",
+  "legislação", "empresa", "cenário", "outro" + texto livre), responsavel
+  (texto), criado/alterado (datas já existem em parte; padronizar).
+- Histórico por requisito: cada edição grava {data, campo, valorAnterior,
+  valorNovo}. Mostrar o histórico num botão "Histórico" no item.
+- "Emitir revisão": botão (Dashboard ou Especificações) que congela uma cópia
+  da lista de requisitos com número sequencial (Rev. 1, Rev. 2...), data,
+  responsável e comentário. Guardar as revisões no próprio projeto.
+- Relatório: cabeçalho com "Revisão N de <data>, substitui Rev. N-1", e uma
+  seção opcional "Alterações desde a revisão anterior" (diferenças).
+- Cuidado com o tamanho: limitar o histórico (ex.: últimas 50 alterações por
+  item) e avisar se o armazenamento estiver perto do limite.
+
+Critérios de aceite:
+- Editar um requisito gera entrada no histórico; emitir revisão incrementa o
+  número; o relatório mostra as diferenças entre as duas últimas revisões.
+- Backup antigo importa com origem "outro" e sem histórico.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar testes em tests/testes.js e rodar:
+  powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P03).
+=== fim P03
+
+------------------------------------------------------------------------------------------
+=== P04 - Categorias do checklist e painel de cobertura (prioridade ALTA) [rejeitado por hora]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), implemente o
+checklist de requisitos de Pahl & Beitz, Engineering Design, Fig. 5.3, cujas
+categorias são: Geometria, Cinemática, Forças, Energia, Material, Sinais,
+Segurança, Ergonomia, Produção, Controle de qualidade, Montagem, Transporte,
+Operação, Manutenção, Reciclagem, Custos, Prazos. A Fig. 5.3 traz exemplos para
+cada uma (ex.: Transporte = limitações de içamento, gabarito, meio de transporte).
+
+O que fazer:
+- Requisitos de projeto ganham o campo categoria (uma das 17).
+- Ao cadastrar, mostrar a lista de categorias com os exemplos do livro como dica.
+- Painel de cobertura (no Dashboard e em Requisitos de Projeto): quantos
+  requisitos há em cada categoria; categorias vazias aparecem em destaque, com
+  a pergunta "Há algum requisito de <categoria> para este produto?" e a opção
+  "Não se aplica" (com justificativa), para o aviso não ficar para sempre.
+- Relatório: lista de requisitos/especificações agrupada por categoria, e
+  a tabela de cobertura com as categorias marcadas como "não se aplica".
+- Migração: requisitos antigos ficam com categoria "sem categoria" até o
+  usuário classificar; o painel mostra quantos faltam.
+- Importação CSV: aceitar uma coluna "categoria" se existir.
+
+Critérios de aceite:
+- Um projeto sem requisitos de Transporte mostra o aviso; marcar "não se aplica"
+  remove o aviso e aparece no relatório.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar testes em tests/testes.js e rodar:
+  powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P04).
+=== fim P04
+
+------------------------------------------------------------------------------------------
+=== P06 - Definição do projeto (prioridade ALTA) [rejeitado por hora]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), crie a página
+"Definição do projeto", baseada na proposta de produto de Pahl & Beitz,
+Engineering Design, Seção 3.1.4, passo 6: a proposta descreve as funções
+pretendidas, traz a lista preliminar de requisitos formulada de forma neutra
+(sem prender a uma solução), e indica custo-alvo ou orçamento ligado às metas
+da empresa (volume de produção, extensão da linha, fornecedores). Custos e
+prazos também são categorias da Fig. 5.3.
+
+O que fazer:
+- Nova página pages/definicao-projeto.html (+ js), primeira etapa do menu e do
+  Dashboard: nome do projeto, cliente/mercado-alvo, problema a resolver,
+  funções pretendidas (lista), custo-alvo por unidade e orçamento de
+  desenvolvimento (com moeda), volume de produção previsto, prazos/marcos
+  (data + descrição), equipe (nome + papel), premissas e restrições gerais.
+- O relatório usa esses dados na capa e numa seção "Definição do projeto"; os
+  campos de título/empresa/responsável do relatório vêm preenchidos daqui.
+- Dashboard mostra o progresso desta etapa como as outras.
+- Aviso na página se alguma função pretendida parece descrever uma solução
+  (ex.: contém nomes de componentes); é só uma dica, não bloqueia.
+
+Critérios de aceite:
+- Preencher a definição e abrir o relatório: capa e seção preenchidas sem
+  digitar de novo.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Nova página: carregar database.js, utils.js e o script da página, nessa
+  ordem; usar o mesmo menu das outras páginas; incluir no Dashboard.
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar a página aos testes de páginas e novos testes em tests/testes.js;
+  rodar: powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P06).
+=== fim P06
+
+------------------------------------------------------------------------------------------
+=== P07 - Cenários do ciclo de vida (prioridade MÉDIA) [rejeitado por hora]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), crie um assistente de
+cenários conforme Pahl & Beitz, Engineering Design, Seção 5.2.4 (e o ciclo de
+vida da Fig. 1.2): percorre-se a vida do produto, da produção ao descarte, e em
+cada fase pergunta-se (1) o que pode acontecer com o produto (em que estado
+pode estar, como pode ser tratado e usado, quem pode usá-lo ou ter contato,
+onde pode ser usado) e (2) como o produto deve reagir (tolerância a falhas,
+como evitar situações perigosas). As respostas viram requisitos.
+
+O que fazer:
+- Nova página pages/cenarios.html (+ js), no menu antes de Requisitos de Projeto.
+- Fases: produção, montagem, transporte, armazenagem, instalação, uso,
+  manutenção, reciclagem/descarte (permitir fase personalizada).
+- Para cada fase: lista de cenários com os campos "o que pode acontecer" e
+  "como o produto deve reagir".
+- Botão "Gerar requisito" em cada cenário: abre o cadastro de requisito de
+  projeto (ou de cliente) preenchido, com origem "cenário" e ligação ao cenário
+  (se P03/P04 já existirem, preencher origem e sugerir categoria pela fase).
+- Relatório: seção "Cenários do ciclo de vida" com os requisitos gerados.
+
+Critérios de aceite:
+- Um cenário gera um requisito ligado a ele; apagar o requisito não apaga o
+  cenário, e o cenário mostra que ficou sem requisito.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Nova página: carregar database.js, utils.js e o script da página, nessa
+  ordem; usar o mesmo menu das outras páginas; incluir no Dashboard.
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar a página aos testes de páginas e novos testes em tests/testes.js;
+  rodar: powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P07).
+=== fim P07
+
+------------------------------------------------------------------------------------------
+=== P08 - Tipos de requisito do cliente (prioridade MÉDIA) [rejeitado por hora]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), classifique os
+requisitos de cliente conforme Pahl & Beitz, Engineering Design, Seção 5.2.3
+(segundo Kramer):
+- Básicos: implícitos, o cliente não diz, mas o fracasso ou sucesso do produto
+  depende deles (ex.: menor consumo num produto sucessor).
+- De desempenho técnico: explícitos, concretos, usados para comparar produtos.
+- De atratividade: implícitos, diferenciam o produto; o cliente em geral não
+  paga mais por eles.
+
+O que fazer:
+- Requisitos de cliente ganham tipoCliente: "basico" | "desempenho" |
+  "atratividade" (padrão "desempenho" na migração).
+- Seleção no cadastro/edição com explicação curta de cada tipo.
+- Avisos: requisito básico sem nenhuma relação na Matriz QFD; requisito básico
+  cujos requisitos de projeto ligados são todos "desejo" (se P01 existir).
+- Mostrar o tipo na Comparação, na Matriz (ícone ou letra) e no relatório.
+- Filtro por tipo na lista de requisitos de cliente.
+
+Critérios de aceite:
+- Um requisito básico sem relação na matriz aparece no aviso do Dashboard e do
+  relatório.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar testes em tests/testes.js e rodar:
+  powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P08).
+=== fim P08
+
+------------------------------------------------------------------------------------------
+=== P09 - Árvore de requisitos do cliente (prioridade MÉDIA) [rejeitado por hora]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), permita desdobrar
+requisitos do cliente em níveis, conforme Pahl & Beitz, Engineering Design,
+Seção 5.2.4 (três passos de Kramer: declaração -> desenvolvimento ->
+refinamento; exemplo: "manutenção simples" -> "intervalo longo de manutenção"
+-> "intervalo de manutenção de pelo menos 5 000 horas de operação"), e na
+árvore de objetivos com pesos da Seção 3.3.2 (Figs. 3.28 e 3.29).
+
+O que fazer:
+- Requisitos de cliente ganham parentId (null = nível mais alto).
+- Página de Requisitos de Cliente em árvore: adicionar filho, recolher/expandir,
+  mover para outro pai. Proibir ciclos.
+- Só as FOLHAS entram na Comparação (Mudge) e na Matriz QFD. Requisitos pais
+  aparecem agrupando as folhas (cabeçalho de grupo) na Matriz e no relatório.
+- Opcional nesta mesma tarefa: modo de pesos por árvore de objetivos (peso de
+  cada filho dentro do pai, somando 1; peso final = produto dos pesos até a
+  raiz, como na Fig. 3.29), como alternativa ao Mudge. O usuário escolhe o modo;
+  os pesos finais alimentam a Matriz do mesmo jeito.
+- Migração: todos os requisitos existentes viram raízes sem filhos (folhas),
+  então nada muda para projetos antigos.
+
+Critérios de aceite:
+- Um pai com 2 filhos: só os filhos aparecem no Mudge e na Matriz; os pesos
+  continuam somando 100%.
+- No modo árvore de objetivos, o exemplo da Fig. 3.29 dá os mesmos pesos finais.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar testes em tests/testes.js e rodar:
+  powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P09).
+=== fim P09
+
+------------------------------------------------------------------------------------------
+=== P11 - Requisitos de restrição (prioridade BAIXA) [rejeitado por hora]
+
+No sistema QFD desta pasta (HTML/CSS/JS puro, sem build), implemente
+requisitos de restrição conforme Pahl & Beitz, Engineering Design, Seção 5.1:
+a lista de requisitos responde a três perguntas: que objetivos a solução deve
+atingir, que propriedades deve ter e que propriedades NÃO deve ter. A Seção
+2.1.7 distingue ainda restrições específicas da tarefa e restrições gerais
+(estado da técnica), que valem mesmo sem serem ditas.
+
+O que fazer:
+- Requisitos de projeto ganham natureza: "objetivo" | "propriedade" |
+  "restricao" (o que o produto não deve ter/fazer), e, para restrições,
+  abrangencia: "especifica" | "geral".
+- Restrições aparecem em destaque (ícone e cor) nas listas, nas
+  Especificações e numa seção própria do relatório ("O produto não deve...").
+- Restrições podem não ter sentido de melhoria nem entrar na Matriz; tratar
+  isso sem quebrar os cálculos (excluir do peso relativo, se for o caso, e
+  explicar na interface).
+
+Critérios de aceite:
+- Uma restrição aparece na seção própria do relatório e não distorce os pesos
+  relativos dos demais requisitos de projeto.
+
+Regras do projeto:
+- Dados só via qfdDB (js/database.js); funções compartilhadas em js/utils.js.
+- Mudou a estrutura dos dados: incremente SCHEMA_VERSION e crie a migração em
+  SCHEMA_MIGRATIONS (dados e backups antigos devem continuar funcionando).
+- Textos do usuário sempre com escapeHtml / escapeAttr.
+- Incluir o novo dado no export/import JSON e no relatório (js/relatorio.js).
+- Acrescentar testes em tests/testes.js e rodar:
+  powershell -ExecutionPolicy Bypass -File tests\rodar-testes.ps1
+- Atualizar README.md, o guia de uso e o todo.md (marcar P11).
+=== fim P11
+
+==========================================================================================
+
+[resolvido 28/10/2026] Licença: o projeto agora é proprietário. Saiu do rodapé de todas as páginas "os códigos estão abertos… cópias são permitidas desde que devidamente citadas"; entrou o aviso de todos os direitos reservados e o arquivo LICENSE.
