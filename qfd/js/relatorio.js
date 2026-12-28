@@ -10,7 +10,7 @@ let reportConfig = {
     title: 'Análise QFD - Casa da Qualidade',
     company: '',
     author: '',
-    date: new Date().toISOString().split('T')[0],
+    date: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
     description: '',
     // 'equipe': completo; 'apresentacao': sem comentários internos
     versao: 'equipe'

@@ -550,3 +550,6 @@ Atualizado em 16/11/2026. Os números são fixos (servem de referência); a orde
 
 [em teste — 27/12/2026] Referências da aba Pesquisa repetidas no projeto conceitual: a cada redesenho entravam de novo (comparava o título com o código interno). Agora entram uma vez, e as cópias já gravadas saem sozinhas ao abrir a fase.
    QA: no exemplo, 34 → 74 em segundos antes; agora fica em 18.
+
+[resolvido — 27/12/2026] Data de hoje: depois das 21h (Brasília) saía a do dia seguinte, porque usava o horário UTC; agora usa o fuso do computador.
+   QA: relógio em 22h de Brasília mostra 27/12; em Tóquio, 28/12.

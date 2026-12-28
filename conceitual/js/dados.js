@@ -241,7 +241,7 @@ const REVISOES_ESPEC = { mantida: 'Mantida', alterada: 'Alterada', nova: 'Nova',
  */
 function projetoAPartirDe(anterior) {
     const n = normalizarProjeto(JSON.parse(JSON.stringify(anterior)));
-    n.baseAnterior = { nome: anterior.projeto && anterior.projeto.nome || 'projeto anterior', em: new Date().toISOString().slice(0, 10) };
+    n.baseAnterior = { nome: anterior.projeto && anterior.projeto.nome || 'projeto anterior', em: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) };
     n.projeto.nome = `${n.baseAnterior.nome} — nova versão`;
     n.especificacoes.forEach(e => { e.revisao = 'mantida'; });
     n.selecao.evolucao = {}; n.selecao.final = { notas: {}, participantes: '' };

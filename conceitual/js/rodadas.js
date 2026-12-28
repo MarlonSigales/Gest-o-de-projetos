@@ -28,7 +28,7 @@ function novaRodada(p) {
             .sort((a, b) => (ordem[t[a.id]] ?? 3) - (ordem[t[b.id]] ?? 3))
             .map(e => ({ id: uid('rs'), especId: e.id, condicao: '', repeticoes: '', valor: '', obs: '' }));
     }
-    const r = { id: uid('rd'), nome: `Rodada ${R.length + 1}`, data: new Date().toISOString().slice(0, 10), tipo: ant ? 'ajuste' : 'preliminar',
+    const r = { id: uid('rd'), nome: `Rodada ${R.length + 1}`, data: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), tipo: ant ? 'ajuste' : 'preliminar',
         modificacoes: ant ? mudancasDesde(p, ant.criadaEm || ant.data) : '', metodologia: met, resultados: linhas, conclusao: '', observacoes: '', imagem: null, criadaEm: new Date().toISOString() };
     R.push(r);
     return r;

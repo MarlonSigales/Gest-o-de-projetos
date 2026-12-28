@@ -106,7 +106,7 @@ function juntarComponentes(b, itens) {
 
 /** O que o projeto usou: peças compradas (componentes) e materiais das peças fabricadas, com fornecedor e custo. */
 function componentesDoProjeto(p) {
-    const pl = p.preliminar || {}, hoje = new Date().toISOString().slice(0, 10), out = [];
+    const pl = p.preliminar || {}, hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), out = [];
     lista(pl.portadores).forEach(x => {
         if (x.origem === 'comprado' && x.nome) out.push({ tipo: 'componente', categoria: x.papel === 'auxiliar' ? 'Função auxiliar' : '', nome: x.nome, especificacao: x.parametro, unidade: 'un',
             preco: x.custo, dataPreco: x.custo !== null && x.custo !== '' ? hoje : '', fornecedor: x.fornecedor, projeto: p.projeto.nome || '' });

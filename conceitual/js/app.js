@@ -285,7 +285,7 @@ async function baixarZip() {
     const p = PC.raiz;
     avisar('Montando o ZIP…', 'ok', 2000);
     const blob = await gerarZipDoProjeto(p);
-    baixarArquivo(blob, `${nomeSeguro(p.projeto.nome || 'projeto-conceitual')}-${new Date().toISOString().slice(0, 10)}.zip`);
+    baixarArquivo(blob, `${nomeSeguro(p.projeto.nome || 'projeto-conceitual')}-${new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)}.zip`);
     avisar('ZIP baixado: dados, fotos, diagramas (SVG) e relatório.');
 }
 
