@@ -448,7 +448,7 @@ function exportRequisitos() {
     }
     
     const csvContent = generateCSV(requisitos);
-    downloadFile(csvContent, `requisitos-projeto-${new Date().toISOString().split('T')[0]}.csv`, 'text/csv');
+    downloadFile(csvContent, `requisitos-projeto-${new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)}.csv`, 'text/csv');
     
     showAlert('Requisitos exportados com sucesso!', 'success');
 }

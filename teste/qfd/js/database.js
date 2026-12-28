@@ -2513,7 +2513,7 @@ function nomeArquivoBackup() {
     const nome = qfdDB.getProjeto().nome
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
         .replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase();
-    return `qfd-${nome || 'project'}-${new Date().toISOString().split('T')[0]}.json`;
+    return `qfd-${nome || 'project'}-${new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)}.json`;
 }
 
 /** Assunto e texto do e-mail com o backup */
@@ -2723,7 +2723,7 @@ function exportPageData(type) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `especificacoes-projeto-${new Date().toISOString().split('T')[0]}.json`;
+        a.download = `especificacoes-projeto-${new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);

@@ -41,7 +41,7 @@ function licaoDe(p, id) {
 function licoesParaGestao(p) {
     return recorrenciasPreliminar(p).map(r => {
         const l = p.preliminar.licoes.find(x => x.id === r.id) || {};
-        return { origem: 'projeto-preliminar', idOrigem: r.id, data: r.data || new Date().toISOString().slice(0, 10),
+        return { origem: 'projeto-preliminar', idOrigem: r.id, data: r.data || new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
             descricao: `[Projeto preliminar — recorrência] ${r.situacao}${r.acao ? '\nModificações: ' + r.acao.replace(/\n/g, '; ') : ''}\nResultado: ${r.resultado}`,
             recomendacao: l.licao || '' };
     }).filter(x => x.recomendacao || x.descricao);

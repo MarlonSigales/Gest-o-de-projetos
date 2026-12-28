@@ -325,7 +325,7 @@ const REVISOES_ESPEC = { mantida: 'Mantida', alterada: 'Alterada', nova: 'Nova',
  */
 function projetoAPartirDe(anterior) {
     const n = normalizarProjeto(JSON.parse(JSON.stringify(anterior)));
-    n.baseAnterior = { nome: anterior.projeto && anterior.projeto.nome || 'projeto anterior', em: new Date().toISOString().slice(0, 10) };
+    n.baseAnterior = { nome: anterior.projeto && anterior.projeto.nome || 'projeto anterior', em: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) };
     n.projeto.nome = `${n.baseAnterior.nome} — nova versão`;
     n.especificacoes.forEach(e => { e.revisao = 'mantida'; });
     n.selecao.evolucao = {}; n.selecao.final = { notas: {}, participantes: '' };
@@ -3435,7 +3435,7 @@ async function baixarZip() {
     const p = PC.raiz;
     avisar('Montando o ZIP…', 'ok', 2000);
     const blob = await gerarZipDoProjeto(p);
-    baixarArquivo(blob, `${nomeSeguro(p.projeto.nome || 'projeto-conceitual')}-${new Date().toISOString().slice(0, 10)}.zip`);
+    baixarArquivo(blob, `${nomeSeguro(p.projeto.nome || 'projeto-conceitual')}-${new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)}.zip`);
     avisar('ZIP baixado: dados, fotos, diagramas (SVG) e relatório.');
 }
 
@@ -7079,7 +7079,7 @@ function juntarComponentes(b, itens) {
 
 /** O que o projeto usou: peças compradas (componentes) e materiais das peças fabricadas, com fornecedor e custo. */
 function componentesDoProjeto(p) {
-    const pl = p.preliminar || {}, hoje = new Date().toISOString().slice(0, 10), out = [];
+    const pl = p.preliminar || {}, hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), out = [];
     lista(pl.portadores).forEach(x => {
         if (x.origem === 'comprado' && x.nome) out.push({ tipo: 'componente', categoria: x.papel === 'auxiliar' ? 'Função auxiliar' : '', nome: x.nome, especificacao: x.parametro, unidade: 'un',
             preco: x.custo, dataPreco: x.custo !== null && x.custo !== '' ? hoje : '', fornecedor: x.fornecedor, projeto: p.projeto.nome || '' });
@@ -8481,7 +8481,7 @@ function novaRodada(p) {
             .sort((a, b) => (ordem[t[a.id]] ?? 3) - (ordem[t[b.id]] ?? 3))
             .map(e => ({ id: uid('rs'), especId: e.id, condicao: '', repeticoes: '', valor: '', obs: '' }));
     }
-    const r = { id: uid('rd'), nome: `Rodada ${R.length + 1}`, data: new Date().toISOString().slice(0, 10), tipo: ant ? 'ajuste' : 'preliminar',
+    const r = { id: uid('rd'), nome: `Rodada ${R.length + 1}`, data: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), tipo: ant ? 'ajuste' : 'preliminar',
         modificacoes: ant ? mudancasDesde(p, ant.criadaEm || ant.data) : '', metodologia: met, resultados: linhas, conclusao: '', observacoes: '', imagem: null, criadaEm: new Date().toISOString() };
     R.push(r);
     return r;
@@ -8675,7 +8675,7 @@ function licaoDe(p, id) {
 function licoesParaGestao(p) {
     return recorrenciasPreliminar(p).map(r => {
         const l = p.preliminar.licoes.find(x => x.id === r.id) || {};
-        return { origem: 'projeto-preliminar', idOrigem: r.id, data: r.data || new Date().toISOString().slice(0, 10),
+        return { origem: 'projeto-preliminar', idOrigem: r.id, data: r.data || new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10),
             descricao: `[Projeto preliminar — recorrência] ${r.situacao}${r.acao ? '\nModificações: ' + r.acao.replace(/\n/g, '; ') : ''}\nResultado: ${r.resultado}`,
             recomendacao: l.licao || '' };
     }).filter(x => x.recomendacao || x.descricao);
@@ -9992,7 +9992,7 @@ ACOES['dev-add'] = b => {
     else {
         const m = f ? metodoDe(f, bl) : 'circuito', ant = l[l.length - 1];
         const etapa = m === 'software' ? 'unidade' : !ant ? 'simulacao' : ant.decisao === 'voltar-modelo' ? 'modelo' : ant.etapa === 'simulacao' ? 'prototipo' : 'bancada';
-        l.push({ id: uid('it'), data: new Date().toISOString().slice(0, 10), etapa, descricao: '', medido: '', atende: '', decisao: '' });
+        l.push({ id: uid('it'), data: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), etapa, descricao: '', medido: '', atende: '', decisao: '' });
     }
     if (!bl.metodo && f) bl.metodo = metodoDe(f, bl);
     salvar(); renderPagina(true);

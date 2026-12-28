@@ -208,7 +208,7 @@ ACOES['dev-add'] = b => {
     else {
         const m = f ? metodoDe(f, bl) : 'circuito', ant = l[l.length - 1];
         const etapa = m === 'software' ? 'unidade' : !ant ? 'simulacao' : ant.decisao === 'voltar-modelo' ? 'modelo' : ant.etapa === 'simulacao' ? 'prototipo' : 'bancada';
-        l.push({ id: uid('it'), data: new Date().toISOString().slice(0, 10), etapa, descricao: '', medido: '', atende: '', decisao: '' });
+        l.push({ id: uid('it'), data: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), etapa, descricao: '', medido: '', atende: '', decisao: '' });
     }
     if (!bl.metodo && f) bl.metodo = metodoDe(f, bl);
     salvar(); renderPagina(true);

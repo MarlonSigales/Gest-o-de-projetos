@@ -708,7 +708,7 @@ function exportAnalysis() {
     }
     
     const csvContent = generateAnalysisCSV(correlacoes);
-    downloadFile(csvContent, `correlacao-requisitos-${new Date().toISOString().split('T')[0]}.csv`, 'text/csv');
+    downloadFile(csvContent, `correlacao-requisitos-${new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)}.csv`, 'text/csv');
     
     showAlert('Análise exportada com sucesso!', 'success');
 }
