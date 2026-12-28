@@ -716,14 +716,19 @@
     const pc = glob(w, 'PC'), r = pc && pcRaiz(pc); if (!r || !Array.isArray(r.referencias)) return;
     const k = (x) => norm(String(x || '')).replace(/[^a-z0-9]/g, '');
     const porChave = new Map();
-    r.referencias.forEach((x) => { const c = k(x.identificacao || x.titulo); if (!porChave.has(c)) porChave.set(c, []); porChave.get(c).push(x); });
+    let mudou = 0;
+    // patente: pelo número; as outras: pelo título (a identificação delas é um código interno). Cópias iguais que versões
+    // anteriores acrescentavam a cada redesenho saem aqui.
+    const chaveDe = (x) => (x.tipo === 'patente' ? k(x.identificacao || x.titulo) : k(x.titulo || x.identificacao)), vistas = new Set();
+    const unicas = r.referencias.filter((x) => { if (x.origem !== 'gestao') return true; const c = x.tipo + '|' + chaveDe(x); if (vistas.has(c)) { mudou++; return false; } vistas.add(c); return true; });
+    if (mudou) r.referencias = unicas;
+    r.referencias.forEach((x) => { const c = chaveDe(x); if (!porChave.has(c)) porChave.set(c, []); porChave.get(c).push(x); });
     const tipoPc = { livro: 'artigo', capitulo: 'artigo', evento: 'artigo', tese: 'artigo', artigo: 'artigo', norma: 'norma', site: 'site', patente: 'patente' };
     const docs = [];
     (pq.patentes || []).filter((x) => (x.numero || x.titulo) && x.relevancia !== 'baixa').forEach((x) => docs.push({ chave: k(x.numero || x.titulo),
       d: { tipo: 'patente', identificacao: x.numero || '', titulo: x.titulo || x.numero, resumo: pzTxtS(x.resumo), principios: pzTxtS(x.principios), link: x.link || '', detalhes: [x.titular && 'Titular: ' + x.titular, x.observacao].filter(Boolean).join('; ') } }));
     (pq.referencias || []).filter((x) => x.titulo).forEach((x) => docs.push({ chave: k(x.titulo),
       d: { tipo: tipoPc[x.tipo] || 'artigo', identificacao: x.id || '', titulo: x.titulo, resumo: pzTxtS(x.resumo), principios: pzTxtS(x.principios), link: x.url || x.doi || '', detalhes: [x.autores, x.ano, x.veiculo].filter(Boolean).join(' · ') } }));
-    let mudou = 0;
     docs.forEach(({ chave, d }) => {
       const ja = (porChave.get(chave) || []).filter((x) => x.origem === 'gestao'); // as cópias vindas do QFD não são mexidas (o QFD as reescreve)
       if (!ja.length) { // documento novo no banco de soluções (o conceitual junta as cópias repetidas)

@@ -543,3 +543,6 @@ Atualizado em 16/11/2026. Os números são fixos (servem de referência); a orde
 
 [resolvido — 27/12/2026] Fluidez da abertura (dez/2026): bibliotecas de PDF, MEGA e o exemplo (assets/js/libs.js) saíram da abertura; entram no primeiro uso ou alguns segundos depois de a tela abrir (com economia de dados ligada, só no uso).
    QA: Download da abertura (gzip) de 2,5 MB para 0,4 MB. As figuras do modelo entram uma vez só no PDF: o da macroentrega do exemplo caiu de 1,85 MB para 0,78 MB. Relatórios (andamento, macroentrega, fase) comparados página a página com a versão anterior: iguais; e2e das seções ok.
+
+[resolvido — 27/12/2026] Referências da aba Pesquisa repetidas no projeto conceitual: a cada redesenho entravam de novo (comparava o título com o código interno). Agora entram uma vez, e as cópias já gravadas saem sozinhas ao abrir a fase.
+   QA: no exemplo, 34 → 74 em segundos antes; agora fica estável.
