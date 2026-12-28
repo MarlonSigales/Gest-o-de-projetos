@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR" spellcheck="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../img/icone-instagri.png">
+    <link rel="apple-touch-icon" href="../img/icone-instagri-180.png">
+    <title>Matriz QFD - Sistema QFD</title>
+    <link rel="preload" href="../css/style.css?v=20261227a" as="style">
+    <link rel="stylesheet" href="../css/style.css?v=20261227a">
+    <link href="../lib/fontawesome/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="topbar">
+        <button type="button" class="sidebar-toggle" aria-label="Abrir o menu" aria-controls="sidebar" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <a href="../index.html" class="topbar-marca" title="Dashboard">
+            <img src="../img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro" height="34">
+            <span>Sistema QFD</span>
+        </a>
+        <span class="topbar-projeto" title="Nome do projeto (editar no Dashboard)"><i class="fas fa-folder-open"></i> <span id="topbar-projeto-nome">Projeto</span></span>
+        <span class="topbar-selo" title="Os dados ficam salvos neste navegador; exporte o backup para levar a outro computador"><i class="fas fa-globe"></i> guardado no navegador</span>
+        <div class="topbar-acoes">
+            <div class="nav-page-actions">
+                <a href="correlacao-projeto.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Correlação
+                </a>
+                <a href="especificacoes.html" class="btn btn-primary" id="btn-proximo">
+                    Especificações <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="nav-dropdown topbar-backup">
+                <a href="#" class="dropdown-toggle"><i class="fas fa-database"></i> <span class="topbar-rotulo">Backup &amp; Export</span> <i class="fas fa-chevron-down topbar-seta"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#" onclick="exportProjectData()"><i class="fas fa-download"></i> Exportar Backup (JSON)</a>
+                    <a href="#" onclick="exportarEEnviarEmail()"><i class="fas fa-envelope"></i> Exportar e enviar por e-mail</a>
+                    <a href="#" onclick="document.getElementById('import-file').click()"><i class="fas fa-upload"></i> Importar Backup (JSON)</a>
+                    <hr>
+                    <a href="#" onclick="document.getElementById('import-csv-cliente').click()"><i class="fas fa-file-csv"></i> Importar Req. Cliente (CSV)</a>
+                    <a href="#" onclick="document.getElementById('import-csv-projeto').click()"><i class="fas fa-file-csv"></i> Importar Req. Projeto (CSV)</a>
+                    <hr>
+                    <a href="#" onclick="exportPageData('cliente')"><i class="fas fa-file-export"></i> Exportar Req. Cliente</a>
+                    <a href="#" onclick="exportPageData('projeto')"><i class="fas fa-file-export"></i> Exportar Req. Projeto</a>
+                    <a href="#" onclick="exportPageData('matriz')"><i class="fas fa-file-export"></i> Exportar Matriz QFD</a>
+                </div>
+            </div>
+        </div>
+        <input type="file" id="import-file" style="display: none;" onchange="importProjectData(event)" accept=".json">
+        <input type="file" id="import-csv-cliente" style="display: none;" onchange="importCSV(event, 'cliente')" accept=".csv">
+        <input type="file" id="import-csv-projeto" style="display: none;" onchange="importCSV(event, 'projeto')" accept=".csv">
+    </header>
+    <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <nav aria-label="Etapas do QFD">
+            <a href="../index.html" class="sidebar-link" title="Dashboard"><i class="fas fa-home"></i><span>Dashboard</span></a>
+            <div class="sidebar-grupo">Etapas do QFD</div>
+            <a href="requisitos-cliente.html" class="sidebar-link" title="Requisitos de Cliente"><span class="sidebar-num">1</span><span>Requisitos de Cliente</span></a>
+            <a href="comparacao-cliente.html" class="sidebar-link" title="Comparação (Mudge)"><span class="sidebar-num">2</span><span>Comparação (Mudge)</span></a>
+            <a href="requisitos-projeto.html" class="sidebar-link" title="Requisitos de Projeto"><span class="sidebar-num">3</span><span>Requisitos de Projeto</span></a>
+            <a href="correlacao-projeto.html" class="sidebar-link" title="Correlação (telhado)"><span class="sidebar-num">4</span><span>Correlação (telhado)</span></a>
+            <a href="matriz-qfd.html" class="sidebar-link ativo" aria-current="page" title="Matriz QFD"><span class="sidebar-num">5</span><span>Matriz QFD</span></a>
+            <a href="especificacoes.html" class="sidebar-link" title="Especificações"><span class="sidebar-num">6</span><span>Especificações</span></a>
+            <a href="avaliacao-competitiva.html" class="sidebar-link" title="Avaliação Competitiva"><span class="sidebar-num">7</span><span>Avaliação Competitiva</span></a>
+            <a href="atendimento-requisitos.html" class="sidebar-link" title="Atendimento"><span class="sidebar-num">8</span><span>Atendimento</span></a>
+            <a href="fechamento.html" class="sidebar-link" title="Fechamento (abstração e função global)"><span class="sidebar-num">9</span><span>Fechamento</span></a>
+            <a href="relatorio.html" class="sidebar-link" title="Relatório"><span class="sidebar-num">10</span><span>Relatório</span></a>
+            <div class="sidebar-grupo">Apoio</div>
+            <a href="ideias.html" class="sidebar-link" title="Caderno de Ideias"><i class="fas fa-lightbulb"></i><span>Caderno de Ideias</span></a>
+            <a href="referencias.html" class="sidebar-link" title="Estado da técnica e referências"><i class="fas fa-book"></i><span>Referências</span></a>
+            <a href="tutorial.html" class="sidebar-link" title="Tutorial: projeto de exemplo (roda de bicicleta)"><i class="fas fa-graduation-cap"></i><span>Tutorial</span></a>
+        </nav>
+    <a class="link-central" href="https://ufpel-smart-agriculture.github.io/central-de-app/" title="Voltar à Central de Aplicativos" style="display:flex;align-items:center;gap:.45rem;padding:.7rem 1.1rem;color:#e6f2ef;font-size:.85rem;text-decoration:none;border-top:1px solid rgba(255,255,255,.18)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Central de Aplicativos</span></a>
+</aside>
+        <div class="app-conteudo">
+            <div class="page-titulo">
+                <h1><i class="fas fa-table"></i> Matriz QFD</h1>
+                <p>Casa da Qualidade - Relacione requisitos de cliente com requisitos de projeto</p>
+            </div>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h2>Matriz QFD - Casa da Qualidade</h2>
+                <p>Relacione cada requisito de cliente com os requisitos de projeto, definindo o nível de influência. O sistema calculará automaticamente a importância absoluta, relativa e os pesos normalizados.</p>
+            </div>
+
+            <!-- Status da matriz -->
+            <div class="card status-card">
+                <div class="status-info">
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="status-content">
+                            <h4 id="total-req-cliente">0</h4>
+                            <p>Requisitos Cliente</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="status-content">
+                            <h4 id="total-req-projeto">0</h4>
+                            <p>Requisitos Projeto</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <div class="status-content">
+                            <h4 id="relacoes-feitas">0 / 0</h4>
+                            <p>Relações definidas</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="status-content">
+                            <h4 id="progresso-percentual">0%</h4>
+                            <p>Completude</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Aviso se não há dados suficientes -->
+            <div id="verificacao-pendente" class="card alert-card" style="display: none;">
+                <div class="alert-content">
+                    <div class="alert-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="alert-text">
+                        <h3>Verificação da lista pendente</h3>
+                        <p>Este projeto exige a verificação da lista de requisitos de projeto antes da Matriz QFD. Marque os critérios e confirme a verificação; se a lista mudar depois, confirme de novo.</p>
+                        <div class="alert-actions">
+                            <a href="requisitos-projeto.html#verificacao-card" class="btn btn-primary">Ir para a verificação</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="insufficient-data" class="card alert-card" style="display: none;">
+                <div class="alert-content">
+                    <div class="alert-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="alert-text">
+                        <h3>Dados Insuficientes</h3>
+                        <p>Para criar a matriz QFD, você precisa ter:</p>
+                        <ul>
+                            <li>Pelo menos 1 requisito de cliente cadastrado</li>
+                            <li>Pelo menos 1 requisito de projeto cadastrado</li>
+                        </ul>
+                        <div class="alert-actions">
+                            <a href="requisitos-cliente.html" class="btn btn-primary">
+                                <i class="fas fa-users"></i> Requisitos Cliente
+                            </a>
+                            <a href="requisitos-projeto.html" class="btn btn-secondary">
+                                <i class="fas fa-project-diagram"></i> Requisitos Projeto
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legenda de influência -->
+            <div id="influence-legend" class="card info-card" style="display: none;">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-info-circle"></i> Níveis de Influência</h3>
+                </div>
+                <div class="influence-levels">
+                    <div class="influence-level">
+                        <div class="influence-symbol level-1">1</div>
+                        <div class="influence-info">
+                            <h4>Influência Fraca</h4>
+                            <p>O requisito de projeto tem pouca influência no atendimento do requisito de cliente.</p>
+                        </div>
+                    </div>
+                    <div class="influence-level">
+                        <div class="influence-symbol level-3">3</div>
+                        <div class="influence-info">
+                            <h4>Influência Moderada</h4>
+                            <p>O requisito de projeto tem influência moderada no atendimento do requisito de cliente.</p>
+                        </div>
+                    </div>
+                    <div class="influence-level">
+                        <div class="influence-symbol level-9">9</div>
+                        <div class="influence-info">
+                            <h4>Influência Forte</h4>
+                            <p>O requisito de projeto tem forte influência no atendimento do requisito de cliente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de Preenchimento Instantâneo -->
+            <div id="influence-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Definir Influência</h3>
+                        <span class="close-modal" onclick="closeInfluenceModal()">&times;</span>
+                    </div>
+                    <div class="modal-body">
+                        <div id="modal-comparison-info" class="comparison-info"></div>
+                        <div class="influence-options">
+                            <button class="influence-opt level-0" onclick="setInfluence(0)">0 - Nenhuma</button>
+                            <button class="influence-opt level-1" onclick="setInfluence(1)">1 - Fraca</button>
+                            <button class="influence-opt level-3" onclick="setInfluence(3)">3 - Moderada</button>
+                            <button class="influence-opt level-9" onclick="setInfluence(9)">9 - Forte</button>
+                        </div>
+                        <div class="influence-nav">
+                            <button class="btn btn-sm btn-secondary" id="prev-influence" onclick="goToPrevInfluenceCell()" title="Voltar para a célula anterior (Shift+Enter), sem salvar esta">
+                                <i class="fas fa-arrow-left"></i> Anterior
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matriz QFD principal -->
+            <div id="qfd-section" class="card qfd-card" style="display: none;">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-home"></i> Casa da Qualidade
+                        <div class="qfd-actions">
+                            <button class="btn btn-sm btn-secondary" onclick="resetMatrix()" title="Resetar todas as relações">
+                                <i class="fas fa-undo"></i> Resetar
+                            </button>
+                            <button class="btn btn-sm btn-primary" onclick="autoFillSuggestions()" title="Sugestões automáticas baseadas em palavras-chave">
+                                <i class="fas fa-magic"></i> Sugestões
+                            </button>
+                            <button class="btn btn-sm btn-success" onclick="exportMatrix()" title="Exportar matriz completa">
+                                <i class="fas fa-download"></i> Exportar
+                            </button>
+                        </div>
+                    </h3>
+                </div>
+                
+                <div class="qfd-instructions">
+                    <h4><i class="fas fa-question-circle"></i> Como Preencher:</h4>
+                    <p><strong>Para cada célula da matriz:</strong> Clique para definir o nível de influência (1, 3 ou 9) que o requisito de projeto (coluna) tem sobre o requisito de cliente (linha). Deixe em branco se não houver influência significativa.</p>
+                    <div class="qfd-controls" style="margin-top: 10px;">
+                        <button class="btn btn-sm btn-secondary" onclick="toggleRoof()" id="btn-toggle-roof">
+                            <i class="fas fa-compress-alt"></i> Recolher Telhado
+                        </button>
+                        <button class="btn btn-sm btn-secondary" onclick="toggleDirections()" id="btn-toggle-directions">
+                            <i class="fas fa-eye-slash"></i> Ocultar Sentidos
+                        </button>
+                        <label class="escala-valor-cliente" title="Valor de cada requisito de cliente usado no cálculo da importância dos requisitos de projeto">
+                            Valor do requisito de cliente:
+                            <select id="escala-valor-cliente" class="form-control">
+                                <option value="pontuacao">Pontuação do Mudge</option>
+                                <option value="classes">Classes de 1 a 10</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="qfd-container">
+                    <div class="qfd-matrix-wrapper">
+                        <div id="qfd-matrix" class="qfd-matrix">
+                            <!-- Telhado (somente leitura) + matriz em tabela unificada -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dicas e orientações -->
+            <div class="card info-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-lightbulb"></i> Dicas para a Matriz QFD</h3>
+                </div>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Foque nas Relações Fortes</h4>
+                            <p>Nem toda célula precisa ser preenchida. Concentre-se nas relações mais significativas.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Seja Consistente</h4>
+                            <p>Use os mesmos critérios para avaliar todas as relações na matriz.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Perspectiva do Cliente</h4>
+                            <p>Avalie sempre do ponto de vista do cliente: "Este requisito técnico atende esta necessidade?"</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Use os Resultados</h4>
+                            <p>Os rankings calculados ajudam a priorizar esforços de desenvolvimento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logos">
+                <img src="../img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro - UFPel" height="64">
+                <img src="../img/logo-nimeq.png" alt="NIMEq" height="64">
+                <img src="../img/logo-instagri.png" alt="Laboratório de Instrumentação Agrícola - UFPel" height="64">
+            </div>
+            <p>&copy; 2026 Sistema QFD - Desenvolvido para Engenheiros de Produto</p>
+            <p class="footer-credits">
+                <strong>Desenvolvedor:</strong> Marlon Soares Sigales<br>
+                <strong>Equipe de projeto:</strong> Roger Toscan Spagnolo, Ângelo Vieira dos Reis, Ádamo de Sousa Araújo, Gizele Ingrid Gadotti, Eduardo Walker, Giusepe Stefanello, Fabrício Ardais<br>
+                <strong>Equipe Inova Agro - UFPel - EMBRAPII</strong>
+            </p>
+            <p class="footer-credits">
+                © 2026 Marlon Sigales. Todos os direitos reservados: copiar, reproduzir ou alterar o código exige autorização do autor.
+            </p>
+        </div>
+    </footer>
+        </div>
+    </div>
+
+    <script src="../js/icones.js?v=20261227a"></script>
+<script src="../js/database.js?v=20261227a"></script>
+    <script src="../js/utils.js?v=20261227a"></script>
+    <script src="../js/matriz-qfd.js"></script>
+</body>
+</html>

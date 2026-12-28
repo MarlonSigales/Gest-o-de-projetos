@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR" spellcheck="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../img/icone-instagri.png">
+    <link rel="apple-touch-icon" href="../img/icone-instagri-180.png">
+    <title>Atendimento aos Requisitos - Sistema QFD</title>
+    <link rel="preload" href="../css/style.css?v=20261227a" as="style">
+    <link rel="stylesheet" href="../css/style.css?v=20261227a">
+    <link href="../lib/fontawesome/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="topbar">
+        <button type="button" class="sidebar-toggle" aria-label="Abrir o menu" aria-controls="sidebar" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <a href="../index.html" class="topbar-marca" title="Dashboard">
+            <img src="../img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro" height="34">
+            <span>Sistema QFD</span>
+        </a>
+        <span class="topbar-projeto" title="Nome do projeto (editar no Dashboard)"><i class="fas fa-folder-open"></i> <span id="topbar-projeto-nome">Projeto</span></span>
+        <span class="topbar-selo" title="Os dados ficam salvos neste navegador; exporte o backup para levar a outro computador"><i class="fas fa-globe"></i> guardado no navegador</span>
+        <div class="topbar-acoes">
+            <div class="nav-page-actions">
+                <a href="avaliacao-competitiva.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Av. Competitiva
+                </a>
+                <a href="fechamento.html" class="btn btn-primary">
+                    Fechamento <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="nav-dropdown topbar-backup">
+                <a href="#" class="dropdown-toggle"><i class="fas fa-database"></i> <span class="topbar-rotulo">Backup &amp; Export</span> <i class="fas fa-chevron-down topbar-seta"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#" onclick="exportProjectData()"><i class="fas fa-download"></i> Exportar Backup (JSON)</a>
+                    <a href="#" onclick="exportarEEnviarEmail()"><i class="fas fa-envelope"></i> Exportar e enviar por e-mail</a>
+                    <a href="#" onclick="document.getElementById('import-file').click()"><i class="fas fa-upload"></i> Importar Backup (JSON)</a>
+                    <hr>
+                    <a href="#" onclick="exportAtendimentoCSV()"><i class="fas fa-file-export"></i> Exportar Análise (CSV)</a>
+                </div>
+            </div>
+        </div>
+        <input type="file" id="import-file" style="display: none;" onchange="importProjectData(event)" accept=".json">
+    </header>
+    <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <nav aria-label="Etapas do QFD">
+            <a href="../index.html" class="sidebar-link" title="Dashboard"><i class="fas fa-home"></i><span>Dashboard</span></a>
+            <div class="sidebar-grupo">Etapas do QFD</div>
+            <a href="requisitos-cliente.html" class="sidebar-link" title="Requisitos de Cliente"><span class="sidebar-num">1</span><span>Requisitos de Cliente</span></a>
+            <a href="comparacao-cliente.html" class="sidebar-link" title="Comparação (Mudge)"><span class="sidebar-num">2</span><span>Comparação (Mudge)</span></a>
+            <a href="requisitos-projeto.html" class="sidebar-link" title="Requisitos de Projeto"><span class="sidebar-num">3</span><span>Requisitos de Projeto</span></a>
+            <a href="correlacao-projeto.html" class="sidebar-link" title="Correlação (telhado)"><span class="sidebar-num">4</span><span>Correlação (telhado)</span></a>
+            <a href="matriz-qfd.html" class="sidebar-link" title="Matriz QFD"><span class="sidebar-num">5</span><span>Matriz QFD</span></a>
+            <a href="especificacoes.html" class="sidebar-link" title="Especificações"><span class="sidebar-num">6</span><span>Especificações</span></a>
+            <a href="avaliacao-competitiva.html" class="sidebar-link" title="Avaliação Competitiva"><span class="sidebar-num">7</span><span>Avaliação Competitiva</span></a>
+            <a href="atendimento-requisitos.html" class="sidebar-link ativo" aria-current="page" title="Atendimento"><span class="sidebar-num">8</span><span>Atendimento</span></a>
+            <a href="fechamento.html" class="sidebar-link" title="Fechamento (abstração e função global)"><span class="sidebar-num">9</span><span>Fechamento</span></a>
+            <a href="relatorio.html" class="sidebar-link" title="Relatório"><span class="sidebar-num">10</span><span>Relatório</span></a>
+            <div class="sidebar-grupo">Apoio</div>
+            <a href="ideias.html" class="sidebar-link" title="Caderno de Ideias"><i class="fas fa-lightbulb"></i><span>Caderno de Ideias</span></a>
+            <a href="referencias.html" class="sidebar-link" title="Estado da técnica e referências"><i class="fas fa-book"></i><span>Referências</span></a>
+            <a href="tutorial.html" class="sidebar-link" title="Tutorial: projeto de exemplo (roda de bicicleta)"><i class="fas fa-graduation-cap"></i><span>Tutorial</span></a>
+        </nav>
+    <a class="link-central" href="https://ufpel-smart-agriculture.github.io/central-de-app/" title="Voltar à Central de Aplicativos" style="display:flex;align-items:center;gap:.45rem;padding:.7rem 1.1rem;color:#e6f2ef;font-size:.85rem;text-decoration:none;border-top:1px solid rgba(255,255,255,.18)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Central de Aplicativos</span></a>
+</aside>
+        <div class="app-conteudo">
+            <div class="page-titulo">
+                <h1><i class="fas fa-check-double"></i> Atendimento aos Requisitos</h1>
+                <p>Quanto os requisitos de projeto atendem aos requisitos de cliente</p>
+            </div>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h2>Os requisitos de projeto atendem ao cliente?</h2>
+                <p>Duas perguntas: <strong>o projeto cobre cada necessidade do cliente?</strong> (relações na Matriz QFD) e <strong>as metas que atendem a ela foram atingidas?</strong> (valor medido do nosso produto × meta das Especificações). O atendimento de um requisito de cliente é a parcela da influência (9, 3, 1) dos seus requisitos de projeto cujas metas foram atingidas.</p>
+            </div>
+
+            <div class="card status-card">
+                <div class="status-info">
+                    <div class="status-item">
+                        <div class="status-icon"><i class="fas fa-percentage"></i></div>
+                        <div class="status-content">
+                            <h4 id="atendimento-geral">—</h4>
+                            <p>Atendimento geral (ponderado pelo peso)</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon"><i class="fas fa-link"></i></div>
+                        <div class="status-content">
+                            <h4 id="cobertura-forte">0 / 0</h4>
+                            <p>Req. de cliente com relação forte</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon"><i class="fas fa-bullseye"></i></div>
+                        <div class="status-content">
+                            <h4 id="metas-atingidas">0 / 0</h4>
+                            <p>Metas atingidas (das medidas)</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon"><i class="fas fa-unlink"></i></div>
+                        <div class="status-content">
+                            <h4 id="sem-relacao">0</h4>
+                            <p>Req. de cliente sem nenhuma relação</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <div id="insufficient-data" class="card alert-card" style="display: none;">
+                <div class="alert-content">
+                    <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="alert-text">
+                        <h3>Dados insuficientes</h3>
+                        <p>Cadastre requisitos de cliente e de projeto e preencha a Matriz QFD para analisar o atendimento.</p>
+                        <div class="alert-actions">
+                            <a href="matriz-qfd.html" class="btn btn-primary">Matriz QFD</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="atendimento-content" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-ruler-combined"></i> Metas de projeto × valor medido</h3>
+                    </div>
+                    <p class="competitiva-hint competitiva-hint-top">Informe o valor medido do nosso produto (protótipo ou produto atual). É o mesmo valor da coluna do nosso produto na Avaliação Competitiva. Meta atingida: ↑ medido ≥ meta; ↓ medido ≤ meta; * dentro de ±5% da meta. As metas vêm das <a href="especificacoes.html">Especificações</a>.</p>
+                    <div class="especificacoes-table-wrapper">
+                        <table class="report-table atendimento-table">
+                            <thead>
+                                <tr><th>#</th><th>Requisito de projeto</th><th>Sentido</th><th>Meta</th><th>Valor medido (nosso produto)</th><th>Meta</th><th>Relações</th></tr>
+                            </thead>
+                            <tbody id="projetos-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-users"></i> Atendimento por requisito de cliente</h3>
+                    </div>
+                    <p class="competitiva-hint competitiva-hint-top">✓ meta atingida · ✗ não atingida · ? sem meta ou sem medição (não entra no cálculo). <strong>Cobertura</strong>: a relação mais forte na matriz (9 forte, 3 moderada, 1 fraca).</p>
+                    <div id="clientes-tabela" class="especificacoes-table-wrapper"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title"><i class="fas fa-stethoscope"></i> Diagnóstico</h3>
+                    </div>
+                    <div id="diagnostico" class="competitiva-resultado"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logos">
+                <img src="../img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro - UFPel" height="64">
+                <img src="../img/logo-nimeq.png" alt="NIMEq" height="64">
+                <img src="../img/logo-instagri.png" alt="Laboratório de Instrumentação Agrícola - UFPel" height="64">
+            </div>
+            <p>&copy; 2026 Sistema QFD - Desenvolvido para Engenheiros de Produto</p>
+            <p class="footer-credits">
+                <strong>Desenvolvedor:</strong> Marlon Soares Sigales<br>
+                <strong>Equipe de projeto:</strong> Roger Toscan Spagnolo, Ângelo Vieira dos Reis, Ádamo de Sousa Araújo, Gizele Ingrid Gadotti, Eduardo Walker, Giusepe Stefanello, Fabrício Ardais<br>
+                <strong>Equipe Inova Agro - UFPel - EMBRAPII</strong>
+            </p>
+            <p class="footer-credits">
+                © 2026 Marlon Sigales. Todos os direitos reservados: copiar, reproduzir ou alterar o código exige autorização do autor.
+            </p>
+        </div>
+    </footer>
+        </div>
+    </div>
+
+    <script src="../js/icones.js?v=20261227a"></script>
+<script src="../js/database.js?v=20261227a"></script>
+    <script src="../js/utils.js?v=20261227a"></script>
+    <script src="../js/atendimento-requisitos.js"></script>
+</body>
+</html>

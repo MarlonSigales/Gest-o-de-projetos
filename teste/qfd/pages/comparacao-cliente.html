@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR" spellcheck="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../img/icone-instagri.png">
+    <link rel="apple-touch-icon" href="../img/icone-instagri-180.png">
+    <title>Comparação de Requisitos - Sistema QFD</title>
+    <link rel="preload" href="../css/style.css?v=20261227a" as="style">
+    <link rel="stylesheet" href="../css/style.css?v=20261227a">
+    <link href="../lib/fontawesome/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="topbar">
+        <button type="button" class="sidebar-toggle" aria-label="Abrir o menu" aria-controls="sidebar" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <a href="../index.html" class="topbar-marca" title="Dashboard">
+            <img src="../img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro" height="34">
+            <span>Sistema QFD</span>
+        </a>
+        <span class="topbar-projeto" title="Nome do projeto (editar no Dashboard)"><i class="fas fa-folder-open"></i> <span id="topbar-projeto-nome">Projeto</span></span>
+        <span class="topbar-selo" title="Os dados ficam salvos neste navegador; exporte o backup para levar a outro computador"><i class="fas fa-globe"></i> guardado no navegador</span>
+        <div class="topbar-acoes">
+            <div class="nav-page-actions">
+                <a href="requisitos-cliente.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Req. Cliente
+                </a>
+                <a href="requisitos-projeto.html" class="btn btn-primary" id="btn-proximo">
+                    Req. Projeto <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="nav-dropdown topbar-backup">
+                <a href="#" class="dropdown-toggle"><i class="fas fa-database"></i> <span class="topbar-rotulo">Backup &amp; Export</span> <i class="fas fa-chevron-down topbar-seta"></i></a>
+                <div class="dropdown-menu">
+                    <a href="#" onclick="exportProjectData()"><i class="fas fa-download"></i> Exportar Backup (JSON)</a>
+                    <a href="#" onclick="exportarEEnviarEmail()"><i class="fas fa-envelope"></i> Exportar e enviar por e-mail</a>
+                    <a href="#" onclick="document.getElementById('import-file').click()"><i class="fas fa-upload"></i> Importar Backup (JSON)</a>
+                    <hr>
+                    <a href="#" onclick="exportComparacoesCSV()"><i class="fas fa-file-csv"></i> Exportar Comparações (CSV)</a>
+                    <a href="#" onclick="document.getElementById('import-csv-comparacao').click()"><i class="fas fa-file-csv"></i> Importar Comparações (CSV)</a>
+                    <hr>
+                    <a href="#" onclick="document.getElementById('import-csv-cliente').click()"><i class="fas fa-file-csv"></i> Importar Req. Cliente (CSV)</a>
+                    <a href="#" onclick="document.getElementById('import-csv-projeto').click()"><i class="fas fa-file-csv"></i> Importar Req. Projeto (CSV)</a>
+                    <hr>
+                    <a href="#" onclick="exportPageData('cliente')"><i class="fas fa-file-export"></i> Exportar Req. Cliente</a>
+                    <a href="#" onclick="exportPageData('projeto')"><i class="fas fa-file-export"></i> Exportar Req. Projeto</a>
+                    <a href="#" onclick="exportPageData('matriz')"><i class="fas fa-file-export"></i> Exportar Matriz QFD</a>
+                </div>
+            </div>
+        </div>
+        <input type="file" id="import-file" style="display: none;" onchange="importProjectData(event)" accept=".json">
+        <input type="file" id="import-csv-cliente" style="display: none;" onchange="importCSV(event, 'cliente')" accept=".csv">
+        <input type="file" id="import-csv-projeto" style="display: none;" onchange="importCSV(event, 'projeto')" accept=".csv">
+        <input type="file" id="import-csv-comparacao" style="display: none;" onchange="importComparacoesCSV(event)" accept=".csv">
+    </header>
+    <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <nav aria-label="Etapas do QFD">
+            <a href="../index.html" class="sidebar-link" title="Dashboard"><i class="fas fa-home"></i><span>Dashboard</span></a>
+            <div class="sidebar-grupo">Etapas do QFD</div>
+            <a href="requisitos-cliente.html" class="sidebar-link" title="Requisitos de Cliente"><span class="sidebar-num">1</span><span>Requisitos de Cliente</span></a>
+            <a href="comparacao-cliente.html" class="sidebar-link ativo" aria-current="page" title="Comparação (Mudge)"><span class="sidebar-num">2</span><span>Comparação (Mudge)</span></a>
+            <a href="requisitos-projeto.html" class="sidebar-link" title="Requisitos de Projeto"><span class="sidebar-num">3</span><span>Requisitos de Projeto</span></a>
+            <a href="correlacao-projeto.html" class="sidebar-link" title="Correlação (telhado)"><span class="sidebar-num">4</span><span>Correlação (telhado)</span></a>
+            <a href="matriz-qfd.html" class="sidebar-link" title="Matriz QFD"><span class="sidebar-num">5</span><span>Matriz QFD</span></a>
+            <a href="especificacoes.html" class="sidebar-link" title="Especificações"><span class="sidebar-num">6</span><span>Especificações</span></a>
+            <a href="avaliacao-competitiva.html" class="sidebar-link" title="Avaliação Competitiva"><span class="sidebar-num">7</span><span>Avaliação Competitiva</span></a>
+            <a href="atendimento-requisitos.html" class="sidebar-link" title="Atendimento"><span class="sidebar-num">8</span><span>Atendimento</span></a>
+            <a href="fechamento.html" class="sidebar-link" title="Fechamento (abstração e função global)"><span class="sidebar-num">9</span><span>Fechamento</span></a>
+            <a href="relatorio.html" class="sidebar-link" title="Relatório"><span class="sidebar-num">10</span><span>Relatório</span></a>
+            <div class="sidebar-grupo">Apoio</div>
+            <a href="ideias.html" class="sidebar-link" title="Caderno de Ideias"><i class="fas fa-lightbulb"></i><span>Caderno de Ideias</span></a>
+            <a href="referencias.html" class="sidebar-link" title="Estado da técnica e referências"><i class="fas fa-book"></i><span>Referências</span></a>
+            <a href="tutorial.html" class="sidebar-link" title="Tutorial: projeto de exemplo (roda de bicicleta)"><i class="fas fa-graduation-cap"></i><span>Tutorial</span></a>
+        </nav>
+    <a class="link-central" href="https://ufpel-smart-agriculture.github.io/central-de-app/" title="Voltar à Central de Aplicativos" style="display:flex;align-items:center;gap:.45rem;padding:.7rem 1.1rem;color:#e6f2ef;font-size:.85rem;text-decoration:none;border-top:1px solid rgba(255,255,255,.18)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span>Central de Aplicativos</span></a>
+</aside>
+        <div class="app-conteudo">
+            <div class="page-titulo">
+                <h1><i class="fas fa-balance-scale"></i> Comparação de Requisitos</h1>
+                <p>Hierarquize a importância dos requisitos de cliente usando o Diagrama de Mudge</p>
+            </div>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h2>Comparação Par a Par - Diagrama de Mudge</h2>
+                <p>Compare cada par de requisitos para determinar qual é mais importante. O sistema calculará automaticamente a hierarquização e os pesos normalizados.</p>
+            </div>
+
+            <!-- Status da comparação -->
+            <div class="card status-card">
+                <div class="status-info">
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="status-content">
+                            <h4 id="total-requisitos">0 Requisitos</h4>
+                            <p>Total cadastrado</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="status-content">
+                            <h4 id="comparacoes-feitas">0 / 0</h4>
+                            <p>Comparações realizadas</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="status-content">
+                            <h4 id="progresso-percentual">0%</h4>
+                            <p>Progresso</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Aviso se não há requisitos suficientes -->
+            <div id="insufficient-requirements" class="card alert-card" style="display: none;">
+                <div class="alert-content">
+                    <div class="alert-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="alert-text">
+                        <h3>Requisitos Insuficientes</h3>
+                        <p>É necessário ter pelo menos 2 requisitos de cliente cadastrados para realizar a comparação.</p>
+                        <a href="requisitos-cliente.html" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Adicionar Requisitos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instruções de comparação -->
+            <div id="instructions-section" class="card" style="display: none;">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-info-circle"></i> Como Comparar</h3>
+                </div>
+                <div class="comparison-instructions">
+                    <div class="instruction-grid">
+                        <div class="instruction-item">
+                            <span class="value-badge value-1">1</span>
+                            <span>Pouco mais importante</span>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="value-badge value-3">3</span>
+                            <span>Moderadamente mais importante</span>
+                        </div>
+                        <div class="instruction-item">
+                            <span class="value-badge value-5">5</span>
+                            <span>Muito mais importante</span>
+                        </div>
+                    </div>
+                    <p><strong>Instruções:</strong> Para cada par, clique no requisito que considera mais importante e selecione o nível de importância.</p>
+                </div>
+            </div>
+
+            <!-- Matriz de comparação -->
+            <div id="comparison-section" class="card" style="display: none;">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-table"></i> Matriz de Comparação
+                        <button class="btn btn-sm btn-secondary" onclick="resetComparisons()" style="margin-left: 1rem;">
+                            <i class="fas fa-undo"></i> Resetar Comparações
+                        </button>
+                    </h3>
+                </div>
+                <div class="comparison-instructions" style="margin-bottom: 0.75rem;">
+                    <p><strong>Como ler os totais:</strong></p>
+                    <ul style="margin: 0.5rem 0 0.5rem 1.2rem;">
+                        <li><strong>Total da linha:</strong> soma dos pontos em que o requisito venceu (impacta no ranking).</li>
+                        <li><strong>Retorno Coluna:</strong> soma geométrica dos valores na coluna do triângulo superior da matriz (não define ranking).</li>
+                    </ul>
+                </div>
+                <div class="comparison-matrix-container">
+                    <div class="comparison-matrix" id="comparison-matrix">
+                        <!-- Matriz será gerada dinamicamente -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legenda dos requisitos -->
+            <div id="legend-section" class="card" style="display: none;">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-list-ol"></i> Legenda dos Requisitos</h3>
+                </div>
+                <div id="matrix-legend-container">
+                    <!-- Legenda será gerada dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Resultados da hierarquização -->
+            <div id="results-section" class="card" style="display: none;">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-trophy"></i> Hierarquização dos Requisitos
+                        <button class="btn btn-sm btn-secondary" onclick="exportResults()" style="margin-left: 1rem;">
+                            <i class="fas fa-download"></i> Exportar Resultados
+                        </button>
+                    </h3>
+                </div>
+                
+                <div class="results-content">
+                    <div class="ranking-list" id="ranking-list">
+                        <!-- Ranking será gerado dinamicamente -->
+                    </div>
+                    
+                    <div class="results-chart">
+                        <h4>Distribuição de Importância</h4>
+                        <div class="chart-container">
+                            <canvas id="importance-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dicas e orientações -->
+            <div class="card info-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-lightbulb"></i> Dicas para Comparação</h3>
+                </div>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Seja Consistente</h4>
+                            <p>Mantenha os mesmos critérios de importância ao longo de todas as comparações.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Pense no Cliente</h4>
+                            <p>Considere qual requisito é mais valioso do ponto de vista do cliente final.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Não Demore Muito</h4>
+                            <p>Confie na sua primeira impressão. Análises muito longas podem gerar inconsistências.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">
+                            <i class="fas fa-redo"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Revise se Necessário</h4>
+                            <p>Você pode alterar suas comparações a qualquer momento antes de finalizar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logos">
+                <img src="../img/logo-inovaagro.png" alt="EMBRAPII - Inova Agro - UFPel" height="64">
+                <img src="../img/logo-nimeq.png" alt="NIMEq" height="64">
+                <img src="../img/logo-instagri.png" alt="Laboratório de Instrumentação Agrícola - UFPel" height="64">
+            </div>
+            <p>&copy; 2026 Sistema QFD - Desenvolvido para Engenheiros de Produto</p>
+            <p class="footer-credits">
+                <strong>Desenvolvedor:</strong> Marlon Soares Sigales<br>
+                <strong>Equipe de projeto:</strong> Roger Toscan Spagnolo, Ângelo Vieira dos Reis, Ádamo de Sousa Araújo, Gizele Ingrid Gadotti, Eduardo Walker, Giusepe Stefanello, Fabrício Ardais<br>
+                <strong>Equipe Inova Agro - UFPel - EMBRAPII</strong>
+            </p>
+            <p class="footer-credits">
+                © 2026 Marlon Sigales. Todos os direitos reservados: copiar, reproduzir ou alterar o código exige autorização do autor.
+            </p>
+        </div>
+    </footer>
+        </div>
+    </div>
+
+    <script src="../js/icones.js?v=20261227a"></script>
+<script src="../js/database.js?v=20261227a"></script>
+    <script src="../js/utils.js?v=20261227a"></script>
+    <script src="../js/comparacao-cliente.js"></script>
+</body>
+</html>
+

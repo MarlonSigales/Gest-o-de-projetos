@@ -1,0 +1,370 @@
+© 2026 Sistema de Projeto Conceitual — Inova Agro UFPel EMBRAPII. Todos os direitos reservados; copiar, reproduzir ou alterar exige autorização do autor (ver LICENSE).
+
+TODO / QA — Sistema de Projeto Conceitual
+Marcadores: [fazer] [futuro] [resolvido] [rejeitado]
+Atualizado em 27/10/2026 (versão 3). Os números são fixos (servem de referência); a ordem dentro de cada parte é do mais simples para o mais difícil.
+
+=== DIRETRIZES PERMANENTES
+- SIMPLES PARA QUALQUER UM: quem nunca ouviu falar de projeto conceitual tem que conseguir usar sem ler manual.
+  Antes de fechar qualquer item, responder: (1) dá para fazer só clicando, sem digitar? (2) o que der para trazer do QFD ou
+  deduzir já vem preenchido? (3) o botão principal da tela é óbvio e diz o que acontece? (4) o texto evita jargão ou explica o
+  termo em meia frase? (5) a pessoa sabe o que falta (Análises → "O que falta")? Se alguma resposta for "não", o item não está pronto.
+- Pré-preencher sempre, nunca apagar: o preenchimento automático só completa o que está vazio.
+- As funções daqui alimentam a análise de TRL do Gestão de Projetos: toda mudança no modelo de funções precisa continuar
+  saindo completa em exportarParaGestao() (funções → subfunções, princípios, escolhido, maturidade, desdobramento).
+- Dados só pelo objeto PC (js/dados.js); mudou a estrutura de dados: subir PC_VERSAO e completar normalizarProjeto.
+- Texto do usuário sempre por esc()/escAttr() (interface, SVG, relatório, pedido para IA em JSON.stringify).
+- Todo dado novo entra no ZIP, no relatório, no exemplo (js/exemplo.js) e ganha teste (tests/testes.js).
+- Todo arquivo novo começa com a linha de direitos autorais. Sem CDN: bibliotecas em lib/. Trocar o ?v= ao publicar.
+- Testar em 360, 768, 1024 e 1920 px: nada sai da tela.
+
+=== O QUE FALTA (do mais simples para o mais difícil)
+64 [resolvido 03/11/2026] Desenvolvimento dos blocos (js/desenvolvimento.js): Nilsson e Riedel para circuitos e os 6 passos de
+   Nise para controle, por bloco a desenvolver; software com testes de unidade.
+65 [resolvido 03/11/2026] Projeto misto em abas (js/misto.js): aba Mecânica (fluxo completo) e aba Elétrica e automação (fluxo
+   simplificado), com divisão das especificações; ZIP, nuvem e Gestão levam as duas partes.
+66 [resolvido 03/11/2026] Aceite da parte elétrica (js/aceite.js): no Gestão, só a equipe da área elétrica edita (fora as
+   especificações); coordenador e gestor aceitam ou recusam cada etapa.
+56 [resolvido 03/11/2026: fluxo simplificado de Marwedel (js/simplificado.js): escolhido no Início para os tipos elétrico, automação/eletrônico e misto; diagrama de blocos, soluções dos blocos com sugestão do que já existe (biblioteca da equipe e módulos prontos do mercado: só falta o teste de integração) ou desenvolver em hardware/software com plataforma; concepção montada sozinha; plano de testes do Modelo V na concepção, no protótipo, no relatório e no Gestão. Os passos de Nilsson e Riedel e de Nise continuam nos próximos passos da concepção] Versão simplificada do todo (QFD → conceitual → preliminar) para projetos elétricos, eletrônicos, de sistemas
+   embarcados e de automação (pedido de 28/10/2026), escolhida junto com o tipo de projeto, baseada nas metodologias da tese
+   (Sigales, 2025, seção 2.1) e da dissertação (Sigales, 2021):
+   - fluxo elétrico de Nilsson e Riedel adaptado ao modelo de consenso (Ogliari, 1999): especificações → conceito
+     (transdutores, diagrama de blocos) → modelo do circuito → simulação (SPICE, Simulink, LabVIEW, Xcos) → protótipo
+     físico (componentes pelos limites de trabalho, pico e falha, fator de segurança) → medição em bancada, recursivo até
+     atender; volta ao modelo quando o protótipo não atende nem com refinamento;
+   - controle (Nise, 6 passos): sistema físico e especificações → diagrama de blocos → esquema → modelo (Laplace, espaço de
+     estados; parâmetros levantados em laboratório) → redução → análise, projeto e teste (degrau, rampa, senoide;
+     sensibilidade; robustez); requisitos conflitantes → reespecificar;
+   - embarcados (Marwedel): mapeamento hardware × software, biblioteca de módulos validados com versões, otimização,
+     avaliação e validação, testes de uso e de mau uso (Modelo V: unidade → integração → sistema → aceitação);
+   - CDIO como roteiro curto (conceber, projetar, implementar, operar);
+   - preliminar elétrico: leiaute da placa e da caixa (grau IP), cabos e conectores, normas, interferência e ruído,
+     padronização de componentes; mesmas rodadas de teste, adequação ok/x/?, histórico e lições aprendidas.
+   Menos telas que a versão completa: o que a tese mostra que é comum (especificações, função global, portadores) fica
+   pré-preenchido do QFD; o que é próprio do elétrico entra no lugar da matriz morfológica longa.
+13 [resolvido — 28/10/2026: relatório do projeto conceitual conferido pelo usuário, ok] Conferir o PDF real (Chrome/Edge: Imprimir → Salvar como PDF, "Gráficos de fundo" ligado) num computador de verdade.
+   Não dá para fazer daqui: o teste automático gera o PDF no Chromium sem tela, não no navegador de quem usa.
+14 [resolvido — 28/10/2026: testado no Gemini com resposta certa; decisão do usuário: considerar válido para as outras IAs. Se alguma fugir do formato, a mensagem de erro orienta e o pedido é ajustado] Testar o pacote para IA com ChatGPT, Claude e Gemini de verdade (com pesquisa na web) e ajustar o pedido se alguma
+   delas fugir do formato JSON. Não dá para fazer daqui (precisa das contas). Simplicidade: a pessoa só baixa, cola e importa;
+   se a IA errar o formato, a mensagem de erro diz o que copiar.
+23 [rejeitado] Biblioteca gravada num repositório do GitHub: substituída pela nuvem da equipe (item 25), que exige senha.
+25 [resolvido — testado com conta MEGA real em 27/10/2026: salvando no MEGA] Nuvem da equipe (MEGA).
+   Feito e testado com um MEGA simulado: entrar (senha guardada pelo gerenciador de senhas do navegador), salvar o projeto
+   (cada salvamento é uma versão, ZIP completo), listar e abrir versões, biblioteca única da equipe juntando todos os projetos.
+   Não testado de verdade daqui: este ambiente não acessa o MEGA nem baixa a biblioteca megajs. Se der erro, anotar a
+   mensagem que aparece. Regras: só com senha, nenhum link público; uma conta por equipe; trocar a senha quando alguém sair.
+   Balão "ⓘ Por que o MEGA?" no cartão da nuvem e na tela de entrada: propriedade dos arquivos (todos os serviços), quem
+   consegue ler (Google/Microsoft/Dropbox guardam a chave; MEGA é de ponta a ponta), o que o MEGA ainda vê e os cuidados
+   (chave de recuperação, nunca criar link, contas grátis paradas, trocar a senha). Conferir os termos atuais (podem mudar).
+
+=== PROJETO PRELIMINAR (planejado — continua no mesmo sistema, depois do conceitual)
+Base, na ordem em que foram aplicadas nos trabalhos do grupo:
+- Reis (2003), cap. 4, fase 3 (projeto preliminar), em três etapas: 3.1 leiautes preliminares e desenhos de forma
+  (3.1.1 requisitos determinantes; 3.1.2 desenhos em escala das restrições; 3.1.3 portadores de efeito físico determinantes,
+  com parâmetros característicos; 3.1.4 leiautes preliminares; 3.1.5 selecionar; 3.1.6 demais portadores); 3.2 leiautes
+  detalhados (3.2.1 funções auxiliares, preferindo peças padronizadas e de catálogo; 3.2.2 regras básicas + DfX; 3.2.3 completar;
+  3.2.4 avaliação técnico-econômica); 3.3 finalizar verificações (3.3.1 otimizar; 3.3.2 erros e fatores de perturbação com a
+  lista do Quadro 4.4; 3.3.3 lista de partes preliminar → leiaute definitivo). Planejamento do protótipo (item 4.6, Ulrich &
+  Eppinger): propósito, aproximação, plano de experimento, cronograma. Cap. 6: a bancada de testes foi projetada em paralelo,
+  com a mesma metodologia e especificações próprias. Cap. 8: dificuldades — falta de dados de projetos anteriores e de
+  detalhamento no preliminar (motivo da biblioteca e dos cadastros da equipe).
+- Spagnolo (2011): cronograma após a concepção — Etapa 05 leiautes e desenhos de forma; 06 construção do protótipo;
+  07 teste preliminar; 08 ajuste e adequação de componentes; 09 teste definitivo; 10 análise e discussão; 11 relatórios,
+  artigos e patentes. A qualidade continua integrada: as especificações do QFD são conferidas em cada passo.
+- Sigales (dissertação, PPG-SPAF/UFPel): partiu das especificações (revisadas por especialistas) e da matriz de Reis
+  (feito: item 43); executou as tarefas de Reis de forma recursiva (volta ao 3.1 quando um teste reprova); protótipo impresso
+  em PLA visando injeção plástica (diretrizes de Harada, 2004); projeto elétrico pelo ciclo especificação → concepção →
+  modelo do circuito → simulação → protótipo físico → medição (Nilsson & Riedel; Sigales et al., 2020); custo do protótipo
+  (energia = potência × horas × tarifa; material = kg × R$/kg); tabela de adequação aos requisitos (Atendido / Não atendido /
+  * depende do leiaute definitivo); ensaios ISO 7256-1, estanqueidade e rotação; ISOBUS (ISO 11783); eficiência energética.
+- Pahl et al. (2005) e Back et al. (2008) completam o que os trabalhos acima citam deles (regras básicas, princípios de
+  configuração, tarefas da fase no NeDIP). Contexto agrícola: engate de três pontos (ISO 730), TDP (ISO 500).
+- Sigales (tese, 2025, PPG-SPAF/UFPel): resume o roteiro 3.1–3.3 com Reis e Pahl (Figuras 18–22), mostra que os fluxos
+  elétrico (Nilsson e Riedel), de controle (Nise, 6 passos), embarcado (Marwedel: hardware × software, biblioteca de módulos
+  validados com versões, Modelo V de testes) e CDIO seguem o mesmo modelo de consenso (Ogliari, 1999); executa a etapa 3.3
+  de forma recursiva; separa TESTE (verificação pontual de uma especificação) de ENSAIO (operação prolongada e normatizada;
+  Geitner e Eierman, 2022); localiza falhas com combinações liga/desliga (Tabelas 10–12) e teste de fumaça; projeta a
+  interface com a máquina (berço Jumil) como subprojeto; compara com produto comercial no mesmo teste (J. Assy Selenium);
+  classifica cada especificação como ok / x / ? (e o que só se verifica com o material definitivo, como fadiga e vida útil).
+Diretriz SIMPLES PARA QUALQUER UM: cada passo vem pré-preenchido do conceitual, do QFD e dos cadastros da equipe; a pessoa só
+confere e completa; o sistema avisa o que falta (pendências) e para onde voltar quando algo reprova.
+
+26 [feito] Módulo "Projeto preliminar" no mesmo projeto (mesmo ZIP, mesma nuvem): menu com o grupo "Conceitual" (etapas 1–9)
+   e o grupo "Preliminar" nas etapas de Reis (3.1, 3.2, 3.3) + protótipo + testes; só abre depois da concepção escolhida;
+   a evolução da concepção (massa, dimensões, esboço — já feita na seleção) aparece como ponto de partida.
+27 [feito] 3.1.1 Requisitos determinantes: das especificações, marcar as que definem tamanho, arranjo e material —
+   pré-marcadas por palavra (massa, dimensão, carga, potência, volume, vazão). Simples: caixas de seleção.
+28 [feito] 3.1.2 Restrições de espaço em escala: envelope (C × L × A), pontos de fixação e interfaces; sugestões prontas por
+   tipo (agrícola: engate de três pontos cat. I/II, TDP 540/1000 rpm, espaçamento entre linhas, altura livre, suporte padrão
+   do fabricante — ex.: berço do dosador, que permite trocar sem modificar a máquina (tese, 4.1); elétrico: tensão do trator
+   12 V, conector ISOBUS ISO 11783; mangueiras e encaixes nos diâmetros mais comuns do mercado). Limite do equipamento de
+   protótipo (ex.: impressora 3D de 30 × 30 × 30 cm) entra como restrição. Esboço em escala com a ferramenta de desenho.
+29 [feito] 3.1.3 e 3.1.6 Portadores de efeito físico: cada função da concepção vira um componente, com o princípio, a foto e
+   o parâmetro característico (ex.: diâmetro do disco, nº de furos, rotação); marcar determinante ou demais; as funções
+   auxiliares (3.2.1: fixar, vedar, lubrificar, proteger, conectar) sugerem peças padronizadas do cadastro (item 34).
+30 [feito] 3.1.4 Leiautes preliminares: pelo menos dois arranjos (foto do CAD, do modelo ou desenho com o dedo), com as
+   dimensões principais; usar as variações de arranjo (central / um por unidade / vários por unidade).
+31 [feito] 3.1.5 e 3.2.4 Seleção e avaliação técnico-econômica: mesma tabela de notas 1–5 da avaliação final da concepção
+   (critérios = especificações com pesos do QFD), mais o valor econômico; gráfico técnico × econômico; ponto fraco em vermelho.
+32 [feito 28/10/2026 — P4 "Dimensionamento com memória de cálculo"] Dimensionamento com memória de cálculo: calculadoras prontas (eixo à flexão e torção, parafuso, rolamento L10,
+   torque e potência do motor, corrente e bitola de cabo, bateria, corrente/correia), metas do QFD já preenchidas; resultado
+   diz se atende. Para elétrico/automação: o ciclo modelo → simulação → protótipo → medição, com campo para cada um;
+   controle (Nise): diagrama de blocos → esquema → modelo → projeto e teste, com o levantamento experimental dos parâmetros do
+   motor/planta; requisitos conflitantes viram aviso para reespecificar; embarcado (Marwedel): partição hardware × software
+   e módulos reaproveitados da biblioteca com versão.
+33 [feito 28/10/2026 — P4 "Escolher material e processo pela exigência" (indicativo)] Materiais e processos por peça (do cadastro, item 34), com sugestões por exigência (resistência, corrosão, massa,
+   custo). Para peças plásticas: perguntas prontas da injeção (Harada, 2004) — cantos arredondados, paredes finas e uniformes,
+   nervuras de 0,2 a 0,7 da espessura da parede, ângulo de saída, contração e tolerâncias; impressão 3D (PLA) como protótipo.
+34 [feito 28/10/2026 — fornecedores no banco da equipe, também no MEGA] Cadastros da equipe na nuvem (MEGA, só com senha): materiais padronizados e componentes comerciais (aços e
+   perfis, chapas, parafusos e porcas ISO, rolamentos, correntes e correias, motores, sensores, controladores) com
+   especificação, unidade, preço de referência e data da cotação; fornecedores (nome, contato, cidade, o que fornece, prazo,
+   condições, avaliação, cotações com data). Pastas: SistemaProjetoConceitual/Cadastros/materiais.json e fornecedores.json;
+   juntar sem duplicar, como a biblioteca; usados na lista de peças e no custo. Simples: escolher da lista; o que não existe
+   é cadastrado ali mesmo e passa a valer para todos os projetos da equipe. Começa com uma lista básica pré-preenchida.
+   Atende à dificuldade de Reis (falta de dados de projetos anteriores).
+35 [feito] 3.2.2 Regras básicas e DfX: perguntas sim/não pré-escritas por componente — claro, simples, seguro; e a lista
+   de Reis: dilatação, alongamento, fadiga, ruptura, corrosão, ergonomia, estética, manufatura, montagem, normas,
+   manutenção, reciclagem, mínimo risco, padronização; e os da Figura 21 da tese (Pahl): custo, qualidade, cadeia de
+   suprimentos, segurança, serviço, confiabilidade, teste. Para eletrônica: grau de proteção IP da carcaça. "Não" vira
+   pendência com campo de ação.
+36 [feito] 3.3.2 Erros e fatores de perturbação: lista do Quadro 4.4 de Reis (função, princípio, leiaute, segurança,
+   ergonomia, produção, controle de qualidade, montagem, transporte, operação, reciclagem, manutenção, custos, cronograma)
+   com perguntas prontas, mais a FMEA de projeto por componente continuando a FMEA da concepção. Quadro de falhas da tese
+   (Figura 22, Pahl): geometria → modelagem 3D, tolerâncias e revisão; função → FMEA, árvore de falhas, QFD; leiaute
+   (cinemática, esforços) → experimento, teste de campo, simulação (FEM, multicorpos); processo → controle de versões e
+   documentos. Cada falha escolhe a medida da lista.
+37 [feito] 3.3.3 Lista de partes preliminar: montada dos portadores e dos padronizados (quantidade, material,
+   fabricado/comprado, fornecedor, custo); soma comparada à especificação de custo do QFD → leiaute definitivo.
+38 [feito] Planejamento do protótipo (Reis 4.6, Ulrich & Eppinger), em 4 perguntas simples: 1) para quê (aprender,
+   comunicar, integrar, marco); 2) que tipo (físico/analítico, completo/focado; ex.: impressão 3D em PLA); 3) plano de
+   experimento (variáveis, norma do ensaio — ex.: ISO 7256-1 para dosadores —, variáveis de resposta, como analisar);
+   4) cronograma com 3 datas (início, teste, decisão). Pré-preenchido pelas funções críticas (maturidade adaptar/desenvolver,
+   FMEA críticos). Opção "bancada de testes" como subprojeto com as mesmas etapas (como em Reis, cap. 6).
+   Separar TESTE (confere uma especificação: cronometrar, contar, medir) de ENSAIO (normatizado e repetido). Modelo pronto
+   para dosador (tese, Tabela 9, Coelho 1996): repetições ≥ 4 (≥ 5 recomendado), ≥ 250 amostras, ≥ 3 densidades, 3 níveis
+   do reservatório, inclinações de −11° a 11°, ≥ 3 velocidades; análise: ANOVA e Tukey (média móvel exponencial quando a
+   distribuição não é normal). Coleta pela rede de sensores da bancada (MQTT) quando houver.
+39 [feito 28/10/2026 — diagnóstico liga/desliga em P5] Ciclo do protótipo (Spagnolo, etapas 06–09): construção → teste preliminar → ajuste e adequação → teste
+   definitivo, cada um com data, resultado e fotos; reprovação mostra o botão "voltar ao passo" (execução recursiva, como na
+   dissertação e na tese). Custo do protótipo: energia (potência × horas × tarifa) + material (kg × R$/kg, ou a estimativa
+   do fatiador da impressora 3D) + peças compradas no varejo — com o aviso de que não é o custo de produção.
+   Diagnóstico de falha guiado (tese, Tabelas 10–12): tabela liga/desliga de cada vedação ou componente suspeito com a medida
+   obtida, para achar a causa; registro de cada correção e novo teste.
+40 [feito 28/10/2026 — comparação comercial e eficiência energética em P6] Adequação aos requisitos (dissertação, tabela 9; qualidade integrada de Spagnolo): para cada especificação,
+   valor estimado ou medido × meta → Atendido (ok) / Não atendido (x) / Ainda não avaliado (?) — com o motivo: depende do
+   leiaute definitivo, do material definitivo (fadiga, intervalo de manutenção, vida útil não se verificam em peça impressa)
+   ou de ensaio que faltou (ex.: germinação, inclinações) —, terços de importância à vista, com a regra de tolerância do
+   QFD; vai para a Qualidade do Gestão como valor medido; resultado positivo sobe a maturidade (TRL 4–6) no Gestão.
+   Inclui eficiência energética quando houver energia elétrica ou mecânica envolvida, e a comparação com um produto
+   comercial medido no mesmo teste (concorrentes já vêm do QFD). Especificação que contradiz a física (ex.: velocidade de
+   partes móveis ≤ 0,3 m/s num disco pequeno em alta velocidade) é marcada para revisão no projeto informacional.
+41 [resolvido 29/10/2026 — no Gestão de Projetos as páginas do conceitual e do preliminar viram seções das fases, com os dados no projeto do Gestão; este sistema continua funcionando sozinho] Viabilidade econômica preliminar: custo da lista de partes + processos + protótipo; ligação com a análise
+   econômica do Gestão (custo pleno, CAPEX/OPEX).
+42 [feito — P7] Fechamento (Spagnolo, etapas 10–11): análise e discussão dos resultados, trabalhos futuros, e checklist de
+   patente (busca de anterioridade com os links já gerados por princípio) antes de publicar — inclusive para instrumentos
+   criados para os testes (como o sensor de pressão da tese, depositado no INPI); relatório do preliminar no ZIP,
+   na nuvem e no Gestão. Exemplo da roda continuado, testes automáticos e tour das novas etapas.
+
+=== REJEITADO
+(nenhum)
+
+=== FEITO
+--- Versão 1 (27/10/2026)
+01 [resolvido] Etapas de Spagnolo (2011): escopo (abstração em 5 passos), função global (caixa-preta), estrutura funcional,
+   princípios de solução (Quadro 1), matriz morfológica, seleção (4 técnicas de Reis, 2003), concepção, relatório.
+02 [resolvido] Editor de diagrama: funções, blocos laterais, ligações de energia/material/sinal com rótulo, níveis com portas na
+   fronteira, organizar, SVG, zoom com dedos; estruturas alternativas comparadas por Ferreira (1997).
+03 [resolvido] Fotos nos princípios e esboços na concepção; ZIP completo (dados, imagens, diagramas SVG, relatório com logos).
+04 [resolvido] Importação do backup do QFD; exemplo da roda de bicicleta (continuação do exemplo do QFD).
+
+--- Versão 2 (27/10/2026)
+05 [resolvido] Mais do QFD: concorrentes com as notas dos clientes, estado da técnica, caderno de ideias (viram princípios),
+   requisitos formadores de função e o backup completo (vai junto para o Gestão).
+06 [resolvido] Tipo de projeto (mecânico, elétrico, automação/eletrônico, máquina agrícola, misto), estimado sozinho pelo QFD.
+07 [resolvido] Catálogo elétrico e de automação (alimentação, conversão, proteção, acionamento, medição, condicionamento,
+   processamento, comunicação, registro, localização, diagnóstico) e mecânico/agrícola ampliado.
+08 [resolvido] Modelos prontos de estrutura (automação, elétrico, aplicação de insumo, mecânico) que já entram ligados à fronteira;
+   sugestões de fluxos na função global.
+09 [resolvido] Preenchimento automático: ao importar o QFD, monta rascunho de todas as etapas (abstração, funções, ligações,
+   princípios, 3 concepções, perguntas e critérios da seleção) e lista o que fez no Início para revisar; nunca apaga nada.
+10 [resolvido] Pesquisa com IA multiagente: pacote ZIP (prompt.md, contexto.json, fotos), pedido com 4 agentes (concorrentes,
+   patentes/literatura, especialista, integrador) e formato JSON fixo; "Colar a resposta" importa princípios (com concorrentes,
+   maturidade, fonte, imagem), incompatibilidades e concepções sem duplicar.
+11 [resolvido] Análises e TRL: "O que falta", especificação → função (ligar/desligar), maturidade das soluções (TRL provável),
+   concorrentes; no relatório também.
+12 [resolvido] Exportação para o Gestão de Projetos (arquivo "…-para-gestao.json" e gestao-conceitual.json no ZIP); o Gestão
+   importa e monta a árvore TRL (commit no repositório do Gestão).
+   QA: 27 testes automáticos ok; fluxo QFD → preenchimento → Gestão (versões completa e simplificada) sem erros.
+
+--- Versão 3 (27/10/2026)
+15 [resolvido] Tour de até 5 balões na primeira visita (pula o que não está na tela; some ao mudar de página); reabre em
+   "Mais opções → Como usar".
+16 [resolvido] "Tirar foto" (abre a câmera no celular; some no computador) e "Desenhar" (esboço com o dedo, caneta ou mouse:
+   cores, espessura, borracha, desfazer) nos princípios e na concepção.
+17 [resolvido] Custo por princípio (Barato/Médio/Caro e, se souber, o valor em R$) → custo estimado de cada concepção na
+   matriz, na seleção, no relatório, no pedido para IA e no Gestão. Mudança em relação ao texto original: o custo entra nas
+   concepções, não no IDC das estruturas (as estruturas ainda não têm princípios para custear).
+18 [resolvido] FMEA da concepção: modos de falha sugeridos por função (e pela maturidade do princípio), S/O/D de 1 a 10,
+   RPN e críticos (RPN ≥ 100 ou S ≥ 9) como no Gestão; pendência para crítico sem ação; vai para a FMEA do projeto
+   preliminar do Gestão, de onde os críticos seguem para Riscos.
+19 [resolvido] Biblioteca da equipe sem servidor: guarda os princípios do projeto, junta vários ZIPs antigos de uma vez,
+   exporta/importa um único arquivo (sem duplicar) e lê sozinha uma biblioteca publicada num endereço (ex.: GitHub "Raw");
+   sugere os princípios nas funções parecidas e entra no preenchimento automático.
+20 [resolvido] Rótulos das ligações escolhem o lugar com menos sobreposição a blocos, outros rótulos e linhas.
+21 [resolvido] Sem baixar arquivo no mesmo navegador (QFD, Projeto Conceitual e Gestão ficam em marlonsigales.github.io):
+   "Usar este QFD" aqui; "Usar o QFD deste navegador" e "Usar o projeto conceitual deste navegador" no Gestão; botão
+   "Seguir para o projeto conceitual" no QFD.
+22 [resolvido] Busca de patentes por princípio: Google Patents, Espacenet e INPI com a consulta pronta.
+   QA: 30 testes automáticos ok; telas em 360/768/1024/1920 px sem estouro; fluxos QFD → Conceitual → Gestão (com FMEA)
+   sem erros; t1/t2/t3 do Gestão sem erros.
+24 [resolvido] Fim do QFD (Fechamento) com o cartão "Próxima fase": abre este sistema em #/inicio?qfd=navegador, que importa o
+   QFD sozinho e pré-preenche tudo; o pedido sai do endereço (recarregar não importa de novo); sem QFD no navegador, avisa
+   para usar o arquivo de backup.
+
+--- Versão 4 (27/10/2026) — Reis (2003) e dissertação aplicados ao conceitual
+43 [resolvido] Partir de projeto anterior (como a dissertação partiu de Reis): botão no Escopo abre o ZIP, mantém
+   especificações, funções, princípios e concepções, zera a escolha/FMEA e mostra a coluna Revisão (mantida / alterada /
+   nova / retirada); pendência se nada foi revisado; retiradas não entram na avaliação final; relatório mostra a revisão.
+44 [resolvido] Seleção: "5. Evoluir as concepções promissoras" (Reis 2.6: massa, dimensões, custo, cálculos, esboço) e
+   "6. Avaliação final pelas especificações" (Reis 2.7: notas 1–5 com pesos do QFD, nota ponderada, perfil em barras,
+   ponto fraco em vermelho, recomendação da equilibrada — Pahl —, "Quem avaliou" para a equipe ampliada); botão "Sugerir
+   notas"; pendências; no relatório e na exportação para o Gestão. Variação de arranjo (central / por unidade / vários).
+   QA: 34 testes automáticos ok; telas em 360/768/1024/1920 px sem estouro.
+45 [resolvido] Tese (Sigales, 2025) conferida: a seleção já seguia os critérios 5 e 6 de Reis citados na seção 2.1.6.2.
+   Acrescentados o terço de importância de cada especificação (selo sup./méd./inf. no Escopo e na avaliação final) e os
+   próximos passos por tipo de projeto (elétrico: Nilsson e Riedel; automação: Nise e Marwedel; agrícola: interface padrão e
+   ensaio ISO 7256-1). Plano do preliminar (26–42) completado com teste × ensaio, quadro de falhas, diagnóstico liga/desliga,
+   modelo de ensaio de dosador, ok/x/? e comparação com produto comercial.
+   QA: 35 testes automáticos ok; telas em 360/768/1024/1920 px sem estouro.
+
+--- Versão 5 (27/10/2026) — Projeto preliminar, primeira versão
+46 [resolvido] Grupo "Projeto preliminar" no menu e no Início (P1–P6), no mesmo projeto, ZIP, nuvem e relatório. Ao abrir
+   a primeira vez, preenche sozinho a partir do conceitual e mostra o que fez: requisitos determinantes (pelas palavras da
+   especificação), espaço disponível (das dimensões estimadas), interfaces usuais do tipo de projeto, um portador por função
+   da concepção (princípio, foto, custo; determinante quando atende a especificação marcada), dois leiautes (A com
+   estimativas e notas da avaliação final; B para outro arranjo), funções auxiliares com peças padronizadas do banco da
+   equipe, FMEA crítica na verificação, plano do protótipo (propósito pela maturidade, funções de risco, normas do QFD,
+   respostas = terço superior), ciclo de Spagnolo e adequação (massa e custo comparados à meta; motivo provável do "?").
+   Cada página mostra "o que falta" só dela; "Não" sem ação vira pendência; teste reprovado manda voltar à 3.3.
+47 [resolvido] Pedido para IA do preliminar (formato "projeto-preliminar-ia"): 4 agentes (projeto, compras/padronização,
+   qualidade/ensaios, integrador), contexto completo e JSON fixo; a importação só completa o vazio, recusa chave fora da
+   lista e preço sem fonte; peças e materiais sugeridos entram no banco da equipe.
+48 [resolvido] Banco da equipe de componentes, materiais e fornecedores (item 34): lista básica sem preço inventado,
+   juntar sem repetir (fica a cotação mais recente), autocompletar nos campos, guardar os do projeto, arquivo para quem não
+   usa nuvem e SistemaProjetoConceitual/Cadastros/componentes.json no MEGA (também a cada "Salvar na nuvem").
+   No celular, as tabelas de verificação, lista de partes e adequação viram cartões.
+   QA: 39 testes automáticos ok; páginas P1–P6 em 360 e 1280 px sem estouro e sem erros; demais suítes ok.
+   Falta: 32 calculadoras, 33 sugestões de processo por exigência, 41 viabilidade econômica e envio da adequação ao Gestão
+   (Qualidade/TRL), 42 fechamento e patente; teste real do MEGA (25) inclui agora o banco de componentes.
+49 [resolvido] Decisões de 27/10/2026, como na tese: ponto fraco = nota 1 ou 2 numa especificação do TERÇO SUPERIOR
+   (seleção, relatório e exportação); na adequação o resultado fica "?" até a equipe confirmar — estimativa, valor
+   digitado e sugestão da IA só mostram a indicação "pela meta: atende / não atende" com o botão "Confirmar".
+   QA: 39 testes automáticos ok; confirmação testada no navegador.
+50 [resolvido] Onde salvar, perguntado no início de cada projeto (novo, exemplo, ZIP aberto, QFD importado, partir de anterior):
+   "Neste computador" segue como antes; "Na nuvem da equipe (MEGA)" pede a conta (com o balão "Por que o MEGA?") e passa a
+   salvar SÓ lá: nada do projeto fica no navegador (nem o resumo para o Gestão); cada alteração vai sozinha para
+   Projetos/<pasta>/<pasta>-atual.zip e uma versão datada (hora local) fica a cada hora de trabalho; topo e menu mostram
+   "salvo na nuvem às…", "salvando…" ou o erro (com botão para entrar e salvar); fechar a página com envio pendente avisa;
+   ao abrir o sistema de novo, entra (senha lembrada pelo navegador) e abre a versão mais nova da pasta; dá para trocar no
+   Início ("Passar a salvar neste computador / só na nuvem"). Fotos e desenhos ficam na memória de trabalho do navegador
+   enquanto se usa (precisam estar lá para montar o ZIP).
+   QA: 40 testes automáticos ok (inclui o modo nuvem com MEGA simulado); fluxo completo no navegador (perguntar, PC, nuvem,
+   envio automático, reabrir, projeto novo, recarregar a página) sem erros; 360 px sem estouro.
+   Hoje só este sistema tem acesso ao MEGA; QFD e Gestão salvam no computador. Na união dos sistemas, valer a mesma regra.
+51 [resolvido] Com a nuvem ligada, "Baixar ZIP" / "Baixar ZIP completo" (topo, menu e Relatório) viram "☁ Salvar no MEGA" /
+   "☁ Salvar projeto completo no MEGA": salva na hora o ZIP completo na pasta da equipe, com versão datada, e junta biblioteca
+   e banco de componentes. "Baixar uma cópia em ZIP" fica em "Mais opções". Voltando para o computador, os botões voltam.
+52 [resolvido] P7 "Leiaute definitivo e relatório" (fim do preliminar): 3.3.1 pontos fracos juntados sozinhos (leiaute com nota
+   1–2 no terço superior, diretrizes e verificação com "Não", FMEA crítica, especificação "x", teste reprovado) com ação e
+   "resolvido"; bons pontos dos leiautes descartados; 3.3.3 leiaute definitivo pré-preenchido do escolhido (descrição,
+   dimensões, massa, imagem) com aviso se passa do espaço disponível; documentos para a produção (lista de partes e
+   registro de testes marcados sozinhos quando completos); Spagnolo 10–11: análise e discussão e trabalhos futuros com
+   rascunho automático, patente antes de publicar (buscas prontas por princípio, novidade, decisão). RELATÓRIO DO PROJETO
+   PRELIMINAR separado (capa própria, concepção de partida, P1–P7, FMEA, referências), com prévia, PDF, HTML com imagens,
+   no ZIP (relatorio-preliminar.html) e na nuvem; o relatório do conceitual fica só com o conceitual.
+   QA: 41 testes automáticos ok; P1–P7 em 360 e 1280 px sem erros; HTML e ZIP conferidos.
+53 [resolvido] Histórico de ganho de conhecimento (Reis, 2003, cap. 7): toda mudança no preliminar (P1–P6) vira uma linha sozinha
+   (o que mudou, antes → depois, etapa, data); digitação seguida no mesmo campo junta numa linha; peça/leiaute/interface
+   incluído ou excluído vira uma linha (incluído e excluído sem anotação some). Em P7, cada linha tem o tipo (melhoria,
+   correção de erro, aprendizado, decisão) e "o que foi melhorado ou aprendido"; filtro "só as sem anotação"; pendência
+   enquanto houver linhas sem anotação; seção "Ganho de conhecimento" no relatório do preliminar.
+54 [resolvido] MEGA criava pastas repetidas para o mesmo projeto: agora mesmo nome = mesma pasta (o "-atual" é sobrescrito),
+   sem a pergunta de criar outra; gravações na nuvem uma de cada vez e criação de pasta sem duplicar mesmo com salvamentos
+   simultâneos; pastas repetidas antigas são juntadas no próximo salvamento (arquivos movidos para a primeira, a vazia
+   apagada) e a lista "Abrir projeto da nuvem" já mostra cada nome uma vez só.
+   QA: 43 testes automáticos ok (inclui salvamentos simultâneos e pastas repetidas no MEGA simulado); histórico testado na tela.
+55 [resolvido] Rodadas de teste (P5): cada rodada de modificações tem a sua metodologia (variáveis, norma, amostras e
+   repetições, procedimento, respostas, análise) e os seus resultados (especificação ou medida, condição, repetições, valor,
+   observação, indicação pela meta) e conclusão (aprovado / ajustar / reprovado). A nova rodada copia a metodologia e as linhas
+   da anterior e traz do histórico o que foi modificado desde então; comparação lado a lado das rodadas (como a Tabela 10 da
+   tese); "Levar os valores para a adequação" (ficam "?" até confirmar); pendências (rodada sem resultado, última pede ajuste);
+   no relatório do preliminar. As rodadas não entram no histórico de mudanças do projeto (já são o registro delas).
+   QA: 44 testes automáticos ok; rodadas testadas na tela em 1280 e 360 px.
+57 [resolvido] Lições aprendidas das recorrências do preliminar: cada nova rodada de teste depois de outra e cada passo do
+   protótipo reprovado vira uma lição (o que aconteceu, o que foi mudado e o resultado vêm sozinhos das rodadas; a equipe
+   escreve a lição); seção 7 da P7, pendência sem lição, relatório do preliminar e envio para as Lições aprendidas do Gestão
+   de Projetos (atualiza sem duplicar ao reimportar).
+   QA: 45 testes automáticos ok; transferência para o Gestão testada; t1/t2/t3 do Gestão sem erros.
+58 [resolvido] Ferramentas do preliminar (só acrescentadas, sem mudar o que já existia):
+   - P4 Dimensionamento com memória de cálculo: eixo (flexão e torção), parafuso (área resistente e rosca mínima), rolamento
+     (vida L10), motor (potência), cabo (bitola pela queda de tensão), bateria (autonomia), transmissão (relação, dentes,
+     velocidade); fórmula e números à vista; ligada a uma especificação diz se atende; no relatório.
+   - P4 Material e processo pela exigência (resistência, corrosão, massa, custo, desgaste, temperatura, protótipo rápido):
+     4 materiais mais indicados com processo e cuidado, aplicados na peça escolhida (notas indicativas; conferir no catálogo).
+   - P5 Diagnóstico de falha liga/desliga (tese, Tabelas 10–12): até 5 suspeitos, todas as combinações, a medida de cada uma,
+     efeito médio de cada suspeito e o de maior efeito; no relatório.
+   - P6 Comparação com produtos comerciais no mesmo teste (concorrentes do QFD já como colunas, ✓/✗ pela meta) e
+     eficiência energética (η = saída ÷ entrada, por alternativa); no relatório.
+   - Banco da equipe: cadastro de fornecedores (contato, cidade, o que fornece, prazo, condições, avaliação, observações)
+     com as cotações dos itens; juntado sem duplicar, no arquivo e no MEGA.
+   Cálculos, diagnósticos e comparações não entram no histórico de mudanças do projeto (já são registros).
+   QA: 48 testes automáticos ok (calculadoras conferidas com valores calculados à parte); P1–P7 em 360 e 1280 px sem erros;
+   nuvem (MEGA simulado), ZIP e fluxo completos sem erros.
+59 [resolvido] Backups antigos do QFD (schemaVersion 3, meta guardada em "valorUnitario"): a importação monta a meta com o
+   sinal do sentido de melhoria (≤ 1100 g, ≥ 1500 N, ≤ R$ 350) e usa a observação como forma de avaliação. Os backups novos
+   não mudam. Teste incluído.
+60 [resolvido] Licença: os projetos agora são proprietários. Saiu "código aberto; cópias permitidas desde que citadas" dos
+   cabeçalhos, do rodapé e do README; entrou o LICENSE (todos os direitos reservados; JSZip e megajs seguem as suas licenças).
+
+61 [resolvido] FMEA da concepção: os modos de falha sugeridos casam pelo início da palavra e, quando preciso, pelo contexto
+   ("tensão dos raios" não vira dosagem; "receber a carga" não vira falta de energia); modos repetidos não se repetem;
+   novo modo "Perda do ajuste" para ajustar/alinhar/centrar/tensionar. Testes incluídos.
+62 [resolvido] FMEA ↔ preliminar (js/fmea-prelim.js, a cada salvamento): a verificação de segurança (P4) acompanha os modos
+   críticos da FMEA, sem repetir, enquanto o texto for o gerado (o da equipe fica); rodadas reprovadas ou "ajustar" com
+   especificação fora da meta viram linhas da FMEA (origem rodada), com a ação da rodada seguinte e "✓ atendido na
+   Rodada N" quando resolvido; as notas que a equipe mudar ficam. Vão também para o Gestão (FMEA do preliminar).
+63 [resolvido] Aberto dentro do Gestão (?gp=1): o Início diz que as especificações vêm do QFD do projeto e se atualizam
+   sozinhas (em vez de "importado em").
+64 [resolvido] Ao abrir um ZIP, importar um QFD, carregar o exemplo ou começar um projeto novo, pergunta se é um projeto novo
+   (todos os campos limpos antes; nada do projeto aberto passa) ou o mesmo e, com a nuvem ligada, se salva na mesma pasta do
+   MEGA, numa pasta nova ou neste computador. Projeto novo com o nome da pasta anterior ganha pasta própria (com data).
+
+65 [resolvido] Desfazer nos desenhos: o diagrama da estrutura de funções (e o de blocos) tem ↶ desfazer e ↷ refazer, com
+   Ctrl+Z, Ctrl+Y e Ctrl+Shift+Z (com o foco fora dos campos de texto; dentro deles, Ctrl+Z desfaz o texto). Vale para criar,
+   mover, redimensionar, ligar, renomear (a digitação num campo conta como um passo), excluir (volta com os princípios) e inserir
+   modelo. O histórico fica enquanto a página está aberta, mesmo trocando de etapa. O esboço ganhou ↷ refazer e Ctrl+Y.
+66 [resolvido] "+ Modelo pronto" num nível que já tem funções pergunta: substituir as funções atuais pelas do modelo (padrão) ou
+   acrescentar às atuais. Antes o modelo sempre se misturava ao que já estava lá.
+67 [resolvido] Função global → estrutura: "Atualizar a estrutura com a função global" deixa os fluxos do nível de cima iguais
+   aos da função global: acrescenta os novos, renomeia os trocados (mantém as ligações internas), remove os que saíram (pede
+   confirmação, com a lista) e tira blocos laterais que ficaram sem ligação. Os blocos laterais têm o mesmo nome na criação e na
+   atualização (antes surgiam "Fonte de potência" e "Usuário" duplicando "Fonte de energia" e "Usuário (comandos)").
+   "Criar outra estrutura a partir da função global" cria uma nova sem apagar a atual.
+68 [resolvido] Duplo clique (ou toque duplo) numa função do diagrama abre as funções internas dela. Não funcionava porque o
+   diagrama é redesenhado no primeiro clique e o duplo clique chegava no fundo do desenho, não no bloco.
+   O botão de criar outra estrutura passou a se chamar "+ Nova estrutura funcional".
+69 [resolvido] Banco de soluções: as patentes e os artigos da aba "Pesquisa (patentes e referências)" do Gestão (e do estado
+   da técnica do QFD) entram sozinhos como princípios das funções elementares com que combinam, ao abrir Princípios de
+   solução (até 3 por função, selo PATENTE ou ARTIGO, depois dos da equipe; o que for apagado não volta). A comparação é
+   pelas palavras importantes do título/resumo × nome da função; palavras do próprio projeto e as muito comuns pesam pouco.
+   Como só o título é comparado, o nome do princípio é o título do documento (para reescrever). Cartão "Banco de soluções":
+   buscar de novo e "Copiar pedido: IA lê as patentes e artigos do banco" (a IA abre cada documento e devolve os
+   princípios por função, no formato que "Importar a resposta" lê).
+70 [resolvido] Banco de soluções com resumo e princípios: quando o documento tem princípios de solução anotados (aba Pesquisa
+   do Gestão), cada princípio entra pelo próprio nome, com o resumo e a referência na descrição, nas funções em que mais
+   combina (até 2 funções por princípio; o princípio precisa ter palavra própria em comum com a função). Documento sem
+   princípios entra pelo título como provisório, trocado sozinho pelos princípios quando eles forem anotados. O mesmo
+   documento vindo do QFD e do Gestão vira um só. Até 4 princípios do banco por função.
+
+[resolvido — 27/12/2026] Curadoria de dez/2026: ícones SVG (Lucide) no lugar dos emojis em toda a tela, trocados na hora por js/icones.js; campos editáveis não são tocados; link de volta à Central de Aplicativos (da organização) no menu lateral; megajs em cópia local (lib/megajs.mjs), a de fora só de reserva; Seleção da concepção: ida e volta com o MCDA-C (leva concepções, critérios e pesos; traz o ranking, guardado em selecao.mcdac).
+   QA: ida e volta testada no navegador com o exemplo da roda; ranking continua após recarregar; 17 telas sem erro. Não testado: MEGA real.
