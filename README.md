@@ -345,5 +345,12 @@ exemplos/                  roda-bicicleta-generica.zip, qfd-roda-bicicleta.json,
 lib/                       pdfmake 0.2.20 e JSZip 3.10.1 (licenças MIT incluídas)
 ```
 
+## Registro no INPI
+Programa de computador registrado no Instituto Nacional da Propriedade Industrial (INPI):
+- **Processo nº:** BR512026013460-9
+- **Título:** Sistema de gestão de projetos e produtos
+- **Data de criação e de publicação:** 17/01/2026
+- **Certificado expedido em:** 29/12/2026
+
 ## Licença
-Copyright (c) 2026 Marlon Sigales. Todos os direitos reservados. Copiar, reproduzir ou alterar o código exige autorização do autor; veja [LICENSE](LICENSE). As bibliotecas em `lib/` seguem suas próprias licenças (MIT).
+Copyright (c) 2026 Marlon Soares Sigales e Roger Toscan Spagnolo. Todos os direitos reservados. Copiar, reproduzir ou alterar o código exige autorização dos titulares; veja [LICENSE](LICENSE). As bibliotecas em `lib/` seguem suas próprias licenças (MIT).
