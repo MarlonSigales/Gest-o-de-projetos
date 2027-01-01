@@ -353,4 +353,4 @@ Programa de computador registrado no Instituto Nacional da Propriedade Industria
 - **Certificado expedido em:** 29/12/2026
 
 ## Licença
-Copyright (c) 2026 Marlon Sigales. Todos os direitos reservados. Copiar, reproduzir ou alterar o código exige autorização do autor; veja [LICENSE](LICENSE). As bibliotecas em `lib/` seguem suas próprias licenças (MIT).
+Copyright (c) 2026 Marlon Soares Sigales e Roger Toscan Spagnolo. Todos os direitos reservados. Copiar, reproduzir ou alterar o código exige autorização dos titulares; veja [LICENSE](LICENSE). As bibliotecas em `lib/` seguem suas próprias licenças (MIT).
